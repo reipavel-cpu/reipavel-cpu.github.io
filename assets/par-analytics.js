@@ -85,4 +85,4 @@ function zoneElements(doc){return Array.from(doc.querySelectorAll("header,.modes
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){flush();pointer=null;}else if(enabled){lastTick=lastActive=Date.now();}});
   window.addEventListener("pagehide",flush);
 })("2");
-// Pages analytics v2
+// Pages analytics v3
