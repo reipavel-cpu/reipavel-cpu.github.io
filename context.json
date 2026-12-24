@@ -1,0 +1,336 @@
+{
+  "site": "PAR.BIM",
+  "version": 2,
+  "pages": [
+    {
+      "id": "home",
+      "en": {
+        "url": "https://parbim.ru/en/",
+        "title": "PAR.BIM — BIM, Revit and engineering design | Pavel Ryabinin",
+        "description": "Pavel Ryabinin’s independent engineering practice: architecture, concrete structures, heat substations, MEP, BIM coordination, lift design and Revit automation.",
+        "sections": [
+          {
+            "id": "about",
+            "title": "Pavel Andreevich Ryabinin",
+            "images": []
+          },
+          {
+            "id": "portfolio",
+            "title": "Engineering experience",
+            "images": []
+          },
+          {
+            "id": "architecture",
+            "title": "Architecture & design",
+            "images": [
+              "/assets/ilet-1.webp",
+              "/assets/ilet-2.webp",
+              "/assets/ilet-3.webp",
+              "/assets/ilet-4.webp",
+              "/assets/tulskaya-classic-lounge.webp",
+              "/assets/tulskaya-classic-office.webp",
+              "/assets/tulskaya-classic-meeting.webp",
+              "/assets/plates/tulskaya-elevations.webp",
+              "/assets/plates/tulskaya-furniture.webp",
+              "/assets/plates/tulskaya-ceiling.webp",
+              "/assets/plates/tulskaya-details.webp",
+              "/assets/tulskaya-meeting.webp",
+              "/assets/tulskaya-office.webp",
+              "/assets/tulskaya-lounge.webp"
+            ]
+          },
+          {
+            "id": "concrete",
+            "title": "Reinforced concrete",
+            "images": [
+              "/assets/novolikeevo-building-render-1.webp",
+              "/assets/novolikeevo-building-render-2.webp",
+              "/assets/novolikeevo-render-foundation.webp",
+              "/assets/novolikeevo-render-section.webp",
+              "/assets/concrete-foundation.webp",
+              "/assets/novolikeevo-axon-2.webp",
+              "/assets/plates/concrete-rebar.webp",
+              "/assets/plates/novolikeevo-rebar-axon.webp",
+              "/assets/plates/novolikeevo-drain.webp",
+              "/assets/plates/novolikeevo-pit.webp",
+              "/assets/plates/novolikeevo-footings.webp",
+              "/assets/plates/novolikeevo-general-plan.webp",
+              "/assets/plates/novolikeevo-slab-plan.webp",
+              "/assets/plates/novolikeevo-grade-beam-plan.webp",
+              "/assets/novolikeevo-rebar-plan.webp",
+              "/assets/plates/novolikeevo-beam-node.webp",
+              "/assets/plates/novolikeevo-beam-sections.webp",
+              "/assets/novolikeevo-building-1.webp",
+              "/assets/novolikeevo-building-2.webp",
+              "/assets/novolikeevo-building-3.webp",
+              "/assets/novolikeevo-building-4.webp"
+            ]
+          },
+          {
+            "id": "mep",
+            "title": "MEP & BIM",
+            "images": [
+              "/assets/mep-bim.webp",
+              "/assets/mep-fire.webp",
+              "/assets/itp-model.webp",
+              "/assets/mep-heat.webp",
+              "/assets/mep-hvac.webp"
+            ]
+          },
+          {
+            "id": "vertical",
+            "title": "Vertical transport & steelwork",
+            "images": [
+              "/assets/shaft-frame.webp",
+              "/assets/steel-study.webp",
+              "/assets/plates/steel-plan.webp",
+              "/assets/inclined-lift.webp"
+            ]
+          },
+          {
+            "id": "series",
+            "title": "Residential modernization programmes",
+            "images": [
+              "/assets/lift-illustration.webp",
+              "/assets/plates/lift-plan.webp"
+            ]
+          },
+          {
+            "id": "expertise",
+            "title": "Testing, diagnostics and technical assessment",
+            "images": [
+              "/assets/expertise-0.webp",
+              "/assets/expertise-1.webp",
+              "/assets/expertise-2.webp",
+              "/assets/expertise-3.webp"
+            ]
+          },
+          {
+            "id": "technology",
+            "title": "The PAR ecosystem",
+            "images": []
+          },
+          {
+            "id": "services",
+            "title": "Engineering services",
+            "images": []
+          },
+          {
+            "id": "contact",
+            "title": "Let’s discuss your project.",
+            "images": []
+          }
+        ]
+      },
+      "ru": {
+        "url": "https://parbim.ru/",
+        "title": "PAR.BIM — BIM, Revit и инженерное проектирование | Павел Рябинин",
+        "description": "Независимая инженерная практика Павла Рябинина: архитектура, КЖ, проектирование ИТП и инженерных систем, BIM-координация, лифты и автоматизация Revit.",
+        "sections": [
+          {
+            "id": "about",
+            "title": "Павел Андреевич Рябинин",
+            "images": []
+          },
+          {
+            "id": "portfolio",
+            "title": "Инженерный опыт",
+            "images": []
+          },
+          {
+            "id": "architecture",
+            "title": "Архитектура и конструкции",
+            "images": [
+              "/assets/ilet-1.webp",
+              "/assets/ilet-2.webp",
+              "/assets/ilet-3.webp",
+              "/assets/ilet-4.webp",
+              "/assets/tulskaya-classic-lounge.webp",
+              "/assets/tulskaya-classic-office.webp",
+              "/assets/tulskaya-classic-meeting.webp",
+              "/assets/plates/tulskaya-elevations.webp",
+              "/assets/plates/tulskaya-furniture.webp",
+              "/assets/plates/tulskaya-ceiling.webp",
+              "/assets/plates/tulskaya-details.webp",
+              "/assets/tulskaya-meeting.webp",
+              "/assets/tulskaya-office.webp",
+              "/assets/tulskaya-lounge.webp"
+            ]
+          },
+          {
+            "id": "concrete",
+            "title": "Железобетонные конструкции",
+            "images": [
+              "/assets/novolikeevo-building-render-1.webp",
+              "/assets/novolikeevo-building-render-2.webp",
+              "/assets/novolikeevo-render-foundation.webp",
+              "/assets/novolikeevo-render-section.webp",
+              "/assets/concrete-foundation.webp",
+              "/assets/novolikeevo-axon-2.webp",
+              "/assets/plates/concrete-rebar.webp",
+              "/assets/plates/novolikeevo-rebar-axon.webp",
+              "/assets/plates/novolikeevo-drain.webp",
+              "/assets/plates/novolikeevo-pit.webp",
+              "/assets/plates/novolikeevo-footings.webp",
+              "/assets/plates/novolikeevo-general-plan.webp",
+              "/assets/plates/novolikeevo-slab-plan.webp",
+              "/assets/plates/novolikeevo-grade-beam-plan.webp",
+              "/assets/novolikeevo-rebar-plan.webp",
+              "/assets/plates/novolikeevo-beam-node.webp",
+              "/assets/plates/novolikeevo-beam-sections.webp",
+              "/assets/novolikeevo-building-1.webp",
+              "/assets/novolikeevo-building-2.webp",
+              "/assets/novolikeevo-building-3.webp",
+              "/assets/novolikeevo-building-4.webp"
+            ]
+          },
+          {
+            "id": "mep",
+            "title": "Инженерные системы и BIM",
+            "images": [
+              "/assets/mep-bim.webp",
+              "/assets/mep-fire.webp",
+              "/assets/itp-model.webp",
+              "/assets/mep-heat.webp",
+              "/assets/mep-hvac.webp"
+            ]
+          },
+          {
+            "id": "vertical",
+            "title": "Вертикальный транспорт и металлоконструкции",
+            "images": [
+              "/assets/shaft-frame.webp",
+              "/assets/steel-study.webp",
+              "/assets/plates/steel-plan.webp",
+              "/assets/inclined-lift.webp"
+            ]
+          },
+          {
+            "id": "series",
+            "title": "Серийные проекты в жилом фонде",
+            "images": [
+              "/assets/lift-illustration.webp",
+              "/assets/plates/lift-plan.webp"
+            ]
+          },
+          {
+            "id": "expertise",
+            "title": "Испытания, диагностика и техническая экспертиза",
+            "images": [
+              "/assets/expertise-0.webp",
+              "/assets/expertise-1.webp",
+              "/assets/expertise-2.webp",
+              "/assets/expertise-3.webp"
+            ]
+          },
+          {
+            "id": "technology",
+            "title": "Экосистема PAR",
+            "images": []
+          },
+          {
+            "id": "services",
+            "title": "Инженерные услуги",
+            "images": []
+          },
+          {
+            "id": "contact",
+            "title": "Обсудим ваш проект.",
+            "images": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "expertise",
+      "en": {
+        "url": "https://parbim.ru/en/expertise/",
+        "title": "Testing, diagnostics and technical assessment",
+        "description": "Pavel Ryabinin’s experience in lift safety assessment, periodic inspection and electrical testing in buildings in Yoshkar-Ola."
+      },
+      "ru": {
+        "url": "https://parbim.ru/expertise/",
+        "title": "Испытания, диагностика и техническая экспертиза",
+        "description": "Оценка безопасности лифтов, периодическое техническое освидетельствование и электроизмерения в зданиях Йошкар-Олы. Опыт Павла Рябинина."
+      }
+    },
+    {
+      "id": "services/automation",
+      "en": {
+        "url": "https://parbim.ru/en/services/automation/",
+        "title": "Engineering design automation",
+        "description": "Developing batch survey processing and documentation workflows. Prototype for quantity adjustment to a target estimate."
+      },
+      "ru": {
+        "url": "https://parbim.ru/services/automation/",
+        "title": "Автоматизация инженерного проектирования",
+        "description": "Разрабатываем пакетную обработку замеров и подготовку документации. Прототип подбора объёмов для заданной сметной стоимости."
+      }
+    },
+    {
+      "id": "services/bim-coordination",
+      "en": {
+        "url": "https://parbim.ru/en/services/bim-coordination/",
+        "title": "BIM coordination for building services",
+        "description": "MEP coordination, openings and Revit model quality control."
+      },
+      "ru": {
+        "url": "https://parbim.ru/services/bim-coordination/",
+        "title": "BIM-координация инженерных систем",
+        "description": "Увязка инженерных коммуникаций, отверстий и контроль качества моделей Revit."
+      }
+    },
+    {
+      "id": "services/heat-substations",
+      "en": {
+        "url": "https://parbim.ru/en/services/heat-substations/",
+        "title": "Heat substation design",
+        "description": "Thermal schematics, equipment layouts, controls and discipline interfaces."
+      },
+      "ru": {
+        "url": "https://parbim.ru/services/heat-substations/",
+        "title": "Проектирование ИТП и тепловых пунктов",
+        "description": "Тепломеханические схемы, компоновка оборудования, автоматизация и задания смежникам."
+      }
+    },
+    {
+      "id": "services/lift-design",
+      "en": {
+        "url": "https://parbim.ru/en/services/lift-design/",
+        "title": "Lift and elevator shaft design",
+        "description": "Lift replacement, shaft adaptation, support structures and electrical interfaces."
+      },
+      "ru": {
+        "url": "https://parbim.ru/services/lift-design/",
+        "title": "Проектирование лифтов и лифтовых шахт",
+        "description": "Замена лифтов, адаптация шахт, опорные конструкции и задания по электроснабжению."
+      }
+    },
+    {
+      "id": "services/revit-tools",
+      "en": {
+        "url": "https://parbim.ru/en/services/revit-tools/",
+        "title": "Revit tools and plugin development",
+        "description": "Working prototype for pipe inspection, issue classification and review status tracking."
+      },
+      "ru": {
+        "url": "https://parbim.ru/services/revit-tools/",
+        "title": "Разработка инструментов и плагинов Revit",
+        "description": "Рабочий прототип проверки трубопроводов с классификацией замечаний и статусами проверки."
+      }
+    },
+    {
+      "id": "services/structures",
+      "en": {
+        "url": "https://parbim.ru/en/services/structures/",
+        "title": "Reinforced concrete structural design",
+        "description": "Steel structures, connections, analytical models and seismic design studies."
+      },
+      "ru": {
+        "url": "https://parbim.ru/services/structures/",
+        "title": "Проектирование железобетонных конструкций (КЖ)",
+        "description": "Металлоконструкции, узлы крепления, расчётные модели и проработка сейсмических воздействий."
+      }
+    }
+  ]
+}

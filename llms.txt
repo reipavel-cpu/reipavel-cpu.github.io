@@ -1,0 +1,57 @@
+# PAR.BIM
+
+> Независимая инженерная практика Павла Рябинина: архитектура, КЖ, проектирование ИТП и инженерных систем, BIM-координация, лифты и автоматизация Revit.
+
+[JSON](https://parbim.ru/context.json)
+
+## PAR.BIM / PAR.EXPERT
+
+Павел Рябинин — автор инженерного портфолио PAR.BIM. PAR.EXPERT — инструмент проверки трубопроводов и параметров моделей в Revit. Концепции интерьеров не являются фотографиями выполненных работ.
+
+Pavel Ryabinin publishes engineering work at PAR.BIM. PAR.EXPERT supports pipe and model parameter checks in Revit. Interior concepts do not document completed construction.
+
+[Инструменты Revit](https://parbim.ru/services/revit-tools/) · [Revit tools](https://parbim.ru/en/services/revit-tools/)
+
+## Русский
+
+- [PAR.BIM — BIM, Revit и инженерное проектирование | Павел Рябинин](https://parbim.ru/): Независимая инженерная практика Павла Рябинина: архитектура, КЖ, проектирование ИТП и инженерных систем, BIM-координация, лифты и автоматизация Revit.
+  - [Павел Андреевич Рябинин](https://parbim.ru/#about)
+  - [Инженерный опыт](https://parbim.ru/#portfolio)
+  - [Архитектура и конструкции](https://parbim.ru/#architecture)
+  - [Железобетонные конструкции](https://parbim.ru/#concrete)
+  - [Инженерные системы и BIM](https://parbim.ru/#mep)
+  - [Вертикальный транспорт и металлоконструкции](https://parbim.ru/#vertical)
+  - [Серийные проекты в жилом фонде](https://parbim.ru/#series)
+  - [Испытания, диагностика и техническая экспертиза](https://parbim.ru/#expertise)
+  - [Экосистема PAR](https://parbim.ru/#technology)
+  - [Инженерные услуги](https://parbim.ru/#services)
+  - [Обсудим ваш проект.](https://parbim.ru/#contact)
+- [Испытания, диагностика и техническая экспертиза](https://parbim.ru/expertise/): Оценка безопасности лифтов, периодическое техническое освидетельствование и электроизмерения в зданиях Йошкар-Олы. Опыт Павла Рябинина.
+- [Автоматизация инженерного проектирования](https://parbim.ru/services/automation/): Разрабатываем пакетную обработку замеров и подготовку документации. Прототип подбора объёмов для заданной сметной стоимости.
+- [BIM-координация инженерных систем](https://parbim.ru/services/bim-coordination/): Увязка инженерных коммуникаций, отверстий и контроль качества моделей Revit.
+- [Проектирование ИТП и тепловых пунктов](https://parbim.ru/services/heat-substations/): Тепломеханические схемы, компоновка оборудования, автоматизация и задания смежникам.
+- [Проектирование лифтов и лифтовых шахт](https://parbim.ru/services/lift-design/): Замена лифтов, адаптация шахт, опорные конструкции и задания по электроснабжению.
+- [Разработка инструментов и плагинов Revit](https://parbim.ru/services/revit-tools/): Рабочий прототип проверки трубопроводов с классификацией замечаний и статусами проверки.
+- [Проектирование железобетонных конструкций (КЖ)](https://parbim.ru/services/structures/): Металлоконструкции, узлы крепления, расчётные модели и проработка сейсмических воздействий.
+
+## English
+
+- [PAR.BIM — BIM, Revit and engineering design | Pavel Ryabinin](https://parbim.ru/en/): Pavel Ryabinin’s independent engineering practice: architecture, concrete structures, heat substations, MEP, BIM coordination, lift design and Revit automation.
+  - [Pavel Andreevich Ryabinin](https://parbim.ru/en/#about)
+  - [Engineering experience](https://parbim.ru/en/#portfolio)
+  - [Architecture & design](https://parbim.ru/en/#architecture)
+  - [Reinforced concrete](https://parbim.ru/en/#concrete)
+  - [MEP & BIM](https://parbim.ru/en/#mep)
+  - [Vertical transport & steelwork](https://parbim.ru/en/#vertical)
+  - [Residential modernization programmes](https://parbim.ru/en/#series)
+  - [Testing, diagnostics and technical assessment](https://parbim.ru/en/#expertise)
+  - [The PAR ecosystem](https://parbim.ru/en/#technology)
+  - [Engineering services](https://parbim.ru/en/#services)
+  - [Let’s discuss your project.](https://parbim.ru/en/#contact)
+- [Testing, diagnostics and technical assessment](https://parbim.ru/en/expertise/): Pavel Ryabinin’s experience in lift safety assessment, periodic inspection and electrical testing in buildings in Yoshkar-Ola.
+- [Engineering design automation](https://parbim.ru/en/services/automation/): Developing batch survey processing and documentation workflows. Prototype for quantity adjustment to a target estimate.
+- [BIM coordination for building services](https://parbim.ru/en/services/bim-coordination/): MEP coordination, openings and Revit model quality control.
+- [Heat substation design](https://parbim.ru/en/services/heat-substations/): Thermal schematics, equipment layouts, controls and discipline interfaces.
+- [Lift and elevator shaft design](https://parbim.ru/en/services/lift-design/): Lift replacement, shaft adaptation, support structures and electrical interfaces.
+- [Revit tools and plugin development](https://parbim.ru/en/services/revit-tools/): Working prototype for pipe inspection, issue classification and review status tracking.
+- [Reinforced concrete structural design](https://parbim.ru/en/services/structures/): Steel structures, connections, analytical models and seismic design studies.
