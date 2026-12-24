@@ -27,7 +27,7 @@ function zoneElements(doc){return Array.from(doc.querySelectorAll("header,.modes
         const body=JSON.stringify({view:firstView,rev,path:page,device,mode,start:off===0?start:0,depth:off===0?depth:[0,0,0,0,0],cells:cells.slice(off,off+96)});
         firstView=false;
         const pages=location.origin==="https://parbim.ru";
-        fetch((pages?"https://par-bim-web.rei-pavel.workers.dev":"")+"/_analytics/heat",{method:"POST",body,mode:pages?"no-cors":"same-origin",headers:{"Content-Type":pages?"text/plain":"application/json"},keepalive:true,credentials:"omit",cache:"no-store",referrerPolicy:"same-origin"}).catch(()=>{});
+        fetch((pages?"https://par-bim-web.rei-pavel.workers.dev":"")+"/_analytics/heat",{method:"POST",body,mode:pages?"no-cors":"same-origin",headers:{"Content-Type":pages?"text/plain":"application/json"},keepalive:true,credentials:"omit",cache:"no-store",referrerPolicy:pages?"strict-origin":"same-origin"}).catch(()=>{});
       }
       pending.clear();start=0;depth=[0,0,0,0,0];maxEvents=0;
     }
