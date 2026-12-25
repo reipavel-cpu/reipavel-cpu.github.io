@@ -3,7 +3,7 @@ function zoneElements(doc){return Array.from(doc.querySelectorAll("header,.modes
   "use strict";
   if(window.top!==window||navigator.globalPrivacyControl||navigator.doNotTrack==="1"||window.doNotTrack==="1")return;
   const key="parbim-heat-consent-v2",en=document.documentElement.lang==="en";
-  const t=en?{prefs:"Analytics settings",body:"Allow aggregate page views and interaction statistics via Cloudflare to improve navigation? Clicks, approximate cursor position and visible sections are aggregated. No recordings or entered text.",yes:"Allow analytics",no:"Decline",stop:"Analytics off",on:"Analytics on"}:{prefs:"Настройки аналитики",body:"Разрешить сбор статистики просмотров и взаимодействий через Cloudflare для улучшения сайта? Собираются суммарные клики, положение курсора и видимые разделы. Без записей экрана и введённого текста.",yes:"Разрешить",no:"Отказаться",stop:"Аналитика отключена",on:"Аналитика включена"};
+  const t=en?{prefs:"Analytics settings",body:"Allow aggregate page views and interaction statistics via Cloudflare to improve navigation? Clicks (including Telegram and email links), approximate cursor position and visible sections are aggregated. No recordings or entered text.",yes:"Allow analytics",no:"Decline",stop:"Analytics off",on:"Analytics on"}:{prefs:"Настройки аналитики",body:"Разрешить сбор статистики просмотров и взаимодействий через Cloudflare для улучшения сайта? Собираются суммарные клики (включая Telegram и почту), положение курсора и видимые разделы. Без записей экрана и введённого текста.",yes:"Разрешить",no:"Отказаться",stop:"Аналитика отключена",on:"Аналитика включена"};
   const root=document.createElement("div");root.dataset.heatIgnore="1";root.style.cssText="position:fixed;right:12px;bottom:12px;z-index:99999;font:13px/1.45 system-ui,sans-serif;max-width:min(350px,calc(100vw - 24px));color:#f3efe4";
   const panel=document.createElement("div");panel.hidden=true;panel.style.cssText="padding:14px;background:#102438;border:1px solid #d7bb79;border-radius:12px;box-shadow:0 6px 24px #0005;margin-bottom:6px";
   const msg=document.createElement("p");msg.textContent=t.body;msg.style.margin="0 0 10px";panel.append(msg);
@@ -28,14 +28,15 @@ function zoneElements(doc){return Array.from(doc.querySelectorAll("header,.modes
   function mode(){const m=document.documentElement.dataset.mode;return ["engineering","showcase","studio"].includes(m)?m:"standard";}
   const identify=()=>bucket()+"|"+mode();
   let firstView=true;
-  function flush(){
+  function flush(contact){
+    if(contact!=="telegram"&&contact!=="email")contact=undefined;
     if(!enabled)return;
     const [device,mode]=profile.split("|");
-    if(start||depth.some(Boolean)||pending.size){
+    if(contact||start||depth.some(Boolean)||pending.size){
       const cells=Array.from(pending.values()).sort((a,b)=>a[0].localeCompare(b[0])||a[1]-b[1]);
       // Each request is small and contains aggregated counters only. No retries avoid duplicates.
       for(let off=0;off<Math.max(1,cells.length);off+=96){
-        const body=JSON.stringify({view:firstView,rev,path:page,device,mode,start:off===0?start:0,depth:off===0?depth:[0,0,0,0,0],cells:cells.slice(off,off+96)});
+        const body=JSON.stringify({contact:off===0?contact:undefined,view:firstView,rev,path:page,device,mode,start:off===0?start:0,depth:off===0?depth:[0,0,0,0,0],cells:cells.slice(off,off+96)});
         firstView=false;
         const pages=location.origin==="https://parbim.ru";
         fetch((pages?"https://par-bim-web.rei-pavel.workers.dev":"")+"/_analytics/heat",{method:"POST",body,mode:pages?"no-cors":"same-origin",headers:{"Content-Type":pages?"text/plain":"application/json"},keepalive:true,credentials:"omit",cache:"no-store",referrerPolicy:pages?"strict-origin":"same-origin"}).catch(()=>{});
@@ -63,7 +64,11 @@ function zoneElements(doc){return Array.from(doc.querySelectorAll("header,.modes
   }
   function activity(){if(enabled){ensureProfile();lastActive=Date.now();}}
   function move(e){if(!enabled||e.pointerType!=="mouse")return;activity();pointer=[e.clientX,e.clientY];const now=Date.now();if(now-lastMove>=350){lastMove=now;add(point(...pointer,e.target),1);}}
-  function click(e){if(!enabled||!e.isTrusted)return;activity();add(point(e.clientX,e.clientY,e.target),0);}
+  function click(e){if(!enabled||!e.isTrusted)return;activity();add(point(e.clientX,e.clientY,e.target),0);
+    const href=e.target?.closest?.("a[href]")?.href||"";
+    if(/^https:\/\/t\.me\/bim_pablo(?:[/?#]|$)/i.test(href))flush("telegram");
+    else if(/^mailto:i@prej\.ru(?:[?#]|$)/i.test(href))flush("email");
+  }
   function scrolling(){if(!enabled)return;activity();measureDepth();}
   function measureDepth(){
     const h=document.documentElement.scrollHeight;
@@ -97,4 +102,4 @@ function zoneElements(doc){return Array.from(doc.querySelectorAll("header,.modes
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){flush();pointer=null;}else if(enabled){lastTick=lastActive=Date.now();}});
   window.addEventListener("pagehide",flush);
 })("2");
-// Pages analytics v4
+// Pages analytics v6
