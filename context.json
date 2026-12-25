@@ -6,8 +6,8 @@
       "id": "home",
       "en": {
         "url": "https://parbim.ru/en/",
-        "title": "PAR.BIM — BIM, Revit and engineering design | Pavel Ryabinin",
-        "description": "Pavel Ryabinin’s independent engineering practice: architecture, concrete structures, heat substations, MEP, BIM coordination, lift design and Revit automation.",
+        "title": "Pavel Ryabinin — lift design, heating substations and BIM",
+        "description": "Pavel Ryabinin’s engineering portfolio. Lift design, heat substations, structural detailing, estimates, BIM coordination, Revit tools and 15 calculators.",
         "sections": [
           {
             "id": "about",
@@ -27,16 +27,16 @@
               "/assets/ilet-2.webp",
               "/assets/ilet-3.webp",
               "/assets/ilet-4.webp",
-              "/assets/tulskaya-classic-lounge.webp",
-              "/assets/tulskaya-classic-office.webp",
-              "/assets/tulskaya-classic-meeting.webp",
-              "/assets/plates/tulskaya-elevations.webp",
-              "/assets/plates/tulskaya-furniture.webp",
-              "/assets/plates/tulskaya-ceiling.webp",
-              "/assets/plates/tulskaya-details.webp",
-              "/assets/tulskaya-meeting.webp",
-              "/assets/tulskaya-office.webp",
-              "/assets/tulskaya-lounge.webp"
+              "/assets/officecase-classic-lounge.webp",
+              "/assets/officecase-classic-office.webp",
+              "/assets/officecase-classic-meeting.webp",
+              "/assets/plates/officecase-elevations.webp",
+              "/assets/plates/officecase-furniture.webp",
+              "/assets/plates/officecase-ceiling.webp",
+              "/assets/plates/officecase-details.webp",
+              "/assets/officecase-meeting.webp",
+              "/assets/officecase-office.webp",
+              "/assets/officecase-lounge.webp"
             ]
           },
           {
@@ -106,6 +106,11 @@
             ]
           },
           {
+            "id": "estimates",
+            "title": "Cost estimating",
+            "images": []
+          },
+          {
             "id": "technology",
             "title": "The PAR ecosystem",
             "images": []
@@ -124,8 +129,8 @@
       },
       "ru": {
         "url": "https://parbim.ru/",
-        "title": "PAR.BIM — BIM, Revit и инженерное проектирование | Павел Рябинин",
-        "description": "Независимая инженерная практика Павла Рябинина: архитектура, КЖ, проектирование ИТП и инженерных систем, BIM-координация, лифты и автоматизация Revit.",
+        "title": "Павел Рябинин — проектирование лифтов, ИТП и BIM",
+        "description": "Инженерное портфолио Павла Рябинина. Проектирование и замена лифтов, ИТП, КЖ, сметы, BIM-координация и плагины Revit. 15 онлайн-калькуляторов PAR.CALC.",
         "sections": [
           {
             "id": "about",
@@ -145,16 +150,16 @@
               "/assets/ilet-2.webp",
               "/assets/ilet-3.webp",
               "/assets/ilet-4.webp",
-              "/assets/tulskaya-classic-lounge.webp",
-              "/assets/tulskaya-classic-office.webp",
-              "/assets/tulskaya-classic-meeting.webp",
-              "/assets/plates/tulskaya-elevations.webp",
-              "/assets/plates/tulskaya-furniture.webp",
-              "/assets/plates/tulskaya-ceiling.webp",
-              "/assets/plates/tulskaya-details.webp",
-              "/assets/tulskaya-meeting.webp",
-              "/assets/tulskaya-office.webp",
-              "/assets/tulskaya-lounge.webp"
+              "/assets/officecase-classic-lounge.webp",
+              "/assets/officecase-classic-office.webp",
+              "/assets/officecase-classic-meeting.webp",
+              "/assets/plates/officecase-elevations.webp",
+              "/assets/plates/officecase-furniture.webp",
+              "/assets/plates/officecase-ceiling.webp",
+              "/assets/plates/officecase-details.webp",
+              "/assets/officecase-meeting.webp",
+              "/assets/officecase-office.webp",
+              "/assets/officecase-lounge.webp"
             ]
           },
           {
@@ -224,6 +229,11 @@
             ]
           },
           {
+            "id": "estimates",
+            "title": "Сметное дело",
+            "images": []
+          },
+          {
             "id": "technology",
             "title": "Экосистема PAR",
             "images": []
@@ -239,6 +249,214 @@
             "images": []
           }
         ]
+      }
+    },
+    {
+      "id": "calc",
+      "ru": {
+        "url": "https://parbim.ru/calc/",
+        "title": "Инженерные калькуляторы онлайн — 15 расчётов с PDF | PAR.CALC",
+        "description": "Расчёт трубопроводов, отопления, водоснабжения, лифтов и конструкций. Формулы, справочники коэффициентов и выгрузка результата в PDF."
+      },
+      "en": {
+        "url": "https://parbim.ru/en/calc/",
+        "title": "15 online engineering calculators with PDF reports | PAR.CALC",
+        "description": "Calculate pipe geometry, heating, water demand, lift requirements and structural loads with reference tables and PDF export."
+      }
+    },
+    {
+      "id": "calc/beam",
+      "ru": {
+        "url": "https://parbim.ru/calc/beam/",
+        "title": "Проверка стальной балки на изгиб по СП 16.13330 | PAR.CALC",
+        "description": "Проверка стальной балки на изгиб по СП 16.13330 онлайн. Формула, исходные данные и пояснения к результату. Скачайте расчёт в PDF без регистрации."
+      },
+      "en": {
+        "url": "https://parbim.ru/en/calc/beam/",
+        "title": "Steel beam bending check | PAR.CALC",
+        "description": "Steel beam bending check with input values, calculation notes and a downloadable PDF report. No sign-up needed."
+      }
+    },
+    {
+      "id": "calc/bore",
+      "ru": {
+        "url": "https://parbim.ru/calc/bore/",
+        "title": "Внутренний диаметр трубы по расходу и скорости | PAR.CALC",
+        "description": "Внутренний диаметр трубы по расходу и скорости онлайн. Формула, исходные данные и пояснения к результату. Скачайте расчёт в PDF без регистрации."
+      },
+      "en": {
+        "url": "https://parbim.ru/en/calc/bore/",
+        "title": "Pipe bore from flow and velocity | PAR.CALC",
+        "description": "Pipe bore from flow and velocity with input values, calculation notes and a downloadable PDF report. No sign-up needed."
+      }
+    },
+    {
+      "id": "calc/cabin",
+      "ru": {
+        "url": "https://parbim.ru/calc/cabin/",
+        "title": "Площадь кабины лифта по ГОСТ 33984.1-2023 | PAR.CALC",
+        "description": "Площадь кабины лифта по ГОСТ 33984.1-2023 онлайн. Формула, исходные данные и пояснения к результату. Скачайте расчёт в PDF без регистрации."
+      },
+      "en": {
+        "url": "https://parbim.ru/en/calc/cabin/",
+        "title": "Lift car area and rated load | PAR.CALC",
+        "description": "Lift car area and rated load with input values, calculation notes and a downloadable PDF report. No sign-up needed."
+      }
+    },
+    {
+      "id": "calc/heating",
+      "ru": {
+        "url": "https://parbim.ru/calc/heating/",
+        "title": "Скорость воды в системе отопления по СП 60.13330 | PAR.CALC",
+        "description": "Скорость воды в системе отопления по СП 60.13330 онлайн. Формула, исходные данные и пояснения к результату. Скачайте расчёт в PDF без регистрации."
+      },
+      "en": {
+        "url": "https://parbim.ru/en/calc/heating/",
+        "title": "Heating water velocity and noise limits | PAR.CALC",
+        "description": "Heating water velocity and noise limits with input values, calculation notes and a downloadable PDF report. No sign-up needed."
+      }
+    },
+    {
+      "id": "calc/insulation",
+      "ru": {
+        "url": "https://parbim.ru/calc/insulation/",
+        "title": "Расчёт толщины теплоизоляции трубы | PAR.CALC",
+        "description": "Расчёт толщины теплоизоляции трубы онлайн. Формула, исходные данные и пояснения к результату. Скачайте расчёт в PDF без регистрации."
+      },
+      "en": {
+        "url": "https://parbim.ru/en/calc/insulation/",
+        "title": "Pipe insulation thickness | PAR.CALC",
+        "description": "Pipe insulation thickness with input values, calculation notes and a downloadable PDF report. No sign-up needed."
+      }
+    },
+    {
+      "id": "calc/lifts",
+      "ru": {
+        "url": "https://parbim.ru/calc/lifts/",
+        "title": "Количество лифтов в жилом доме по СП 54.13330 | PAR.CALC",
+        "description": "Количество лифтов в жилом доме по СП 54.13330 онлайн. Формула, исходные данные и пояснения к результату. Скачайте расчёт в PDF без регистрации."
+      },
+      "en": {
+        "url": "https://parbim.ru/en/calc/lifts/",
+        "title": "Residential lift count | PAR.CALC",
+        "description": "Residential lift count with input values, calculation notes and a downloadable PDF report. No sign-up needed."
+      }
+    },
+    {
+      "id": "calc/loads",
+      "ru": {
+        "url": "https://parbim.ru/calc/loads/",
+        "title": "Расчёт нагрузки на перекрытие по СП 20.13330 | PAR.CALC",
+        "description": "Расчёт нагрузки на перекрытие по СП 20.13330 онлайн. Формула, исходные данные и пояснения к результату. Скачайте расчёт в PDF без регистрации."
+      },
+      "en": {
+        "url": "https://parbim.ru/en/calc/loads/",
+        "title": "Floor live load calculator | PAR.CALC",
+        "description": "Floor live load calculator with input values, calculation notes and a downloadable PDF report. No sign-up needed."
+      }
+    },
+    {
+      "id": "calc/offset",
+      "ru": {
+        "url": "https://parbim.ru/calc/offset/",
+        "title": "Расчёт смещения трубы по углу отвода | PAR.CALC",
+        "description": "Расчёт смещения трубы по углу отвода онлайн. Формула, исходные данные и пояснения к результату. Скачайте расчёт в PDF без регистрации."
+      },
+      "en": {
+        "url": "https://parbim.ru/en/calc/offset/",
+        "title": "Pipe offset length by bend angle | PAR.CALC",
+        "description": "Pipe offset length by bend angle with input values, calculation notes and a downloadable PDF report. No sign-up needed."
+      }
+    },
+    {
+      "id": "calc/opening",
+      "ru": {
+        "url": "https://parbim.ru/calc/opening/",
+        "title": "Размер проёма под трубу с изоляцией | PAR.CALC",
+        "description": "Размер проёма под трубу с изоляцией онлайн. Формула, исходные данные и пояснения к результату. Скачайте расчёт в PDF без регистрации."
+      },
+      "en": {
+        "url": "https://parbim.ru/en/calc/opening/",
+        "title": "Opening size for an insulated pipe | PAR.CALC",
+        "description": "Opening size for an insulated pipe with input values, calculation notes and a downloadable PDF report. No sign-up needed."
+      }
+    },
+    {
+      "id": "calc/plate",
+      "ru": {
+        "url": "https://parbim.ru/calc/plate/",
+        "title": "Масса стального листа с учётом допуска толщины | PAR.CALC",
+        "description": "Масса стального листа с учётом допуска толщины онлайн. Формула, исходные данные и пояснения к результату. Скачайте расчёт в PDF без регистрации."
+      },
+      "en": {
+        "url": "https://parbim.ru/en/calc/plate/",
+        "title": "Steel plate mass and thickness tolerance | PAR.CALC",
+        "description": "Steel plate mass and thickness tolerance with input values, calculation notes and a downloadable PDF report. No sign-up needed."
+      }
+    },
+    {
+      "id": "calc/slope",
+      "ru": {
+        "url": "https://parbim.ru/calc/slope/",
+        "title": "Расчёт перепада высот по уклону трубы | PAR.CALC",
+        "description": "Расчёт перепада высот по уклону трубы онлайн. Формула, исходные данные и пояснения к результату. Скачайте расчёт в PDF без регистрации."
+      },
+      "en": {
+        "url": "https://parbim.ru/en/calc/slope/",
+        "title": "Pipe fall from slope | PAR.CALC",
+        "description": "Pipe fall from slope with input values, calculation notes and a downloadable PDF report. No sign-up needed."
+      }
+    },
+    {
+      "id": "calc/surface",
+      "ru": {
+        "url": "https://parbim.ru/calc/surface/",
+        "title": "Площадь окраски трубы по диаметру и длине | PAR.CALC",
+        "description": "Площадь окраски трубы по диаметру и длине онлайн. Формула, исходные данные и пояснения к результату. Скачайте расчёт в PDF без регистрации."
+      },
+      "en": {
+        "url": "https://parbim.ru/en/calc/surface/",
+        "title": "Pipe coating area | PAR.CALC",
+        "description": "Pipe coating area with input values, calculation notes and a downloadable PDF report. No sign-up needed."
+      }
+    },
+    {
+      "id": "calc/velocity",
+      "ru": {
+        "url": "https://parbim.ru/calc/velocity/",
+        "title": "Расчёт скорости воды в трубе | PAR.CALC",
+        "description": "Расчёт скорости воды в трубе онлайн. Формула, исходные данные и пояснения к результату. Скачайте расчёт в PDF без регистрации."
+      },
+      "en": {
+        "url": "https://parbim.ru/en/calc/velocity/",
+        "title": "Water velocity in a pipe | PAR.CALC",
+        "description": "Water velocity in a pipe with input values, calculation notes and a downloadable PDF report. No sign-up needed."
+      }
+    },
+    {
+      "id": "calc/volume",
+      "ru": {
+        "url": "https://parbim.ru/calc/volume/",
+        "title": "Расчёт объёма воды в трубопроводе | PAR.CALC",
+        "description": "Расчёт объёма воды в трубопроводе онлайн. Формула, исходные данные и пояснения к результату. Скачайте расчёт в PDF без регистрации."
+      },
+      "en": {
+        "url": "https://parbim.ru/en/calc/volume/",
+        "title": "Water volume in a pipe | PAR.CALC",
+        "description": "Water volume in a pipe with input values, calculation notes and a downloadable PDF report. No sign-up needed."
+      }
+    },
+    {
+      "id": "calc/water",
+      "ru": {
+        "url": "https://parbim.ru/calc/water/",
+        "title": "Секундный расход воды и коэффициент α по СП 30.13330 | PAR.CALC",
+        "description": "Секундный расход воды и коэффициент α по СП 30.13330 онлайн. Формула, исходные данные и пояснения к результату. Скачайте расчёт в PDF без регистрации."
+      },
+      "en": {
+        "url": "https://parbim.ru/en/calc/water/",
+        "title": "Domestic water demand and coefficient α | PAR.CALC",
+        "description": "Domestic water demand and coefficient α with input values, calculation notes and a downloadable PDF report. No sign-up needed."
       }
     },
     {
@@ -258,78 +476,91 @@
       "id": "services/automation",
       "en": {
         "url": "https://parbim.ru/en/services/automation/",
-        "title": "Engineering design automation",
-        "description": "Developing batch survey processing and documentation workflows. Prototype for quantity adjustment to a target estimate."
+        "title": "Design and survey data automation",
+        "description": "Automate survey processing and schedules with validation, test data and a user guide."
       },
       "ru": {
         "url": "https://parbim.ru/services/automation/",
-        "title": "Автоматизация инженерного проектирования",
-        "description": "Разрабатываем пакетную обработку замеров и подготовку документации. Прототип подбора объёмов для заданной сметной стоимости."
+        "title": "Автоматизация проектирования и обработки обмеров",
+        "description": "Автоматизация обработки обмеров и выпуска ведомостей. Прототип на ваших данных, контроль ошибок и инструкция для команды."
       }
     },
     {
       "id": "services/bim-coordination",
       "en": {
         "url": "https://parbim.ru/en/services/bim-coordination/",
-        "title": "BIM coordination for building services",
-        "description": "MEP coordination, openings and Revit model quality control."
+        "title": "BIM coordination and Revit clash detection",
+        "description": "MEP and structural clash detection, model coordination, issue reports with element IDs and revision checks."
       },
       "ru": {
         "url": "https://parbim.ru/services/bim-coordination/",
-        "title": "BIM-координация инженерных систем",
-        "description": "Увязка инженерных коммуникаций, отверстий и контроль качества моделей Revit."
+        "title": "BIM-координация и проверка коллизий в Revit",
+        "description": "Проверка пересечений инженерных сетей и конструкций в BIM-модели. Реестр коллизий с ID элементов и повторная проверка."
+      }
+    },
+    {
+      "id": "services/estimates",
+      "en": {
+        "url": "https://parbim.ru/en/services/estimates/",
+        "title": "Cost estimates for refurbishment and lift replacement",
+        "description": "Cost estimates, bills of quantities, market price analysis and support through expert review for building and lift projects."
+      },
+      "ru": {
+        "url": "https://parbim.ru/services/estimates/",
+        "title": "Сметы на капремонт и замену лифтов — сопровождение экспертизы",
+        "description": "Составление и проверка смет, ЛСР, ССРСС, ВОР и конъюнктурный анализ цен. Корректировка по замечаниям экспертизы в ГРАНД-Смете."
       }
     },
     {
       "id": "services/heat-substations",
       "en": {
         "url": "https://parbim.ru/en/services/heat-substations/",
-        "title": "Heat substation design",
-        "description": "Thermal schematics, equipment layouts, controls and discipline interfaces."
+        "title": "Heating substation design",
+        "description": "Heating substation layouts, piping diagrams and equipment selection with maintenance and removal access checks."
       },
       "ru": {
         "url": "https://parbim.ru/services/heat-substations/",
         "title": "Проектирование ИТП и тепловых пунктов",
-        "description": "Тепломеханические схемы, компоновка оборудования, автоматизация и задания смежникам."
+        "description": "Компоновка ИТП, подбор и обвязка оборудования, тепломеханические схемы. Проверка проходов и доступа для обслуживания."
       }
     },
     {
       "id": "services/lift-design",
       "en": {
         "url": "https://parbim.ru/en/services/lift-design/",
-        "title": "Lift and elevator shaft design",
-        "description": "Lift replacement, shaft adaptation, support structures and electrical interfaces."
+        "title": "Lift replacement and shaft design",
+        "description": "Lift shaft surveys, opening and support modifications, sections, plans and electrical coordination for replacement projects."
       },
       "ru": {
         "url": "https://parbim.ru/services/lift-design/",
-        "title": "Проектирование лифтов и лифтовых шахт",
-        "description": "Замена лифтов, адаптация шахт, опорные конструкции и задания по электроснабжению."
+        "title": "Проектирование и замена лифтов, обследование шахт",
+        "description": "Проверка размеров шахты, адаптация проёмов и опор под новый лифт. Планы, разрезы и задания строителям и электрикам."
       }
     },
     {
       "id": "services/revit-tools",
       "en": {
         "url": "https://parbim.ru/en/services/revit-tools/",
-        "title": "Revit tools and plugin development",
-        "description": "Working prototype for pipe inspection, issue classification and review status tracking."
+        "title": "Revit API and pyRevit development",
+        "description": "Custom Revit tools for pipe checks, model navigation and parameter management."
       },
       "ru": {
         "url": "https://parbim.ru/services/revit-tools/",
-        "title": "Разработка инструментов и плагинов Revit",
-        "description": "Рабочий прототип проверки трубопроводов с классификацией замечаний и статусами проверки."
+        "title": "Разработка плагинов Revit и команд pyRevit",
+        "description": "Разработка инструментов для Revit на заказ. Автоматизация проверки трубопроводов, навигации по модели и работы с параметрами."
       }
     },
     {
       "id": "services/structures",
       "en": {
         "url": "https://parbim.ru/en/services/structures/",
-        "title": "Reinforced concrete structural design",
-        "description": "Steel structures, connections, analytical models and seismic design studies."
+        "title": "Reinforced concrete detailing",
+        "description": "Reinforced concrete formwork and reinforcement drawings, openings, supports and embedded parts."
       },
       "ru": {
         "url": "https://parbim.ru/services/structures/",
-        "title": "Проектирование железобетонных конструкций (КЖ)",
-        "description": "Металлоконструкции, узлы крепления, расчётные модели и проработка сейсмических воздействий."
+        "title": "Проектирование железобетонных конструкций КЖ",
+        "description": "Разработка КЖ, опалубочные чертежи и схемы армирования. Согласование отверстий, опор и закладных деталей."
       }
     }
   ]

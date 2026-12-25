@@ -1,12 +1,12 @@
 # PAR.BIM
 
-> Независимая инженерная практика Павла Рябинина: архитектура, КЖ, проектирование ИТП и инженерных систем, BIM-координация, лифты и автоматизация Revit.
+> Инженерное портфолио Павла Рябинина. Проектирование и замена лифтов, ИТП, КЖ, сметы, BIM-координация и плагины Revit. 15 онлайн-калькуляторов PAR.CALC.
 
 [JSON](https://parbim.ru/context.json)
 
 ## PAR.BIM / PAR.EXPERT
 
-Павел Рябинин — автор инженерного портфолио PAR.BIM. PAR.EXPERT — инструмент проверки трубопроводов и параметров моделей в Revit. Концепции интерьеров не являются фотографиями выполненных работ.
+Павел Рябинин (Pavel Ryabinin) — автор PAR.BIM. Направления работы — проектирование замены лифтов, ИТП и сметная документация. PAR.CALC — инженерные онлайн-калькуляторы. PAR.EXPERT — инструмент проверки трубопроводов и параметров моделей в Revit. Концепции интерьеров не являются фотографиями выполненных работ.
 
 Pavel Ryabinin publishes engineering work at PAR.BIM. PAR.EXPERT supports pipe and model parameter checks in Revit. Interior concepts do not document completed construction.
 
@@ -14,7 +14,7 @@ Pavel Ryabinin publishes engineering work at PAR.BIM. PAR.EXPERT supports pipe a
 
 ## Русский
 
-- [PAR.BIM — BIM, Revit и инженерное проектирование | Павел Рябинин](https://parbim.ru/): Независимая инженерная практика Павла Рябинина: архитектура, КЖ, проектирование ИТП и инженерных систем, BIM-координация, лифты и автоматизация Revit.
+- [Павел Рябинин — проектирование лифтов, ИТП и BIM](https://parbim.ru/): Инженерное портфолио Павла Рябинина. Проектирование и замена лифтов, ИТП, КЖ, сметы, BIM-координация и плагины Revit. 15 онлайн-калькуляторов PAR.CALC.
   - [Павел Андреевич Рябинин](https://parbim.ru/#about)
   - [Инженерный опыт](https://parbim.ru/#portfolio)
   - [Архитектура и конструкции](https://parbim.ru/#architecture)
@@ -23,20 +23,38 @@ Pavel Ryabinin publishes engineering work at PAR.BIM. PAR.EXPERT supports pipe a
   - [Вертикальный транспорт и металлоконструкции](https://parbim.ru/#vertical)
   - [Серийные проекты в жилом фонде](https://parbim.ru/#series)
   - [Испытания, диагностика и техническая экспертиза](https://parbim.ru/#expertise)
+  - [Сметное дело](https://parbim.ru/#estimates)
   - [Экосистема PAR](https://parbim.ru/#technology)
   - [Инженерные услуги](https://parbim.ru/#services)
   - [Обсудим ваш проект.](https://parbim.ru/#contact)
+- [Инженерные калькуляторы онлайн — 15 расчётов с PDF | PAR.CALC](https://parbim.ru/calc/): Расчёт трубопроводов, отопления, водоснабжения, лифтов и конструкций. Формулы, справочники коэффициентов и выгрузка результата в PDF.
+- [Проверка стальной балки на изгиб по СП 16.13330 | PAR.CALC](https://parbim.ru/calc/beam/): Проверка стальной балки на изгиб по СП 16.13330 онлайн. Формула, исходные данные и пояснения к результату. Скачайте расчёт в PDF без регистрации.
+- [Внутренний диаметр трубы по расходу и скорости | PAR.CALC](https://parbim.ru/calc/bore/): Внутренний диаметр трубы по расходу и скорости онлайн. Формула, исходные данные и пояснения к результату. Скачайте расчёт в PDF без регистрации.
+- [Площадь кабины лифта по ГОСТ 33984.1-2023 | PAR.CALC](https://parbim.ru/calc/cabin/): Площадь кабины лифта по ГОСТ 33984.1-2023 онлайн. Формула, исходные данные и пояснения к результату. Скачайте расчёт в PDF без регистрации.
+- [Скорость воды в системе отопления по СП 60.13330 | PAR.CALC](https://parbim.ru/calc/heating/): Скорость воды в системе отопления по СП 60.13330 онлайн. Формула, исходные данные и пояснения к результату. Скачайте расчёт в PDF без регистрации.
+- [Расчёт толщины теплоизоляции трубы | PAR.CALC](https://parbim.ru/calc/insulation/): Расчёт толщины теплоизоляции трубы онлайн. Формула, исходные данные и пояснения к результату. Скачайте расчёт в PDF без регистрации.
+- [Количество лифтов в жилом доме по СП 54.13330 | PAR.CALC](https://parbim.ru/calc/lifts/): Количество лифтов в жилом доме по СП 54.13330 онлайн. Формула, исходные данные и пояснения к результату. Скачайте расчёт в PDF без регистрации.
+- [Расчёт нагрузки на перекрытие по СП 20.13330 | PAR.CALC](https://parbim.ru/calc/loads/): Расчёт нагрузки на перекрытие по СП 20.13330 онлайн. Формула, исходные данные и пояснения к результату. Скачайте расчёт в PDF без регистрации.
+- [Расчёт смещения трубы по углу отвода | PAR.CALC](https://parbim.ru/calc/offset/): Расчёт смещения трубы по углу отвода онлайн. Формула, исходные данные и пояснения к результату. Скачайте расчёт в PDF без регистрации.
+- [Размер проёма под трубу с изоляцией | PAR.CALC](https://parbim.ru/calc/opening/): Размер проёма под трубу с изоляцией онлайн. Формула, исходные данные и пояснения к результату. Скачайте расчёт в PDF без регистрации.
+- [Масса стального листа с учётом допуска толщины | PAR.CALC](https://parbim.ru/calc/plate/): Масса стального листа с учётом допуска толщины онлайн. Формула, исходные данные и пояснения к результату. Скачайте расчёт в PDF без регистрации.
+- [Расчёт перепада высот по уклону трубы | PAR.CALC](https://parbim.ru/calc/slope/): Расчёт перепада высот по уклону трубы онлайн. Формула, исходные данные и пояснения к результату. Скачайте расчёт в PDF без регистрации.
+- [Площадь окраски трубы по диаметру и длине | PAR.CALC](https://parbim.ru/calc/surface/): Площадь окраски трубы по диаметру и длине онлайн. Формула, исходные данные и пояснения к результату. Скачайте расчёт в PDF без регистрации.
+- [Расчёт скорости воды в трубе | PAR.CALC](https://parbim.ru/calc/velocity/): Расчёт скорости воды в трубе онлайн. Формула, исходные данные и пояснения к результату. Скачайте расчёт в PDF без регистрации.
+- [Расчёт объёма воды в трубопроводе | PAR.CALC](https://parbim.ru/calc/volume/): Расчёт объёма воды в трубопроводе онлайн. Формула, исходные данные и пояснения к результату. Скачайте расчёт в PDF без регистрации.
+- [Секундный расход воды и коэффициент α по СП 30.13330 | PAR.CALC](https://parbim.ru/calc/water/): Секундный расход воды и коэффициент α по СП 30.13330 онлайн. Формула, исходные данные и пояснения к результату. Скачайте расчёт в PDF без регистрации.
 - [Испытания, диагностика и техническая экспертиза](https://parbim.ru/expertise/): Оценка безопасности лифтов, периодическое техническое освидетельствование и электроизмерения в зданиях Йошкар-Олы. Опыт Павла Рябинина.
-- [Автоматизация инженерного проектирования](https://parbim.ru/services/automation/): Разрабатываем пакетную обработку замеров и подготовку документации. Прототип подбора объёмов для заданной сметной стоимости.
-- [BIM-координация инженерных систем](https://parbim.ru/services/bim-coordination/): Увязка инженерных коммуникаций, отверстий и контроль качества моделей Revit.
-- [Проектирование ИТП и тепловых пунктов](https://parbim.ru/services/heat-substations/): Тепломеханические схемы, компоновка оборудования, автоматизация и задания смежникам.
-- [Проектирование лифтов и лифтовых шахт](https://parbim.ru/services/lift-design/): Замена лифтов, адаптация шахт, опорные конструкции и задания по электроснабжению.
-- [Разработка инструментов и плагинов Revit](https://parbim.ru/services/revit-tools/): Рабочий прототип проверки трубопроводов с классификацией замечаний и статусами проверки.
-- [Проектирование железобетонных конструкций (КЖ)](https://parbim.ru/services/structures/): Металлоконструкции, узлы крепления, расчётные модели и проработка сейсмических воздействий.
+- [Автоматизация проектирования и обработки обмеров](https://parbim.ru/services/automation/): Автоматизация обработки обмеров и выпуска ведомостей. Прототип на ваших данных, контроль ошибок и инструкция для команды.
+- [BIM-координация и проверка коллизий в Revit](https://parbim.ru/services/bim-coordination/): Проверка пересечений инженерных сетей и конструкций в BIM-модели. Реестр коллизий с ID элементов и повторная проверка.
+- [Сметы на капремонт и замену лифтов — сопровождение экспертизы](https://parbim.ru/services/estimates/): Составление и проверка смет, ЛСР, ССРСС, ВОР и конъюнктурный анализ цен. Корректировка по замечаниям экспертизы в ГРАНД-Смете.
+- [Проектирование ИТП и тепловых пунктов](https://parbim.ru/services/heat-substations/): Компоновка ИТП, подбор и обвязка оборудования, тепломеханические схемы. Проверка проходов и доступа для обслуживания.
+- [Проектирование и замена лифтов, обследование шахт](https://parbim.ru/services/lift-design/): Проверка размеров шахты, адаптация проёмов и опор под новый лифт. Планы, разрезы и задания строителям и электрикам.
+- [Разработка плагинов Revit и команд pyRevit](https://parbim.ru/services/revit-tools/): Разработка инструментов для Revit на заказ. Автоматизация проверки трубопроводов, навигации по модели и работы с параметрами.
+- [Проектирование железобетонных конструкций КЖ](https://parbim.ru/services/structures/): Разработка КЖ, опалубочные чертежи и схемы армирования. Согласование отверстий, опор и закладных деталей.
 
 ## English
 
-- [PAR.BIM — BIM, Revit and engineering design | Pavel Ryabinin](https://parbim.ru/en/): Pavel Ryabinin’s independent engineering practice: architecture, concrete structures, heat substations, MEP, BIM coordination, lift design and Revit automation.
+- [Pavel Ryabinin — lift design, heating substations and BIM](https://parbim.ru/en/): Pavel Ryabinin’s engineering portfolio. Lift design, heat substations, structural detailing, estimates, BIM coordination, Revit tools and 15 calculators.
   - [Pavel Andreevich Ryabinin](https://parbim.ru/en/#about)
   - [Engineering experience](https://parbim.ru/en/#portfolio)
   - [Architecture & design](https://parbim.ru/en/#architecture)
@@ -45,13 +63,31 @@ Pavel Ryabinin publishes engineering work at PAR.BIM. PAR.EXPERT supports pipe a
   - [Vertical transport & steelwork](https://parbim.ru/en/#vertical)
   - [Residential modernization programmes](https://parbim.ru/en/#series)
   - [Testing, diagnostics and technical assessment](https://parbim.ru/en/#expertise)
+  - [Cost estimating](https://parbim.ru/en/#estimates)
   - [The PAR ecosystem](https://parbim.ru/en/#technology)
   - [Engineering services](https://parbim.ru/en/#services)
   - [Let’s discuss your project.](https://parbim.ru/en/#contact)
+- [15 online engineering calculators with PDF reports | PAR.CALC](https://parbim.ru/en/calc/): Calculate pipe geometry, heating, water demand, lift requirements and structural loads with reference tables and PDF export.
+- [Steel beam bending check | PAR.CALC](https://parbim.ru/en/calc/beam/): Steel beam bending check with input values, calculation notes and a downloadable PDF report. No sign-up needed.
+- [Pipe bore from flow and velocity | PAR.CALC](https://parbim.ru/en/calc/bore/): Pipe bore from flow and velocity with input values, calculation notes and a downloadable PDF report. No sign-up needed.
+- [Lift car area and rated load | PAR.CALC](https://parbim.ru/en/calc/cabin/): Lift car area and rated load with input values, calculation notes and a downloadable PDF report. No sign-up needed.
+- [Heating water velocity and noise limits | PAR.CALC](https://parbim.ru/en/calc/heating/): Heating water velocity and noise limits with input values, calculation notes and a downloadable PDF report. No sign-up needed.
+- [Pipe insulation thickness | PAR.CALC](https://parbim.ru/en/calc/insulation/): Pipe insulation thickness with input values, calculation notes and a downloadable PDF report. No sign-up needed.
+- [Residential lift count | PAR.CALC](https://parbim.ru/en/calc/lifts/): Residential lift count with input values, calculation notes and a downloadable PDF report. No sign-up needed.
+- [Floor live load calculator | PAR.CALC](https://parbim.ru/en/calc/loads/): Floor live load calculator with input values, calculation notes and a downloadable PDF report. No sign-up needed.
+- [Pipe offset length by bend angle | PAR.CALC](https://parbim.ru/en/calc/offset/): Pipe offset length by bend angle with input values, calculation notes and a downloadable PDF report. No sign-up needed.
+- [Opening size for an insulated pipe | PAR.CALC](https://parbim.ru/en/calc/opening/): Opening size for an insulated pipe with input values, calculation notes and a downloadable PDF report. No sign-up needed.
+- [Steel plate mass and thickness tolerance | PAR.CALC](https://parbim.ru/en/calc/plate/): Steel plate mass and thickness tolerance with input values, calculation notes and a downloadable PDF report. No sign-up needed.
+- [Pipe fall from slope | PAR.CALC](https://parbim.ru/en/calc/slope/): Pipe fall from slope with input values, calculation notes and a downloadable PDF report. No sign-up needed.
+- [Pipe coating area | PAR.CALC](https://parbim.ru/en/calc/surface/): Pipe coating area with input values, calculation notes and a downloadable PDF report. No sign-up needed.
+- [Water velocity in a pipe | PAR.CALC](https://parbim.ru/en/calc/velocity/): Water velocity in a pipe with input values, calculation notes and a downloadable PDF report. No sign-up needed.
+- [Water volume in a pipe | PAR.CALC](https://parbim.ru/en/calc/volume/): Water volume in a pipe with input values, calculation notes and a downloadable PDF report. No sign-up needed.
+- [Domestic water demand and coefficient α | PAR.CALC](https://parbim.ru/en/calc/water/): Domestic water demand and coefficient α with input values, calculation notes and a downloadable PDF report. No sign-up needed.
 - [Testing, diagnostics and technical assessment](https://parbim.ru/en/expertise/): Pavel Ryabinin’s experience in lift safety assessment, periodic inspection and electrical testing in buildings in Yoshkar-Ola.
-- [Engineering design automation](https://parbim.ru/en/services/automation/): Developing batch survey processing and documentation workflows. Prototype for quantity adjustment to a target estimate.
-- [BIM coordination for building services](https://parbim.ru/en/services/bim-coordination/): MEP coordination, openings and Revit model quality control.
-- [Heat substation design](https://parbim.ru/en/services/heat-substations/): Thermal schematics, equipment layouts, controls and discipline interfaces.
-- [Lift and elevator shaft design](https://parbim.ru/en/services/lift-design/): Lift replacement, shaft adaptation, support structures and electrical interfaces.
-- [Revit tools and plugin development](https://parbim.ru/en/services/revit-tools/): Working prototype for pipe inspection, issue classification and review status tracking.
-- [Reinforced concrete structural design](https://parbim.ru/en/services/structures/): Steel structures, connections, analytical models and seismic design studies.
+- [Design and survey data automation](https://parbim.ru/en/services/automation/): Automate survey processing and schedules with validation, test data and a user guide.
+- [BIM coordination and Revit clash detection](https://parbim.ru/en/services/bim-coordination/): MEP and structural clash detection, model coordination, issue reports with element IDs and revision checks.
+- [Cost estimates for refurbishment and lift replacement](https://parbim.ru/en/services/estimates/): Cost estimates, bills of quantities, market price analysis and support through expert review for building and lift projects.
+- [Heating substation design](https://parbim.ru/en/services/heat-substations/): Heating substation layouts, piping diagrams and equipment selection with maintenance and removal access checks.
+- [Lift replacement and shaft design](https://parbim.ru/en/services/lift-design/): Lift shaft surveys, opening and support modifications, sections, plans and electrical coordination for replacement projects.
+- [Revit API and pyRevit development](https://parbim.ru/en/services/revit-tools/): Custom Revit tools for pipe checks, model navigation and parameter management.
+- [Reinforced concrete detailing](https://parbim.ru/en/services/structures/): Reinforced concrete formwork and reinforcement drawings, openings, supports and embedded parts.

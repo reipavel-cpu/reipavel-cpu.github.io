@@ -1,4 +1,4 @@
-function zoneElements(doc){return Array.from(doc.querySelectorAll("header,.modes,main section,footer")).slice(0,64);}
+function zoneElements(doc){return Array.from(doc.querySelectorAll("header,.modes,main section,footer")).sort((a,b)=>Number(a.id==="estimates")-Number(b.id==="estimates")).slice(0,64);}
 (function installCollector(rev){
   "use strict";
   if(window.top!==window||navigator.globalPrivacyControl||navigator.doNotTrack==="1"||window.doNotTrack==="1")return;

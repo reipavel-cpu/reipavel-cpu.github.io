@@ -61,7 +61,7 @@ html[data-season=winter] .par-winter::before{opacity:.35}html[data-season=winter
 .par-phi-curve{translate:var(--par-phi-x,0) var(--par-phi-y,0);transition:translate .45s ease-out}
 .par-geo{background:linear-gradient(145deg,#102b40,#0c1e30);padding:clamp(12px,2.4vw,25px)}
 .par-geo-frame{position:relative;max-width:950px;margin:12px auto 16px}.par-geo-map{display:block;width:100%;height:auto;overflow:visible}.par-geo-panel{fill:url(#par-geo-grid);stroke:#7297a04d;stroke-width:1}.par-geo-land{fill:#4e8d9d20;stroke:#80bac29c;stroke-width:1.05;stroke-linejoin:round}.par-geo-label{fill:#b5cbd0;font-size:10px;letter-spacing:.06em}.par-geo-pin{cursor:pointer;outline:none}.par-geo-hit{fill:transparent;stroke:none}.par-geo-halo{fill:#e2c47c26;stroke:#e2c47c80;stroke-width:.7}.par-geo-dot{fill:#ffe0a2}.par-geo-pin:hover .par-geo-halo,.par-geo-pin:focus .par-geo-halo,.par-geo-pin.is-active .par-geo-halo{fill:#e2c47c66;stroke:#fff4d0;stroke-width:1.6}.par-geo-readout{display:block;min-height:1.8em;text-align:center;color:#ffe0a2;font-size:clamp(13px,1.6vw,16px);letter-spacing:.07em}.par-geo-names{font-size:13px}.par-geo-note{display:block;color:var(--muted);font-size:11px;margin-top:8px}
-.par-tulskaya{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);}.par-tulskaya h3{color:var(--gold);margin-bottom:13px}.par-tulskaya .gallery .feature img{background:#102438;object-fit:contain}
+.par-officecase{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);}.par-officecase h3{color:var(--gold);margin-bottom:13px}.par-officecase .gallery .feature img{background:#102438;object-fit:contain}
 .nav a,.btn,.case,.system,.overview a{position:relative;transition:border-color .2s,box-shadow .2s,filter .2s;background-image:radial-gradient(ellipse at var(--par-card-x,-100px) var(--par-card-y,-100px),#edc77d1c,transparent 120px)}
 .nav a:hover,.btn:hover,.case:hover,.system:hover,.overview a:hover{border-color:#d7bb79a0;box-shadow:0 6px 24px #020e1960,inset 0 1px 0 #f7d58a36}
 .nav a:focus-visible,.btn:focus-visible,.crest:focus-visible{outline:2px solid #f4d791;outline-offset:3px}
@@ -84,24 +84,24 @@ main.shell .gallery{border:1px solid #d7bb7955;border-radius:8px;background:#0b1
 main.shell .gallery .feature,main.shell .gallery .thumbs button{min-width:0;border-color:#d7bb794d}
 main.shell .gallery img{max-width:100%}
 main.shell .gallery .thumbs button[aria-pressed=true]{border-color:#f1d494}
-main.shell .par-tulskaya{padding:clamp(14px,2vw,24px);background:#102438;border:1px solid #d7bb7960;border-radius:8px}
-main.shell .par-tulskaya .gallery{margin-bottom:0}
+main.shell .par-officecase{padding:clamp(14px,2vw,24px);background:#102438;border:1px solid #d7bb7960;border-radius:8px}
+main.shell .par-officecase .gallery{margin-bottom:0}
 html[data-mode=engineering] main.shell>.section{padding:clamp(18px,3.8vw,36px)}
-html[data-mode=studio] main.shell .par-tulskaya img{filter:none}
+html[data-mode=studio] main.shell .par-officecase img{filter:none}
 body>main:not(.shell)>section p{color:#cbd8db}
 @media(max-width:720px){body{--par-panel-radius:9px}.par-visual{opacity:.23}main.shell>.section,main.shell>.contact,main.shell>.hero,body>main:not(.shell)>section{padding:clamp(12px,4vw,22px);margin-block:16px}main.shell .case-grid{gap:9px}main.shell .case{padding:13px}main.shell .gallery{padding:6px}html[data-mode=engineering] main.shell>.section{padding:clamp(12px,4vw,22px)}}
 
-/* Tulskaya: distinct classic interiors, original drawing excerpts, alternate concept. */
+/* officecase: distinct classic interiors, original drawing excerpts, alternate concept. */
 .par-case-subhead{margin:clamp(16px,2vw,24px) 0 10px;color:#e4c990;font-size:clamp(15px,1.5vw,19px);font-weight:600;letter-spacing:.025em}
-.par-tulskaya-alt{margin-top:20px;border:1px solid #d7bb7940;border-radius:7px;padding:12px;background:#0d2032}
-.par-tulskaya-alt summary{color:#e4c990;cursor:pointer;font-weight:600;padding:4px 2px}
-.par-tulskaya-alt[open] summary{margin-bottom:12px}
+.par-officecase-alt{margin-top:20px;border:1px solid #d7bb7940;border-radius:7px;padding:12px;background:#0d2032}
+.par-officecase-alt summary{color:#e4c990;cursor:pointer;font-weight:600;padding:4px 2px}
+.par-officecase-alt[open] summary{margin-bottom:12px}
 .par-drawing-gallery .feature img,.par-drawing-gallery .thumbs img{background:#fff!important;object-fit:contain;filter:none!important}
 html[data-mode=studio] .par-drawing-gallery img{filter:none!important}
 
 /* Novolikeevo / Golden6 */
 .par-novolikeevo{margin:20px 0;padding:clamp(12px,2vw,24px);background:#102438;border:1px solid #d7bb7960;border-radius:8px;min-width:0}
-.par-novolikeevo>h3{color:#f0d496;margin-bottom:12px}.par-nov-note{font-size:12px;color:#b9c9d0;margin:-12px 0 20px}.par-novolikeevo .gallery img{filter:none!important}.par-novolikeevo .gallery .feature img{background:#e5e8eb;object-fit:contain}.par-novolikeevo .par-tulskaya-alt .gallery{margin-bottom:0}
+.par-novolikeevo>h3{color:#f0d496;margin-bottom:12px}.par-nov-note{font-size:12px;color:#b9c9d0;margin:-12px 0 20px}.par-novolikeevo .gallery img{filter:none!important}.par-novolikeevo .gallery .feature img{background:#e5e8eb;object-fit:contain}.par-novolikeevo .par-officecase-alt .gallery{margin-bottom:0}
 
 /* Golden7 / physical globe: no political borders */
 .par-globe{background:radial-gradient(ellipse at 29% 42%,#20475b80,transparent 58%),linear-gradient(145deg,#102b40,#0c1e30);padding:clamp(12px,2.4vw,25px)}
