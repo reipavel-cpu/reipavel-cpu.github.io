@@ -49,6 +49,7 @@ Pavel Ryabinin publishes engineering work at PAR.BIM. PAR.EXPERT supports pipe a
 - [Сметы на капремонт и замену лифтов — сопровождение экспертизы](https://parbim.ru/services/estimates/): Составление и проверка смет, ЛСР, ССРСС, ВОР и конъюнктурный анализ цен. Корректировка по замечаниям экспертизы в ГРАНД-Смете.
 - [Проектирование ИТП и тепловых пунктов](https://parbim.ru/services/heat-substations/): Компоновка ИТП, подбор и обвязка оборудования, тепломеханические схемы. Проверка проходов и доступа для обслуживания.
 - [Проектирование и замена лифтов, обследование шахт](https://parbim.ru/services/lift-design/): Проверка размеров шахты, адаптация проёмов и опор под новый лифт. Планы, разрезы и задания строителям и электрикам.
+- [Сопровождение экспертизы проектной и сметной документации](https://parbim.ru/services/review/): Разбор замечаний экспертизы, корректировка смет, проверка комплектности и подготовка ответов со ссылками на листы проекта.
 - [Разработка плагинов Revit и команд pyRevit](https://parbim.ru/services/revit-tools/): Разработка инструментов для Revit на заказ. Автоматизация проверки трубопроводов, навигации по модели и работы с параметрами.
 - [Проектирование железобетонных конструкций КЖ](https://parbim.ru/services/structures/): Разработка КЖ, опалубочные чертежи и схемы армирования. Согласование отверстий, опор и закладных деталей.
 
@@ -89,5 +90,6 @@ Pavel Ryabinin publishes engineering work at PAR.BIM. PAR.EXPERT supports pipe a
 - [Cost estimates for refurbishment and lift replacement](https://parbim.ru/en/services/estimates/): Cost estimates, bills of quantities, market price analysis and support through expert review for building and lift projects.
 - [Heating substation design](https://parbim.ru/en/services/heat-substations/): Heating substation layouts, piping diagrams and equipment selection with maintenance and removal access checks.
 - [Lift replacement and shaft design](https://parbim.ru/en/services/lift-design/): Lift shaft surveys, opening and support modifications, sections, plans and electrical coordination for replacement projects.
+- [Design and cost estimate review support](https://parbim.ru/en/services/review/): Review comments, check supporting documents and prepare revisions to estimates and responses for technical review.
 - [Revit API and pyRevit development](https://parbim.ru/en/services/revit-tools/): Custom Revit tools for pipe checks, model navigation and parameter management.
 - [Reinforced concrete detailing](https://parbim.ru/en/services/structures/): Reinforced concrete formwork and reinforcement drawings, openings, supports and embedded parts.

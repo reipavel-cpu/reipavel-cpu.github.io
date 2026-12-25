@@ -538,6 +538,19 @@
       }
     },
     {
+      "id": "services/review",
+      "en": {
+        "url": "https://parbim.ru/en/services/review/",
+        "title": "Design and cost estimate review support",
+        "description": "Review comments, check supporting documents and prepare revisions to estimates and responses for technical review."
+      },
+      "ru": {
+        "url": "https://parbim.ru/services/review/",
+        "title": "Сопровождение экспертизы проектной и сметной документации",
+        "description": "Разбор замечаний экспертизы, корректировка смет, проверка комплектности и подготовка ответов со ссылками на листы проекта."
+      }
+    },
+    {
       "id": "services/revit-tools",
       "en": {
         "url": "https://parbim.ru/en/services/revit-tools/",
