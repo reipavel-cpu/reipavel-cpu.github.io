@@ -3,7 +3,7 @@ function zoneElements(doc){return Array.from(doc.querySelectorAll("header,.modes
   "use strict";
   if(window.top!==window||navigator.globalPrivacyControl||navigator.doNotTrack==="1"||window.doNotTrack==="1")return;
   const key="parbim-heat-consent-v2",en=document.documentElement.lang==="en";
-  const t=en?{prefs:"Analytics settings",body:"Allow aggregate page views and interaction statistics via Cloudflare to improve navigation? Clicks (including Telegram and email links), approximate cursor position and visible sections are aggregated. No recordings or entered text.",yes:"Allow analytics",no:"Decline",stop:"Analytics off",on:"Analytics on"}:{prefs:"Настройки аналитики",body:"Разрешить сбор статистики просмотров и взаимодействий через Cloudflare для улучшения сайта? Собираются суммарные клики (включая Telegram и почту), положение курсора и видимые разделы. Без записей экрана и введённого текста.",yes:"Разрешить",no:"Отказаться",stop:"Аналитика отключена",on:"Аналитика включена"};
+  const t=en?{prefs:"Analytics settings",body:"Allow aggregate page views and interaction statistics via Cloudflare to improve navigation? Clicks (including Telegram, email links, opening an enquiry and preparing a draft), approximate cursor position and visible sections are aggregated. No recordings or entered text.",yes:"Allow analytics",no:"Decline",stop:"Analytics off",on:"Analytics on"}:{prefs:"Настройки аналитики",body:"Разрешить сбор статистики просмотров и взаимодействий через Cloudflare для улучшения сайта? Собираются суммарные клики (включая Telegram, почту, открытие формы и подготовку черновика), положение курсора и видимые разделы. Без записей экрана и введённого текста.",yes:"Разрешить",no:"Отказаться",stop:"Аналитика отключена",on:"Аналитика включена"};
   const root=document.createElement("div");root.dataset.heatIgnore="1";root.style.cssText="position:fixed;right:12px;bottom:12px;z-index:99999;font:13px/1.45 system-ui,sans-serif;max-width:min(350px,calc(100vw - 24px));color:#f3efe4";
   const panel=document.createElement("div");panel.hidden=true;panel.style.cssText="padding:14px;background:#102438;border:1px solid #d7bb79;border-radius:12px;box-shadow:0 6px 24px #0005;margin-bottom:6px";
   const msg=document.createElement("p");msg.textContent=t.body;msg.style.margin="0 0 10px";panel.append(msg);
@@ -29,7 +29,7 @@ function zoneElements(doc){return Array.from(doc.querySelectorAll("header,.modes
   const identify=()=>bucket()+"|"+mode();
   let firstView=true;
   function flush(contact){
-    if(contact!=="telegram"&&contact!=="email")contact=undefined;
+    if(!["telegram","email","form_open","draft_ready"].includes(contact))contact=undefined;
     if(!enabled)return;
     const [device,mode]=profile.split("|");
     if(contact||start||depth.some(Boolean)||pending.size){
@@ -69,6 +69,9 @@ function zoneElements(doc){return Array.from(doc.querySelectorAll("header,.modes
     if(/^https:\/\/t\.me\/bim_pablo(?:[/?#]|$)/i.test(href))flush("telegram");
     else if(/^mailto:i@prej\.ru(?:[?#]|$)/i.test(href))flush("email");
   }
+  // Only count fixed milestones. Never pass the dialog or its fields to the collector.
+  document.addEventListener("par:brief-open",()=>{if(enabled)flush("form_open");});
+  document.addEventListener("par:brief-draft",()=>{if(enabled)flush("draft_ready");});
   function scrolling(){if(!enabled)return;activity();measureDepth();}
   function measureDepth(){
     const h=document.documentElement.scrollHeight;
@@ -102,4 +105,4 @@ function zoneElements(doc){return Array.from(doc.querySelectorAll("header,.modes
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){flush();pointer=null;}else if(enabled){lastTick=lastActive=Date.now();}});
   window.addEventListener("pagehide",flush);
 })("2");
-// Pages analytics v6
+// Pages analytics v12

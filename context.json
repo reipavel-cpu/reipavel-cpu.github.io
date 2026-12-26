@@ -7,7 +7,7 @@
       "en": {
         "url": "https://parbim.ru/en/",
         "title": "Pavel Ryabinin — lift design, heating substations and BIM",
-        "description": "Pavel Ryabinin’s engineering portfolio. Lift design, heat substations, structural detailing, estimates, BIM coordination, Revit tools and 15 calculators.",
+        "description": "Pavel Ryabinin’s engineering portfolio. Lift design, heat substations, structural detailing, estimates, BIM coordination, Revit tools and 25 calculators.",
         "sections": [
           {
             "id": "about",
@@ -130,7 +130,7 @@
       "ru": {
         "url": "https://parbim.ru/",
         "title": "Павел Рябинин — проектирование лифтов, ИТП и BIM",
-        "description": "Инженерное портфолио Павла Рябинина. Проектирование и замена лифтов, ИТП, КЖ, сметы, BIM-координация и плагины Revit. 15 онлайн-калькуляторов PAR.CALC.",
+        "description": "Инженерное портфолио Павла Рябинина. Проектирование и замена лифтов, ИТП, КЖ, сметы, BIM-координация и плагины Revit. 25 онлайн-калькуляторов PAR.CALC.",
         "sections": [
           {
             "id": "about",
@@ -255,12 +255,12 @@
       "id": "calc",
       "ru": {
         "url": "https://parbim.ru/calc/",
-        "title": "Инженерные калькуляторы онлайн — 15 расчётов с PDF | PAR.CALC",
+        "title": "Инженерные калькуляторы онлайн — 25 расчётов с PDF | PAR.CALC",
         "description": "Расчёт трубопроводов, отопления, водоснабжения, лифтов и конструкций. Формулы, справочники коэффициентов и выгрузка результата в PDF."
       },
       "en": {
         "url": "https://parbim.ru/en/calc/",
-        "title": "15 online engineering calculators with PDF reports | PAR.CALC",
+        "title": "25 online engineering calculators with PDF reports | PAR.CALC",
         "description": "Calculate pipe geometry, heating, water demand, lift requirements and structural loads with reference tables and PDF export."
       }
     },
@@ -301,6 +301,84 @@
         "url": "https://parbim.ru/en/calc/cabin/",
         "title": "Lift car area and rated load | PAR.CALC",
         "description": "Lift car area and rated load with input values, calculation notes and a downloadable PDF report. No sign-up needed."
+      }
+    },
+    {
+      "id": "calc/concrete",
+      "ru": {
+        "url": "https://parbim.ru/calc/concrete/",
+        "title": "Объём бетона для плиты, стены или фундамента | PAR.CALC",
+        "description": "Объём бетона для плиты, стены или фундамента онлайн. Введите свои данные, проверьте формулу на примере и скачайте результат в PDF."
+      },
+      "en": {
+        "url": "https://parbim.ru/en/calc/concrete/",
+        "title": "Concrete volume for slabs, walls or footings | PAR.CALC",
+        "description": "Concrete volume for slabs, walls or footings calculator with a worked example, formula and downloadable PDF."
+      }
+    },
+    {
+      "id": "calc/expansion-volume",
+      "ru": {
+        "url": "https://parbim.ru/calc/expansion-volume/",
+        "title": "Изменение объёма жидкости при нагреве | PAR.CALC",
+        "description": "Изменение объёма жидкости при нагреве онлайн. Введите свои данные, проверьте формулу на примере и скачайте результат в PDF."
+      },
+      "en": {
+        "url": "https://parbim.ru/en/calc/expansion-volume/",
+        "title": "Thermal expansion of a fluid from density changes | PAR.CALC",
+        "description": "Thermal expansion of a fluid from density changes calculator with a worked example, formula and downloadable PDF."
+      }
+    },
+    {
+      "id": "calc/friction-loss",
+      "ru": {
+        "url": "https://parbim.ru/calc/friction-loss/",
+        "title": "Потери давления в трубе по Дарси — Вейсбаху | PAR.CALC",
+        "description": "Потери давления в трубе по Дарси — Вейсбаху онлайн. Введите свои данные, проверьте формулу на примере и скачайте результат в PDF."
+      },
+      "en": {
+        "url": "https://parbim.ru/en/calc/friction-loss/",
+        "title": "Darcy–Weisbach pipe pressure loss | PAR.CALC",
+        "description": "Darcy–Weisbach pipe pressure loss calculator with a worked example, formula and downloadable PDF."
+      }
+    },
+    {
+      "id": "calc/heat-flow",
+      "ru": {
+        "url": "https://parbim.ru/calc/heat-flow/",
+        "title": "Расход теплоносителя по мощности и перепаду температур | PAR.CALC",
+        "description": "Расход теплоносителя по мощности и перепаду температур онлайн. Введите свои данные, проверьте формулу на примере и скачайте результат в PDF."
+      },
+      "en": {
+        "url": "https://parbim.ru/en/calc/heat-flow/",
+        "title": "Heat transfer fluid flow from power and temperature drop | PAR.CALC",
+        "description": "Heat transfer fluid flow from power and temperature drop calculator with a worked example, formula and downloadable PDF."
+      }
+    },
+    {
+      "id": "calc/heat-load",
+      "ru": {
+        "url": "https://parbim.ru/calc/heat-load/",
+        "title": "Тепловая мощность по расходу и перепаду температур | PAR.CALC",
+        "description": "Тепловая мощность по расходу и перепаду температур онлайн. Введите свои данные, проверьте формулу на примере и скачайте результат в PDF."
+      },
+      "en": {
+        "url": "https://parbim.ru/en/calc/heat-load/",
+        "title": "Heat duty from flow and temperature difference | PAR.CALC",
+        "description": "Heat duty from flow and temperature difference calculator with a worked example, formula and downloadable PDF."
+      }
+    },
+    {
+      "id": "calc/heat-units",
+      "ru": {
+        "url": "https://parbim.ru/calc/heat-units/",
+        "title": "Перевод кВт, Гкал/ч и МВт | PAR.CALC",
+        "description": "Перевод кВт, Гкал/ч и МВт онлайн. Введите свои данные, проверьте формулу на примере и скачайте результат в PDF."
+      },
+      "en": {
+        "url": "https://parbim.ru/en/calc/heat-units/",
+        "title": "Convert kW, Gcal/h and MW | PAR.CALC",
+        "description": "Convert kW, Gcal/h and MW calculator with a worked example, formula and downloadable PDF."
       }
     },
     {
@@ -395,6 +473,45 @@
       }
     },
     {
+      "id": "calc/pump-power",
+      "ru": {
+        "url": "https://parbim.ru/calc/pump-power/",
+        "title": "Мощность насоса по расходу, напору и КПД | PAR.CALC",
+        "description": "Мощность насоса по расходу, напору и КПД онлайн. Введите свои данные, проверьте формулу на примере и скачайте результат в PDF."
+      },
+      "en": {
+        "url": "https://parbim.ru/en/calc/pump-power/",
+        "title": "Pump power from flow, head and efficiency | PAR.CALC",
+        "description": "Pump power from flow, head and efficiency calculator with a worked example, formula and downloadable PDF."
+      }
+    },
+    {
+      "id": "calc/rebar",
+      "ru": {
+        "url": "https://parbim.ru/calc/rebar/",
+        "title": "Масса арматуры по диаметру и длине стержней | PAR.CALC",
+        "description": "Масса арматуры по диаметру и длине стержней онлайн. Введите свои данные, проверьте формулу на примере и скачайте результат в PDF."
+      },
+      "en": {
+        "url": "https://parbim.ru/en/calc/rebar/",
+        "title": "Rebar mass by diameter, length and bar count | PAR.CALC",
+        "description": "Rebar mass by diameter, length and bar count calculator with a worked example, formula and downloadable PDF."
+      }
+    },
+    {
+      "id": "calc/shaft",
+      "ru": {
+        "url": "https://parbim.ru/calc/shaft/",
+        "title": "Площадь и периметр шахты лифта в свету | PAR.CALC",
+        "description": "Площадь и периметр шахты лифта в свету онлайн. Введите свои данные, проверьте формулу на примере и скачайте результат в PDF."
+      },
+      "en": {
+        "url": "https://parbim.ru/en/calc/shaft/",
+        "title": "Clear area and perimeter of a lift shaft | PAR.CALC",
+        "description": "Clear area and perimeter of a lift shaft calculator with a worked example, formula and downloadable PDF."
+      }
+    },
+    {
       "id": "calc/slope",
       "ru": {
         "url": "https://parbim.ru/calc/slope/",
@@ -418,6 +535,19 @@
         "url": "https://parbim.ru/en/calc/surface/",
         "title": "Pipe coating area | PAR.CALC",
         "description": "Pipe coating area with input values, calculation notes and a downloadable PDF report. No sign-up needed."
+      }
+    },
+    {
+      "id": "calc/tube-mass",
+      "ru": {
+        "url": "https://parbim.ru/calc/tube-mass/",
+        "title": "Масса профильной трубы по размерам и длине | PAR.CALC",
+        "description": "Масса профильной трубы по размерам и длине онлайн. Введите свои данные, проверьте формулу на примере и скачайте результат в PDF."
+      },
+      "en": {
+        "url": "https://parbim.ru/en/calc/tube-mass/",
+        "title": "Rectangular hollow section mass by size and length | PAR.CALC",
+        "description": "Rectangular hollow section mass by size and length calculator with a worked example, formula and downloadable PDF."
       }
     },
     {
@@ -460,6 +590,123 @@
       }
     },
     {
+      "id": "cases",
+      "ru": {
+        "url": "https://parbim.ru/cases/",
+        "title": "Примеры работ по сметам, лифтам, ИТП и BIM",
+        "description": "Разборы смет, замечаний экспертизы, замены лифтов и компоновки ИТП. Показываю, что проверял в проекте и как фиксировал результат."
+      },
+      "en": {
+        "url": "https://parbim.ru/en/cases/",
+        "title": "Cost estimating, lifts, heat substations and BIM case studies",
+        "description": "Field notes on estimating, design review, lift replacement, plant layout and BIM. Each note explains the task, my role and the checks involved."
+      }
+    },
+    {
+      "id": "cases/bim-openings",
+      "ru": {
+        "url": "https://parbim.ru/cases/bim-openings/",
+        "title": "Проверка проходок в BIM-модели. Когда закрывать коллизию",
+        "description": "Как проверить пересечение изолированной трубы со стеной, сопоставить его с заданием на отверстие и передать вопрос конструктору."
+      },
+      "en": {
+        "url": "https://parbim.ru/en/cases/bim-openings/",
+        "title": "BIM penetration checks. When is a clash ready to close?",
+        "description": "Check an insulated pipe crossing a wall, compare it with the opening request and pass a clear issue to the structural designer."
+      }
+    },
+    {
+      "id": "cases/food-service-lift",
+      "ru": {
+        "url": "https://parbim.ru/cases/food-service-lift/",
+        "title": "Грузовой подъёмник для готовой пищи. Как составить задание на поставку",
+        "description": "От маршрута тележек до проёма двери и отделки кабины. Какие условия стоит показать на плане и какие габариты запросить у поставщика."
+      },
+      "en": {
+        "url": "https://parbim.ru/en/cases/food-service-lift/",
+        "title": "Specifying a goods lift for prepared meals",
+        "description": "From the path of a heated food trolley to clear door openings and car finishes. What to show on the plan and which dimensions the supplier should confirm."
+      }
+    },
+    {
+      "id": "cases/lift-rail-estimate",
+      "ru": {
+        "url": "https://parbim.ru/cases/lift-rail-estimate/",
+        "title": "Смета на замену лифта в МКД с заменой направляющих и без",
+        "description": "Как сравнить два варианта работ, сверить ведомость объёмов с предложением завода и найти повторный учёт направляющих в локальной смете."
+      },
+      "en": {
+        "url": "https://parbim.ru/en/cases/lift-rail-estimate/",
+        "title": "Costing a residential lift replacement with and without new guide rails",
+        "description": "Compare the scope of two lift replacement options and check the supplier’s quotation against the bill of quantities to spot duplicate material costs."
+      }
+    },
+    {
+      "id": "cases/lift-replacement-series",
+      "ru": {
+        "url": "https://parbim.ru/cases/lift-replacement-series/",
+        "title": "Серийная замена лифтов в многоквартирных домах",
+        "description": "Какие части проекта можно повторить и что проверяют для каждой шахты. Как вести изменения, если в серии домов меняется задание на оборудование."
+      },
+      "en": {
+        "url": "https://parbim.ru/en/cases/lift-replacement-series/",
+        "title": "Managing a residential lift replacement programme",
+        "description": "Which design details can be shared and which need individual checks? A way to track changes to the equipment brief across multiple lift shafts."
+      }
+    },
+    {
+      "id": "cases/plant-maintenance",
+      "ru": {
+        "url": "https://parbim.ru/cases/plant-maintenance/",
+        "title": "Компоновка ИТП. Как проверить путь замены теплообменника",
+        "description": "Проверка обслуживания индивидуального теплового пункта в стеснённом помещении. Как учесть разборку аппарата, изоляцию труб и поворот у двери."
+      },
+      "en": {
+        "url": "https://parbim.ru/en/cases/plant-maintenance/",
+        "title": "Heating substation layout. Can the heat exchanger be replaced?",
+        "description": "A maintenance access study for a compact heating substation, including exchanger dismantling, pipe insulation and the turn at the door."
+      }
+    },
+    {
+      "id": "cases/public-office-review",
+      "ru": {
+        "url": "https://parbim.ru/cases/public-office-review/",
+        "title": "Капитальный ремонт административного здания. Сметный раздел и госэкспертиза",
+        "description": "Обезличенный пример прохождения государственной экспертизы. Как связать объёмы работ, обоснование цен и сметные расчёты при корректировке проекта."
+      },
+      "en": {
+        "url": "https://parbim.ru/en/cases/public-office-review/",
+        "title": "Major refurbishment of an office building. Cost estimates and state review",
+        "description": "An anonymised project that completed Russian state expert review. How quantities, price evidence and estimates stay aligned when a design changes."
+      }
+    },
+    {
+      "id": "cases/quantity-review",
+      "ru": {
+        "url": "https://parbim.ru/cases/quantity-review/",
+        "title": "Как ответить на замечание экспертизы об объёме работ",
+        "description": "Учебный пример ответа по ведомости объёмов работ. Откуда берётся площадь, как проверить вычеты и какие документы приложить к ответу."
+      },
+      "en": {
+        "url": "https://parbim.ru/en/cases/quantity-review/",
+        "title": "Responding to a reviewer’s question about a work quantity",
+        "description": "A worked example of tracing a finish area back to drawings, checking deductions and preparing a clear response with supporting documents."
+      }
+    },
+    {
+      "id": "cases/revit-issue-navigation",
+      "ru": {
+        "url": "https://parbim.ru/cases/revit-issue-navigation/",
+        "title": "Переход от замечания к элементу на плане и в 3D",
+        "description": "Как организовать разбор замечаний в модели здания. Выбор уровня, локальный трёхмерный вид и возврат к отложенным вопросам."
+      },
+      "en": {
+        "url": "https://parbim.ru/en/cases/revit-issue-navigation/",
+        "title": "From an issue record to the same element in plan and 3D",
+        "description": "A model review workflow for locating a clash on the correct level, opening a local 3D view and returning to deferred issues."
+      }
+    },
+    {
       "id": "expertise",
       "en": {
         "url": "https://parbim.ru/en/expertise/",
@@ -473,15 +720,28 @@
       }
     },
     {
+      "id": "services",
+      "en": {
+        "url": "https://parbim.ru/en/services/",
+        "title": "Engineering services across Russia — lifts, estimates, heating and BIM",
+        "description": "Lift and heat substation design, cost estimates, review support, structures, BIM and Revit tools for projects across Russia."
+      },
+      "ru": {
+        "url": "https://parbim.ru/services/",
+        "title": "Инженерные услуги по России — лифты, сметы, ИТП и BIM",
+        "description": "Проектирование лифтов и ИТП, сметы, сопровождение экспертизы, КЖ, BIM и инструменты Revit. Работаем с объектами по всей России."
+      }
+    },
+    {
       "id": "services/automation",
       "en": {
         "url": "https://parbim.ru/en/services/automation/",
-        "title": "Design and survey data automation",
+        "title": "Design automation",
         "description": "Automate survey processing and schedules with validation, test data and a user guide."
       },
       "ru": {
         "url": "https://parbim.ru/services/automation/",
-        "title": "Автоматизация проектирования и обработки обмеров",
+        "title": "Автоматизация проектирования и обработки инженерных данных",
         "description": "Автоматизация обработки обмеров и выпуска ведомостей. Прототип на ваших данных, контроль ошибок и инструкция для команды."
       }
     },
@@ -489,38 +749,64 @@
       "id": "services/bim-coordination",
       "en": {
         "url": "https://parbim.ru/en/services/bim-coordination/",
-        "title": "BIM coordination and Revit clash detection",
+        "title": "BIM coordination for building services",
         "description": "MEP and structural clash detection, model coordination, issue reports with element IDs and revision checks."
       },
       "ru": {
         "url": "https://parbim.ru/services/bim-coordination/",
-        "title": "BIM-координация и проверка коллизий в Revit",
+        "title": "BIM-координация инженерных систем и проверка коллизий",
         "description": "Проверка пересечений инженерных сетей и конструкций в BIM-модели. Реестр коллизий с ID элементов и повторная проверка."
+      }
+    },
+    {
+      "id": "services/estimate-check",
+      "en": {
+        "url": "https://parbim.ru/en/services/estimate-check/",
+        "title": "Contractor estimate review for errors and duplicate costs",
+        "description": "Compare a contractor’s estimate with drawings, quantities and supplier quotes. Get an itemised list of discrepancies and questions for the contractor."
+      },
+      "ru": {
+        "url": "https://parbim.ru/services/estimate-check/",
+        "title": "Проверка сметы подрядчика на ошибки и двойной учёт",
+        "description": "Сверим смету подрядчика с чертежами, ведомостью объёмов работ и предложениями поставщиков. Покажем расхождения по строкам и вопросы для согласования."
+      }
+    },
+    {
+      "id": "services/estimate-revisions",
+      "en": {
+        "url": "https://parbim.ru/en/services/estimate-revisions/",
+        "title": "Revising cost estimates after expert review",
+        "description": "Resolve review comments on estimates, update agreed line items, reconcile totals and prepare replies with references to the revised documents."
+      },
+      "ru": {
+        "url": "https://parbim.ru/services/estimate-revisions/",
+        "title": "Корректировка смет по замечаниям экспертизы",
+        "description": "Разберём замечания к сметному разделу, исправим согласованные позиции ЛСР, сверим итоговые суммы и подготовим ответы со ссылками на изменённые документы."
       }
     },
     {
       "id": "services/estimates",
       "en": {
         "url": "https://parbim.ru/en/services/estimates/",
-        "title": "Cost estimates for refurbishment and lift replacement",
-        "description": "Cost estimates, bills of quantities, market price analysis and support through expert review for building and lift projects."
+        "title": "Cost estimating and verification",
+        "description": "Cost estimates, bills of quantities and review support across Russia. Local and consolidated estimates in GSFX, XML, Excel and PDF."
       },
       "ru": {
         "url": "https://parbim.ru/services/estimates/",
-        "title": "Сметы на капремонт и замену лифтов — сопровождение экспертизы",
-        "description": "Составление и проверка смет, ЛСР, ССРСС, ВОР и конъюнктурный анализ цен. Корректировка по замечаниям экспертизы в ГРАНД-Смете."
+        "title": "Составление и проверка смет на капитальный ремонт",
+        "description": "Составление и проверка смет по всей России. ЛСР, ССРСС, ВОР, сопровождение экспертизы. Выдача в GSFX, XML, Excel и PDF."
       }
     },
     {
       "id": "services/heat-substations",
       "en": {
         "url": "https://parbim.ru/en/services/heat-substations/",
-        "title": "Heating substation design",
+        "title": "Heat substation design",
         "description": "Heating substation layouts, piping diagrams and equipment selection with maintenance and removal access checks."
       },
       "ru": {
         "url": "https://parbim.ru/services/heat-substations/",
-        "title": "Проектирование ИТП и тепловых пунктов",
+        "title": "Проектирование ИТП и реконструкция тепловых пунктов",
         "description": "Компоновка ИТП, подбор и обвязка оборудования, тепломеханические схемы. Проверка проходов и доступа для обслуживания."
       }
     },
@@ -528,38 +814,90 @@
       "id": "services/lift-design",
       "en": {
         "url": "https://parbim.ru/en/services/lift-design/",
-        "title": "Lift replacement and shaft design",
+        "title": "Lift and shaft design",
         "description": "Lift shaft surveys, opening and support modifications, sections, plans and electrical coordination for replacement projects."
       },
       "ru": {
         "url": "https://parbim.ru/services/lift-design/",
-        "title": "Проектирование и замена лифтов, обследование шахт",
+        "title": "Проектирование лифтов и шахт, замена лифтов в МКД",
         "description": "Проверка размеров шахты, адаптация проёмов и опор под новый лифт. Планы, разрезы и задания строителям и электрикам."
+      }
+    },
+    {
+      "id": "services/lift-estimate",
+      "en": {
+        "url": "https://parbim.ru/en/services/lift-estimate/",
+        "title": "Lift replacement estimates for apartment buildings",
+        "description": "Estimate lift replacement costs for a single entrance or several buildings. Compare removal, equipment supply, installation and building work with the design."
+      },
+      "ru": {
+        "url": "https://parbim.ru/services/lift-estimate/",
+        "title": "Смета на замену лифта в многоквартирном доме",
+        "description": "Рассчитаем стоимость замены лифта для одного подъезда или серии домов. Сверим демонтаж, комплектацию, монтаж и строительные работы с проектом и КП завода."
+      }
+    },
+    {
+      "id": "services/lift-replacement",
+      "en": {
+        "url": "https://parbim.ru/en/services/lift-replacement/",
+        "title": "Lift replacement design for apartment buildings",
+        "description": "Coordinate a replacement lift with the surveyed shaft and manufacturer’s drawings. Define openings, fixing locations, building work and discipline interfaces."
+      },
+      "ru": {
+        "url": "https://parbim.ru/services/lift-replacement/",
+        "title": "Проект замены лифта в многоквартирном доме",
+        "description": "Подготовим проект замены лифта в МКД по обмерам шахты и заданию завода. Проработаем проёмы, места креплений, задания смежникам и ведомость работ."
+      }
+    },
+    {
+      "id": "services/lift-shaft",
+      "en": {
+        "url": "https://parbim.ru/en/services/lift-shaft/",
+        "title": "New lift shaft design and equipment coordination",
+        "description": "Coordinate clear shaft dimensions, pit, headroom and openings. Prepare plans, sections and interface requirements for architects and engineers."
+      },
+      "ru": {
+        "url": "https://parbim.ru/services/lift-shaft/",
+        "title": "Проектирование новой лифтовой шахты и привязка лифта",
+        "description": "Уточним размеры шахты в свету, приямок, верхний этаж и проёмы. Подготовим планы, разрезы и задания архитектору, конструктору и инженерам."
+      }
+    },
+    {
+      "id": "services/overhaul-estimate",
+      "en": {
+        "url": "https://parbim.ru/en/services/overhaul-estimate/",
+        "title": "Cost estimates for major building repairs",
+        "description": "Prepare quantities and itemised estimates for major repairs to buildings and building services. Agree the cost summary, supporting records and file formats."
+      },
+      "ru": {
+        "url": "https://parbim.ru/services/overhaul-estimate/",
+        "title": "Составление смет на капитальный ремонт зданий",
+        "description": "Подготовим ведомость объёмов работ и локальные сметы на капитальный ремонт здания или инженерных систем. Согласуем состав сводного расчёта и формат выдачи."
       }
     },
     {
       "id": "services/review",
       "en": {
         "url": "https://parbim.ru/en/services/review/",
-        "title": "Design and cost estimate review support",
-        "description": "Review comments, check supporting documents and prepare revisions to estimates and responses for technical review."
+        "title": "Technical review support",
+        "description": "State and non-state expert review support across Russia. Revisions to estimates and design documents, with replies to each comment."
       },
       "ru": {
         "url": "https://parbim.ru/services/review/",
-        "title": "Сопровождение экспертизы проектной и сметной документации",
-        "description": "Разбор замечаний экспертизы, корректировка смет, проверка комплектности и подготовка ответов со ссылками на листы проекта."
+        "title": "Сопровождение экспертизы и ответы на замечания",
+        "description": "Сопровождение государственной и негосударственной экспертизы по всей России. Корректировка смет и проектной документации, подготовка ответов на замечания."
       }
     },
     {
       "id": "services/revit-tools",
       "en": {
         "url": "https://parbim.ru/en/services/revit-tools/",
-        "title": "Revit API and pyRevit development",
+        "title": "Revit tools and plugins",
         "description": "Custom Revit tools for pipe checks, model navigation and parameter management."
       },
       "ru": {
         "url": "https://parbim.ru/services/revit-tools/",
-        "title": "Разработка плагинов Revit и команд pyRevit",
+        "title": "Разработка плагинов для Revit и инструментов pyRevit",
         "description": "Разработка инструментов для Revit на заказ. Автоматизация проверки трубопроводов, навигации по модели и работы с параметрами."
       }
     },
@@ -567,7 +905,7 @@
       "id": "services/structures",
       "en": {
         "url": "https://parbim.ru/en/services/structures/",
-        "title": "Reinforced concrete detailing",
+        "title": "Reinforced concrete design",
         "description": "Reinforced concrete formwork and reinforcement drawings, openings, supports and embedded parts."
       },
       "ru": {

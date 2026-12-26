@@ -123,3 +123,8 @@ html[data-mode=studio] .par-drawing-gallery img{filter:none!important}
 .par-globe .par-geo-note a{color:#b6c8cf;text-decoration:underline}
 @media(max-width:720px){.par-globe-layout{grid-template-columns:1fr;gap:12px}.par-globe-canvas{max-width:420px}.par-globe-city,.par-globe-unlocated{font-size:12px}.par-globe-controls button{min-height:42px}.par-globe-cities{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.par-globe *{animation:none!important;transition:none!important}}
+
+/* Keep the seasonal branches within the viewport. */
+body>header{overflow-x:clip}
+@media(min-width:1121px){.top .head .nav{gap:5px;flex-wrap:nowrap}.top .head .nav a{padding-inline:6px;white-space:nowrap;font-size:12px}}
+@media(min-width:360px) and (max-width:430px){.top .head .nav{gap:4px}.top .head .nav a{padding-inline:4px}.top .head .nav .par-sound{width:29px;min-width:29px}}

@@ -52,7 +52,7 @@ function diagram(i,v){
 let lang=0,integrated=true;
 const tr=s=>s.split('|')[lang]||s.split('|')[0],unit=u=>lang&&units[u]||u,num=i=>String(i+1).padStart(2,'0');
 const fmt=x=>x!==0&&(Math.abs(x)<.0001||Math.abs(x)>=1e9)?x.toExponential(4).replace('.',lang?'.':','):x.toLocaleString(lang?'en-US':'ru-RU',{maximumFractionDigits:Math.abs(x)<1?6:3});
-const base=()=>lang?'/en/':'/',link=(k,i)=>!integrated?'#'+(lang?'en/':'')+k+(i??''):base()+(k==='s'?'services/'+services[i][0]+'/':k==='all'?'#services':'calc/'+(i!=null?tools[i][0]+'/':''));
+const base=()=>lang?'/en/':'/',link=(k,i)=>!integrated?'#'+(lang?'en/':'')+k+(i??''):base()+(k==='s'?'services/'+services[i][0]+'/':k==='all'?'services/':'calc/'+(i!=null?tools[i][0]+'/':''));
 const logo='<b>PAR<span>.</span>BIM</b>';
 const specs=[
 ['lifts','Лифты в жилом доме|Residential lifts',4,'СП 54.13330.2022 · В.1','В.1 · n, S → N, v',
@@ -97,8 +97,54 @@ const specs=[
 (a,p)=>{if(p<1.5)return tr('Для квартир в этом режиме минимум 1,5 кПа.|This apartment case requires at least 1.5 kPa.');let f=p<2?1.3:1.2;return [['Расчётная нагрузка|Design pressure',p*f,'кПа'],['Итого на площадь|Resultant force',p*f*a,'кН'],'γf = '+fmt(f)+' · '+tr('Нормативная сила |Characteristic force ')+fmt(p*a)+' '+unit('кН')]}]
 ];
 Object.assign(units,{'кН':'kN','кПа':'kPa','кН·м':'kN·m','МПа':'MPa','см³':'cm³','л/с':'L/s','Вт/(м·К)':'W/(m·K)','м·К/Вт':'m·K/W','дБА':'dBA','шт.':'units'});
-groups.push('Расчёты по СП|Russian codes');
-specs.forEach(([slug,title,service],n)=>{tools.push([slug,title,3,service]);services[service][8].push(9+n)});
+// Nominal geometry and energy balances. Numeric entries use the displayed units.
+Object.assign(units,{'кг/м³':'kg/m³','кДж/(кг·К)':'kJ/(kg·K)','кВт':'kW','К':'K','кг/с':'kg/s','Гкал/ч':'Gcal/h','кг/м':'kg/m','МВт':'MW'});
+const rho=['Плотность ρ|Density ρ','кг/м³',1000], heatCapacity=['Теплоёмкость cₚ|Specific heat cₚ','кДж/(кг·К)',4.18], delta=['Перепад температур ΔT|Temperature difference ΔT','К',20], flow=['Объёмный расход Q|Flow Q','м³/ч',9], steel=['Плотность стали|Steel density','кг/м³',7850], count=['Количество|Quantity','шт.',3];
+const thermal='Укажите положительный перепад температур. Для однофазной жидкости без теплопотерь. В примере заданы приближённые свойства воды. Для растворов и других температур задайте свои значения.|Use a positive temperature difference. Single-phase liquid and no heat losses. Example values approximate water. Enter actual properties for mixtures or other temperatures.';
+specs.push(
+['heat-flow','Расход теплоносителя|Heat transfer fluid flow',0,'Тепловой баланс|Heat balance','ṁ = P / (cₚ ΔT)  ·  Q = 3600 ṁ / ρ',
+ [['Мощность P|Thermal power P','кВт',209],delta,heatCapacity,rho],thermal,
+ (p,t,c,r)=>[['Объёмный расход|Volume flow',3600*p/(c*t*r),'м³/ч'],['Массовый расход|Mass flow',p/(c*t),'кг/с'],tr('При той же мощности меньший перепад температур требует большего расхода.|For the same load, a smaller temperature drop requires a higher flow rate.')]],
+['heat-load','Тепловая мощность|Heat duty',0,'Тепловой баланс|Heat balance','ṁ = Q ρ / 3600  ·  P = ṁ cₚ ΔT',
+ [flow,delta,heatCapacity,rho],thermal,
+ (q,t,c,r)=>[['Тепловая мощность|Thermal power',q*r*c*t/3600,'кВт'],['Массовый расход|Mass flow',q*r/3600,'кг/с'],tr('Результат относится к одной стороне теплообменника и не определяет площадь поверхности теплообмена.|This duty applies to one side of the exchanger. Sizing the heat transfer area requires more data.')]],
+['heat-units','кВт и Гкал/ч|kW and Gcal/h',0,'Перевод единиц|Power conversion','1 Гкал/ч = 1163 кВт = 1,163 МВт|1 Gcal/h = 1163 kW = 1.163 MW',
+ [['Мощность|Power','',1163],['Исходная единица|Input unit','',0,['кВт|kW','Гкал/ч|Gcal/h','МВт|MW']]],
+ 'Использована международная калория, 1 кал = 4,1868 Дж. Это единицы мощности. Для энергии за период нужно учитывать длительность работы.|Uses the international table calorie of 4.1868 joules. These are power units. To find energy, account for operating time.',
+ (x,k)=>{let p=x*[1,1163,1000][k];return [[k===1?'Мощность, кВт|Power in kW':'Мощность, Гкал/ч|Power in Gcal/h',k===1?p:p/1163,k===1?'кВт':'Гкал/ч'],[k===2?'Киловатты|Kilowatts':'Мегаватты|Megawatts',k===2?p:p/1000,k===2?'кВт':'МВт'],tr('Коэффициент следует из соотношения джоулей и калорий с учётом 3600 секунд в часе.|The conversion uses the joule equivalent of a calorie and 3600 seconds per hour.')]}],
+['friction-loss','Потери давления|Pipe pressure loss',0,'Дарси — Вейсбах|Darcy–Weisbach','Δp = (λL / D + Σζ) ρv² / 2',
+ [['Внутренний диаметр|Inside diameter','мм',50],['Длина участка L|Length L','м',20],['Скорость v|Velocity v','м/с',1],['Коэффициент Дарси λ|Darcy friction factor λ','',0.025],['Местные сопротивления Σζ|Local loss sum Σζ','',2],rho],
+ 'Для участка постоянного диаметра без изменения плотности. D в формуле задан в метрах. Задайте коэффициент Дарси для вашего режима и шероховатости. Местные сопротивления отнесены к одной скорости. Перепад отметок не учтён.|Constant bore and density. D is in metres. Use the Darcy factor for the applicable flow regime and roughness. All local losses use the same velocity. Elevation changes are excluded.',
+ (d,l,v,f,z,r)=>{let p=(f*l/(d/1000)+z)*r*v*v/2;return [['Перепад давления|Pressure drop',p/1000,'кПа'],['Потеря напора|Head loss',p/(r*9.80665),'м'],tr('Линейные потери|Major loss')+' '+fmt(f*l*r*v*v/(2*d))+' '+unit('кПа')+' · '+tr('Местные потери|Minor loss')+' '+fmt(z*r*v*v/2000)+' '+unit('кПа')]}],
+['pump-power','Мощность насоса|Pump power',0,'Гидравлика|Hydraulics','P = ρgQH / 3600000  ·  Pₑ = P / η',
+ [flow,['Напор H|Head H','м',20],['Общий КПД агрегата|Overall efficiency','%',70],rho],
+ 'Введите общий КПД насоса, двигателя и привода в рабочей точке. Для несжимаемой жидкости при g = 9,80665 м/с². Для выбора насоса нужны характеристика сети и рабочая кривая производителя.|Enter combined pump, motor and drive efficiency at the operating point. Incompressible fluid and standard gravity of 9.80665 m/s². Equipment selection requires system and manufacturer curves.',
+ (q,h,e,r)=>{if(e>100)return tr('КПД не может превышать 100 %.|Efficiency cannot exceed 100%.');let p=r*9.80665*q*h/3600000;return [['Потребление|Electric input',100*p/e,'кВт'],['Гидравлическая мощность|Hydraulic power',p,'кВт'],tr('КПД в формуле задан долей единицы. Расчёт не включает запас мощности.|The formula uses efficiency as a fraction. No power margin is included.')]}],
+['expansion-volume','Расширение жидкости|Fluid expansion',0,'Сохранение массы|Mass conservation','V₂ = V₁ ρ₁ / ρ₂  ·  ΔV = V₂ − V₁',
+ [['Исходный объём V₁|Initial volume V₁','л',1500],['Начальная плотность ρ₁|Initial density ρ₁','кг/м³',998],['Конечная плотность ρ₂|Final density ρ₂','кг/м³',972]],
+ 'Для неизменной массы жидкости без кипения и подпитки. Укажите плотности при исходной и конечной температуре. Для подбора расширительного бака также нужны давления и полезная вместимость.|For a fixed mass without boiling or makeup. Enter the densities at the initial and final temperatures. Expansion vessel sizing also requires pressures and usable capacity.',
+ (v,a,b)=>[['Изменение объёма|Volume change',v*(a-b)/b,'л'],['Конечный объём|Final volume',v*a/b,'л'],tr(a<b?'Знак минус означает уменьшение объёма.|A negative change indicates contraction.':'Получен прирост жидкости по объёму, а не номинальный объём бака.|This is fluid volume change only. Vessel capacity must be calculated separately.')]],
+['tube-mass','Масса профильной трубы|Hollow section mass',2,'Прямоугольный профиль|Rectangular section','A = ab − (a − 2t)(b − 2t)  ·  m = ρAL',
+ [['Ширина a|Width a','мм',100],['Высота b|Depth b','мм',60],['Толщина стенки t|Wall thickness t','мм',4],['Суммарная длина L|Total length L','м',12],steel],
+ 'Условное сечение с прямыми углами и постоянной стенкой. Скругления, сварной шов и допуски не учтены. Для закупки сверяйте массу метра с сортаментом производителя.|Ideal sharp corners and uniform wall. Corner radii, welds and tolerances are excluded. Verify mass per metre with the manufacturer before ordering.',
+ (a,b,t,l,r)=>{if(2*t>=Math.min(a,b))return tr('Удвоенная толщина должна быть меньше обеих сторон.|Twice the wall thickness must be smaller than either side.');let area=2*t*(a+b-2*t),m=r*area/1e6;return [['Суммарная масса|Total mass',m*l,'кг'],['Масса метра|Mass per metre',m,'кг/м'],tr('Площадь сечения|Cross section')+' '+fmt(area)+' '+tr('мм²|mm²')]}],
+['rebar','Масса арматуры|Rebar mass',2,'Круглое сечение|Round section','A = πd² / 4  ·  m = ρALN',
+ [['Номинальный диаметр d|Nominal diameter d','мм',12],['Длина стержня L|Bar length L','м',6],['Число стержней N|Bar count N','шт.',20],steel],
+ 'Использована номинальная площадь круглого стержня. Укажите длину заготовки с учётом загибов и нахлёстов. Потери при раскрое и допуски проката не учтены.|Based on nominal circular area. Include bends and laps in the cut length. Cutting waste and manufacturing tolerances are excluded.',
+ (d,l,n,r)=>{if(!Number.isInteger(n))return tr('Число стержней должно быть целым.|Enter a whole number of bars.');let m=r*Math.PI*d*d/4e6;return [['Общая масса|Total mass',m*l*n,'кг'],['Масса метра|Mass per metre',m,'кг/м'],tr('Суммарная длина|Total length')+' '+fmt(l*n)+' '+unit('м')]}],
+['concrete','Объём бетона|Concrete volume',2,'Прямоугольные элементы|Rectangular elements','V = (L B H − V₀) N',
+ [['Длина L|Length L','м',6],['Ширина B|Width B','м',3],['Толщина H|Depth H','м',0.2],['Вычеты на один элемент V₀|Voids per element V₀','м³',0.1],count],
+ 'Одинаковые плиты, стены или фундаменты прямоугольной формы. Введите объём проёмов одного элемента без повторного учёта. В объём не добавляются потери при укладке.|Identical rectangular slabs, walls or footings. Enter the volume of openings in one element, counting overlaps once. Placement losses are excluded.',
+ (l,b,h,v,n)=>{let x=l*b*h-v;if(!Number.isInteger(n)||x<=1e-12*l*b*h)return tr('Нужно целое количество и вычеты меньше объёма элемента.|Use a whole quantity and voids smaller than the element.');return [['Всего бетона|Net volume',x*n,'м³'],['На один элемент|Per element',x,'м³'],tr('Объём до вычетов|Gross volume')+' '+fmt(l*b*h*n)+' '+unit('м³')]}],
+['shaft','Площадь шахты лифта|Lift shaft area',4,'Габариты в свету|Clear dimensions','S = a b  ·  P = 2(a + b)',
+ [['Ширина в свету a|Clear width a','мм',2000],['Глубина в свету b|Clear depth b','мм',2200]],
+ 'Для прямоугольной шахты в одном горизонтальном сечении. Площадь не подтверждает возможность установки лифта. Сопоставьте обмеры по высоте и отклонения стен с заданием завода.|One horizontal section of a rectangular shaft. Area alone does not establish lift compatibility. Check measurements at each level and wall deviations against the supplier layout.',
+ (a,b)=>[['Площадь в свету|Clear area',a*b/1e6,'м²'],['Периметр|Perimeter',2*(a+b)/1000,'м'],tr('Диагональ прямоугольника|Rectangle diagonal')+' '+fmt(Math.hypot(a,b))+' '+unit('мм')]]
+);
+
+const fieldNumber = x => String(x).replace('.',lang?'.':',');
+groups.push('Расчёты по СП|Russian codes','Тепло и гидравлика|Heat and hydraulics','Объёмы и масса|Quantities and geometry');
+specs.forEach(([slug,title,service],n)=>{tools.push([slug,title,n<6?3:n<12?4:5,service]);services[service][8].push(9+n)});
 const labelOption=x=>typeof x==='string'?tr(x):String(x);
 const [b1,b2]=[[[2,0.39,0.39,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4],[4,0.58,0.62,0.65,0.69,0.72,0.76,0.78,0.8,0.8,0.8],[6,0.72,0.78,0.83,0.9,0.97,1.04,1.11,1.16,1.2,1.2],[8,0.84,0.91,0.99,1.08,1.18,1.29,1.39,1.5,1.58,1.59],[10,0.95,1.04,1.14,1.25,1.38,1.52,1.66,1.81,1.94,1.97],[12,1.05,1.15,1.28,1.41,1.57,1.74,1.92,2.11,2.29,2.36],[14,1.14,1.27,1.41,1.57,1.75,1.95,2.17,2.4,2.63,2.75],[16,1.25,1.37,1.53,1.71,1.92,2.15,2.41,2.69,2.96,3.14],[18,1.32,1.47,1.65,1.85,2.09,2.35,2.55,2.97,3.24,3.53],[20,1.41,1.57,1.77,1.99,2.25,2.55,2.88,3.24,3.6,3.92],[22,1.49,1.67,1.88,2.13,2.41,2.74,3.11,3.51,3.94,4.33],[24,1.57,1.77,2,2.26,2.57,2.93,3.33,3.78,4.27,4.7],[26,1.64,1.86,2.11,2.39,2.73,3.11,3.55,4.04,4.6,5.11],[28,1.72,1.95,2.21,2.52,2.88,3.3,3.77,4.3,4.94,5.51],[30,1.8,2.04,2.32,2.65,3.03,3.48,3.99,4.56,5.27,5.89],[32,1.87,2.13,2.43,2.77,3.18,3.66,4.2,4.82,5.6,6.24],[34,1.94,2.21,2.53,2.9,3.33,3.84,4.42,5.08,5.92,6.65],[36,2.02,2.3,2.63,3.02,3.48,4.02,4.63,5.33,6.23,7.02],[38,2.09,2.38,2.73,3.14,3.62,4.2,4.84,5.58,6.6,7.43],[40,2.16,2.47,2.83,3.26,3.77,4.38,5.05,5.83,6.91,7.84],[45,2.33,2.67,3.08,3.53,4.12,4.78,5.55,6.45,7.72,8.8],[50,2.5,2.88,3.32,3.8,4.47,5.18,6.05,7.07,8.52,9.9],[55,2.66,3.07,3.56,4.07,4.82,5.58,6.55,7.69,9.4,10.8],[60,2.83,3.27,3.79,4.34,5.16,5.98,7.05,8.31,10.2,11.8],[65,2.99,3.46,4.02,4.61,5.5,6.38,7.55,8.93,11,12.7],[70,3.14,3.65,4.25,4.88,5.83,6.78,8.05,9.55,11.7,13.7],[75,3.3,3.84,4.48,5.15,6.16,7.18,8.55,10.17,12.5,14.7],[80,3.45,4.02,4.7,5.42,6.49,7.58,9.06,10.79,13.4,15.7],[85,3.6,4.2,4.92,5.69,6.82,7.98,9.57,11.41,14.2,16.8],[90,3.75,4.38,5.14,5.96,7.15,8.38,10.08,12.04,14.9,17.7],[95,3.9,4.56,5.36,6.23,7.48,8.78,10.59,12.67,15.6,18.6],[100,4.05,4.74,5.58,6.5,7.81,9.18,11.1,13.3,16.5,19.6],[105,4.2,4.92,5.8,6.77,8.14,9.58,11.61,13.93,17.2,20.6],[110,4.35,5.1,6.02,7.04,8.47,9.99,12.12,14.56,18,21.6],[115,4.5,5.28,6.24,7.31,8.8,10.4,12.63,15.19,18.8,22.6],[120,4.65,5.46,6.46,7.58,9.13,10.81,13.14,15.87,19.5,23.6],[125,4.8,5.64,6.68,7.85,9.46,11.22,13.65,16.45,20.2,24.6],[130,4.95,5.82,6.9,8.12,9.79,11.63,14.16,17.08,21,25.5],[135,5.1,6,7.12,8.39,10.12,12.04,14.67,17.71,21.9,26.5],[140,5.25,6.18,7.34,8.66,10.45,12.45,15.18,18.34,22.7,27.5],[145,5.39,6.36,7.56,8.93,10.77,12.86,15.69,18.97,23.4,28.4],[150,5.53,6.54,7.78,9.2,11.09,13.27,16.2,19.6,24.2,29.4],[155,5.67,6.72,8,9.47,11.41,13.68,16.71,20.23,25,30.4],[160,5.81,6.9,8.22,9.74,11.73,14.09,17.22,20.86,25.6,31.3],[165,5.95,7.07,8.44,10.01,12.05,14.5,17.73,21.49,26.4,32.5],[170,6.09,7.23,8.66,10.28,12.37,14.91,18.24,22.12,27.1,33.6],[175,6.23,7.39,8.88,10.55,12.69,15.32,18.75,22.75,27.9,34.7],[180,6.37,7.55,9.1,10.82,13.01,15.73,19.26,23.38,28.5,35.4],[185,6.5,7.71,9.32,11.09,13.33,16.14,19.77,24.01,29.4,36.6],[190,6.63,7.87,9.54,11.36,13.65,16.55,20.28,24.64,30.1,37.6],[195,6.76,8.03,9.75,11.63,13.97,16.96,20.79,25.27,30.9,38.3],[200,6.89,8.19,9.96,11.9,14.3,17.4,21.3,25.9,31.8,39.5]],[[0,0.2],[0.015,0.202],[0.016,0.205],[0.017,0.207],[0.018,0.21],[0.019,0.212],[0.02,0.215],[0.021,0.217],[0.022,0.219],[0.023,0.222],[0.024,0.224],[0.025,0.226],[0.026,0.228],[0.027,0.23],[0.028,0.233],[0.029,0.235],[0.03,0.237],[0.031,0.239],[0.032,0.241],[0.033,0.243],[0.034,0.245],[0.035,0.247],[0.036,0.249],[0.037,0.25],[0.038,0.252],[0.039,0.254],[0.04,0.256],[0.041,0.258],[0.042,0.259],[0.043,0.261],[0.044,0.263],[0.045,0.265],[0.046,0.266],[0.047,0.268],[0.048,0.27],[0.049,0.271],[0.05,0.273],[0.052,0.276],[0.054,0.28],[0.056,0.283],[0.058,0.286],[0.06,0.289],[0.062,0.292],[0.064,0.295],[0.065,0.298],[0.068,0.301],[0.07,0.304],[0.072,0.307],[0.074,0.309],[0.076,0.312],[0.078,0.315],[0.08,0.318],[0.082,0.32],[0.084,0.323],[0.086,0.326],[0.088,0.328],[0.09,0.331],[0.092,0.333],[0.094,0.336],[0.096,0.338],[0.098,0.341],[0.1,0.343],[0.105,0.349],[0.11,0.355],[0.115,0.361],[0.12,0.367],[0.125,0.373],[0.13,0.378],[0.135,0.384],[0.14,0.389],[0.145,0.394],[0.15,0.399],[0.155,0.405],[0.16,0.41],[0.165,0.415],[0.17,0.42],[0.175,0.425],[0.18,0.43],[0.185,0.435],[0.19,0.439],[0.195,0.444],[0.2,0.449],[0.21,0.458],[0.22,0.467],[0.23,0.476],[0.24,0.485],[0.25,0.493],[0.26,0.502],[0.27,0.51],[0.28,0.518],[0.29,0.526],[0.3,0.534],[0.31,0.542],[0.32,0.55],[0.33,0.558],[0.34,0.565],[0.35,0.573],[0.36,0.58],[0.37,0.588],[0.38,0.595],[0.39,0.602],[0.4,0.61],[0.41,0.617],[0.42,0.624],[0.43,0.631],[0.44,0.638],[0.45,0.645],[0.46,0.652],[0.47,0.658],[0.48,0.665],[0.49,0.672],[0.5,0.678],[0.52,0.692],[0.54,0.704],[0.56,0.717],[0.58,0.73],[0.6,0.742],[0.62,0.755],[0.64,0.767],[0.66,0.779],[0.68,0.791],[0.7,0.803],[0.72,0.815],[0.74,0.826],[0.76,0.838],[0.78,0.849],[0.8,0.86],[0.82,0.872],[0.84,0.883],[0.86,0.894],[0.88,0.905],[0.9,0.916],[0.92,0.927],[0.94,0.937],[0.96,0.948],[0.98,0.959],[1,0.969],[1.05,0.995],[1.1,1.021],[1.15,1.046],[1.2,1.071],[1.25,1.096],[1.3,1.12],[1.35,1.144],[1.4,1.168],[1.45,1.191],[1.5,1.215],[1.55,1.238],[1.6,1.261],[1.65,1.283],[1.7,1.306],[1.75,1.328],[1.8,1.35],[1.85,1.372],[1.9,1.394],[1.95,1.416],[2,1.437],[2.1,1.479],[2.2,1.521],[2.3,1.563],[2.4,1.604],[2.5,1.644],[2.6,1.684],[2.7,1.724],[2.8,1.763],[2.9,1.802],[3,1.84],[3.1,1.879],[3.2,1.917],[3.3,1.954],[3.4,1.991],[3.5,2.029],[3.6,2.065],[3.7,2.102],[3.8,2.138],[3.9,2.174],[4,2.21],[4.1,2.246],[4.2,2.281],[4.3,2.317],[4.4,2.352],[4.5,2.386],[4.6,2.421],[4.7,2.456],[4.8,2.49],[4.9,2.524],[5,2.558],[5.1,2.592],[5.2,2.626],[5.3,2.66],[5.4,2.693],[5.5,2.726],[5.6,2.76],[5.7,2.793],[5.8,2.826],[5.9,2.858],[6,2.891],[6.1,2.924],[6.2,2.956],[6.3,2.989],[6.4,3.021],[6.5,3.053],[6.6,3.085],[6.7,3.117],[6.8,3.149],[6.9,3.181],[7,3.212],[7.1,3.244],[7.2,3.275],[7.3,3.307],[7.4,3.338],[7.5,3.369],[7.6,3.4],[7.7,3.431],[7.8,3.462],[7.9,3.493],[8,3.524],[8.1,3.555],[8.2,3.585],[8.3,3.616],[8.4,3.646],[8.5,3.677],[8.6,3.707],[8.7,3.738],[8.8,3.768],[8.9,3.798],[9,3.828],[9.1,3.858],[9.2,3.888],[9.3,3.918],[9.4,3.948],[9.5,3.978],[9.6,4.008],[9.7,4.037],[9.8,4.067],[9.9,4.097],[10,4.126],[10.2,4.185],[10.4,4.244],[10.6,4.302],[10.8,4.361],[11,4.419],[11.2,4.477],[11.4,4.534],[11.6,4.592],[11.8,4.649],[12,4.707],[12.2,4.764],[12.4,4.82],[12.6,4.877],[12.8,4.934],[13,4.99],[13.2,5.047],[13.4,5.103],[13.6,5.159],[13.8,5.215],[14,5.27],[14.2,5.326],[14.4,5.382],[14.6,5.437],[14.8,5.492],[15,5.547],[15.2,5.602],[15.4,5.657],[15.6,5.712],[15.8,5.767],[16,5.821],[16.2,5.876],[16.4,5.93],[16.6,5.984],[16.8,6.039],[17,6.093],[17.2,6.147],[17.4,6.201],[17.6,6.254],[17.8,6.308],[18,6.362],[18.2,6.415],[18.4,6.469],[18.6,6.522],[18.8,6.575],[19,6.629],[19.2,6.682],[19.4,6.734],[19.6,6.788],[19.8,6.84],[20,6.893],[21,7.156],[21.5,7.287],[22,7.417],[22.5,7.547],[23,7.677],[23.5,7.806],[24,7.935],[24.5,8.064],[25,8.192],[25.5,8.32],[26,8.447],[26.5,8.575],[27,8.701],[27.5,8.828],[28,8.955],[28.5,9.081],[29,9.207],[29.5,9.332],[30,9.457],[30.5,9.583],[31,9.707],[31.5,9.832],[32,9.957],[32.5,10.08],[33,10.2],[33.5,10.33],[34,10.45],[34.5,10.58],[35,10.7],[35.5,10.82],[36,10.94],[36.5,11.07],[37.5,11.31],[38,11.43],[38.5,11.56],[39,11.68],[39.5,11.8],[40,11.92],[40.5,12.04],[41,12.16],[41.5,12.28],[42,12.41],[42.5,12.53],[43,12.65],[43.5,12.77],[44,12.89],[44.5,13.01],[45,13.13],[45.5,13.25],[46,13.37],[46.5,13.49],[47,13.61],[47.5,13.73],[48,13.85],[48.5,13.97],[49,14.09],[49.5,14.2],[50,14.32],[51,14.56],[52,14.8],[53,15.04],[54,15.27],[55,15.51],[56,15.74],[57,15.98],[58,16.22],[59,16.45],[60,16.69],[61,16.92],[62,17.15],[63,17.39],[64,17.62],[65,17.85],[66,18.09],[67,18.32],[68,18.55],[69,18.79],[70,19.02],[71,19.25],[72,19.48],[73,19.71],[74,19.94],[75,20.18],[76,20.41],[77,20.64],[78,20.87],[79,21.1],[80,21.33]]];
 function alphaLookup(n,p){
@@ -144,7 +190,7 @@ function directory(i){
 
 function specBody(i){
  let a=specs[i-9];
- return '<div class="work special"><div class="inputs"><small>'+tr('Исходные данные|Inputs')+'</small>'+directory(i)+a[5].map(([label,u,d,options],j)=>'<label>'+tr(label)+(options?'<select class="parameter">'+options.map((x,k)=>'<option value="'+(typeof x==='string'?k:x)+'" '+((typeof x==='string'?k:x)===d?'selected':'')+'>'+labelOption(x)+' '+unit(u)+'</option>').join('')+'</select>':'<div class="field"><input class="parameter" inputmode="decimal" value="'+fmt(d)+'"><span>'+unit(u)+'</span></div>')+'</label>').join('')+'<button id="reset">↺ '+tr('Сбросить пример|Reset example')+'</button></div><div class="output"><div class="codebox"><small>'+a[3]+'</small><div class="formula">'+a[4]+'</div><p id="context"></p></div><div id="res" aria-live="polite"></div></div></div><section>'+tr(a[6])+'<p>'+tr('Пример ввода. Уточните исходные данные и применимую редакцию СП для объекта.|Example inputs. Confirm project values and applicable code edition.')+'</p></section><div class="actions"><button id="print" class="primary">'+tr('Скачать PDF|Download PDF')+'</button><a href="'+link('s',a[2])+'">'+tr(services[a[2]][1])+' ↗</a></div>'
+ return '<div class="work special"><div class="inputs"><small>'+tr('Исходные данные|Inputs')+'</small>'+directory(i)+a[5].map(([label,u,d,options],j)=>'<label>'+tr(label)+(options?'<select class="parameter">'+options.map((x,k)=>'<option value="'+(typeof x==='string'?k:x)+'" '+((typeof x==='string'?k:x)===d?'selected':'')+'>'+labelOption(x)+' '+unit(u)+'</option>').join('')+'</select>':'<div class="field"><input class="parameter" inputmode="decimal" value="'+fieldNumber(d)+'"><span>'+unit(u)+'</span></div>')+'</label>').join('')+'<button id="reset">↺ '+tr('Сбросить пример|Reset example')+'</button></div><div class="output"><div class="codebox"><small>'+tr(a[3])+'</small><div class="formula">'+tr(a[4])+'</div><p id="context"></p></div><div id="res" aria-live="polite"></div></div></div><section>'+tr(a[6])+'<p>'+(i<15?tr('Пример ввода. Уточните исходные данные и применимую редакцию СП для объекта.|Example inputs. Confirm project values and applicable code edition.'):'')+'</p></section><div class="actions"><button id="print" class="primary">'+tr('Скачать PDF|Download PDF')+'</button><a href="'+link('s',a[2])+'">'+tr(services[a[2]][1])+' →</a></div>'
 }
 function specRun(i,$){
  const a=specs[i-9],fs=Array.from(document.querySelectorAll('.parameter'));
@@ -160,7 +206,7 @@ function specRun(i,$){
  fs[5].readOnly=vals[4]===0;
  if(fs[5].readOnly){let auto=alphaLookup(vals[2],vals[3]);vals[5]=auto?auto.alpha:1;fs[5].value=auto?fmt(auto.alpha):''}
  }
- let valid=vals.every((x,j)=>Number.isFinite(x)&&Math.abs(x)<=1e8&&(i===10&&j>=3?x>=-273.15:(i===11&&j>=3||i===12&&j===4||i===14&&j===1)?x>=0:x>0));
+ let valid=vals.every((x,j)=>Number.isFinite(x)&&Math.abs(x)<=1e8&&(i===10&&j>=3?x>=-273.15:(i===11&&j>=3||i===12&&j===4||i===14&&j===1||i===17||i===18&&j===4||i===23&&j===3)?x>=0:x>0));
   let r=valid?a[7](...vals):tr('Проверьте исходные данные и знаки величин.|Check the input values and signs.');
   if(typeof r!=='string'&&[r[0],r[1]].some(v=>!Number.isFinite(v[1])))r=tr('Значения вне диапазона.|Values outside range.');
   if(i===12&&typeof r!=='string'&&Number($('fixture').value)>0)r[2]+=' · '+tr(fixtures[Number($('fixture').value)][0])+' (А.1)';
@@ -168,10 +214,10 @@ function specRun(i,$){
   $('print').disabled=!ok;$('context').textContent=ok?r[2]:r;
   let results=ok?r.slice(0,2).map(([name,value,u])=>[tr(name),fmt(value)+' '+unit(u)]):[];
   $('res').innerHTML=ok?results.map(([name,value])=>'<div>'+name+'<strong>'+value+'</strong></div>').join(''):'—';
-  args=ok?[i,a[5].map(([label,u,d,opts],j)=>[tr(label),opts&&typeof opts[0]==='string'?tr(opts[vals[j]]):fmt(vals[j])+' '+unit(u)]),results,[a[3],a[4],r[2],tr(a[6]),tr('Проверьте применимость редакции СП для проекта.|Verify the applicable code edition.')]]:null
+  args=ok?[i,a[5].map(([label,u,d,opts],j)=>[tr(label),opts&&typeof opts[0]==='string'?tr(opts[vals[j]]):fmt(vals[j])+' '+unit(u)]),results,[tr(a[3]),tr(a[4]),r[2],tr(a[6]),i<15?tr('Проверьте применимость редакции СП для проекта.|Verify the applicable code edition.'):'']]:null
  }
  if(i===12)$('fixture').onchange=refresh;
- fs.forEach(f=>{f.oninput=refresh;f.onchange=refresh});$('reset').onclick=()=>{if(i===12)$('fixture').value='0';fs.forEach((f,j)=>f.value=a[5][j][3]?String(a[5][j][2]):fmt(a[5][j][2]));refresh()};$('print').onclick=()=>{if(args)download(...args)};$('pick').onchange=e=>location.href=e.target.value;refresh()
+ fs.forEach(f=>{f.oninput=refresh;f.onchange=refresh});$('reset').onclick=()=>{if(i===12)$('fixture').value='0';fs.forEach((f,j)=>f.value=a[5][j][3]?String(a[5][j][2]):fieldNumber(a[5][j][2]));refresh()};$('print').onclick=()=>{if(args)download(...args)};$('pick').onchange=e=>location.href=e.target.value;refresh()
 }
 
 services.push(['estimates','Сметное дело|Cost estimating',"Составляем и проверяем сметы на капитальный ремонт, инженерные системы и вертикальный транспорт. Сверяем объёмы с чертежами, проверяем обоснование цен и вносим изменения по замечаниям экспертизы.|We prepare and review estimates for major repairs, building services and vertical transport. We check quantities against drawings, verify pricing evidence and revise estimates in response to review comments.",'','','','','',[]]);
@@ -185,20 +231,20 @@ function render(k,i){
  if(is||all){
  let a=is?s:services[0];
  body='<aside><small>'+tr('Направления|Services')+'</small>'+list+'</aside><article><small>PAR / '+tr('Услуги|Services')+'</small><h1>'+tr(is?a[1]:'Инженерные услуги|Engineering services')+'</h1>';
- if(all)body+='<div class="cards">'+services.map((v,n)=>'<a href="'+link('s',n)+'"><h3>'+tr(v[1])+' ↗</h3>'+tr(v[2])+'</a>').join('')+'</div>';
+ if(all)body+='<div class="cards">'+services.map((v,n)=>'<a href="'+link('s',n)+'"><h3>'+tr(v[1])+' →</h3>'+tr(v[2])+'</a>').join('')+'</div>';
  else if(i===6)body+=estimatePage[lang].replace(/^[\s\S]*?<\/h1>/,'');
- else body+='<p class="lead">'+tr(a[2])+'</p>'+['Что прислать|What to send','Как пройдёт работа|Our approach','Что вы получите|Deliverables'].map((h,n)=>'<section><h3>'+tr(h)+'</h3>'+tr(a[n+3])+'</section>').join('')+'<section><h3>'+tr(a[6])+'</h3>'+tr(a[7])+'</section><small>PAR.CALC</small><div class="related">'+a[8].map(n=>'<a href="'+link('c',n)+'">'+tr(tools[n][1])+' ↗</a>').join('')+'</div><a class="primary" href="mailto:i@prej.ru?subject='+encodeURIComponent(tr(a[1]))+'">'+tr('Обсудить проект|Discuss a project')+' ↗</a>';
+ else body+='<p class="lead">'+tr(a[2])+'</p>'+['Что прислать|What to send','Как пройдёт работа|Our approach','Что вы получите|Deliverables'].map((h,n)=>'<section><h3>'+tr(h)+'</h3>'+tr(a[n+3])+'</section>').join('')+'<section><h3>'+tr(a[6])+'</h3>'+tr(a[7])+'</section><small>PAR.CALC</small><div class="related">'+a[8].map(n=>'<a href="'+link('c',n)+'">'+tr(tools[n][1])+' →</a>').join('')+'</div><a class="primary" href="mailto:i@prej.ru?subject='+encodeURIComponent(tr(a[1]))+'">'+tr('Обсудить проект|Discuss a project')+' →</a>';
  body+='</article>';
  }else{
  const indexes=t.length>17?[4,7,17]:[4,7];
- body='<aside><div class="mark">PAR<span>.</span>CALC</div>'+groups.map((g,n)=>'<small>'+tr(g)+'</small>'+tools.map((u,j)=>u[2]===n?'<a href="'+link('c',j)+'" class="row '+(j===i?'current':'')+'"><em>'+num(j)+'</em>'+tr(u[1])+'</a>':'').join('')).join('')+'</aside><article><small>'+tr(groups[t[2]])+' &nbsp; / &nbsp; '+num(i)+' — 15</small><h1>'+tr(t[1])+'</h1><select aria-label="PAR.CALC" id="pick">'+tools.map((u,n)=>'<option value="'+link('c',n)+'" '+(n===i?'selected':'')+'>'+num(n)+' · '+tr(u[1])+'</option>').join('')+'</select>';if(i>=9)body+=specBody(i);else body+='<div class="work"><div class="inputs"><small>'+tr('Исходные данные|Inputs')+'</small>'+indexes.map(j=>'<label>'+tr(t[j])+'<div class="field"><input autocomplete="off" inputmode="decimal" value="'+String(t[j+2]).replace('.',lang?'.':',')+'"><span>'+unit(t[j+1])+'</span></div></label>').join('')+'<button id="reset">↺ &nbsp;'+tr('Сбросить пример|Reset example')+'</button></div><div class="output"><div id="scheme"></div><div id="res" aria-live="polite"></div></div></div><section class="method"><small>'+tr('Метод расчёта|Method')+'</small><div class="formula">'+t[14]+'</div>'+tr(t[15])+'</section><div class="actions"><button id="print" class="primary">'+tr('Скачать PDF|Download PDF')+'</button><a href="'+link('s',t[3])+'">'+tr(services[t[3]][1])+' ↗</a></div></article>'
+ body='<aside><div class="mark">PAR<span>.</span>CALC</div>'+groups.map((g,n)=>'<small>'+tr(g)+'</small>'+tools.map((u,j)=>u[2]===n?'<a href="'+link('c',j)+'" class="row '+(j===i?'current':'')+'"><em>'+num(j)+'</em>'+tr(u[1])+'</a>':'').join('')).join('')+'</aside><article><small>'+tr(groups[t[2]])+' &nbsp; / &nbsp; '+num(i)+' — '+tools.length+'</small><h1>'+tr(t[1])+'</h1><select aria-label="PAR.CALC" id="pick">'+tools.map((u,n)=>'<option value="'+link('c',n)+'" '+(n===i?'selected':'')+'>'+num(n)+' · '+tr(u[1])+'</option>').join('')+'</select>';if(i>=9)body+=specBody(i)+'</article>';else body+='<div class="work"><div class="inputs"><small>'+tr('Исходные данные|Inputs')+'</small>'+indexes.map(j=>'<label>'+tr(t[j])+'<div class="field"><input autocomplete="off" inputmode="decimal" value="'+String(t[j+2]).replace('.',lang?'.':',')+'"><span>'+unit(t[j+1])+'</span></div></label>').join('')+'<button id="reset">↺ &nbsp;'+tr('Сбросить пример|Reset example')+'</button></div><div class="output"><div id="scheme"></div><div id="res" aria-live="polite"></div></div></div><section class="method"><small>'+tr('Метод расчёта|Method')+'</small><div class="formula">'+t[14]+'</div>'+tr(t[15])+'</section><div class="actions"><button id="print" class="primary">'+tr('Скачать PDF|Download PDF')+'</button><a href="'+link('s',t[3])+'">'+tr(services[t[3]][1])+' →</a></div></article>'
  }
  if(!is&&!all&&(i===7||i===8)){
  if(i===8)body=body.replace('<button id="reset">','<label>'+tr('Номинальная нагрузка|Rated load')+'<div class="field"><input inputmode="decimal" value="630"><span>'+unit('кг')+'</span></div></label><button id="reset">');
  body=body.replace('<section class="method">','<div id="norm"></div><section class="method">')
  }
- body=body.replace('</article>','<div class="par-enquiry"><a href="https://t.me/bim_pablo">'+tr('Обсудить расчёт с Павлом|Discuss with Pavel')+' ↗</a> · <a href="mailto:i@prej.ru?subject='+encodeURIComponent(tr(t[1]))+'">i@prej.ru</a></div></article>');
- document.getElementById('app').innerHTML=header+'<main>'+body+'</main><footer>© PAR.BIM &nbsp; / &nbsp; '+tr('Предварительные расчёты|Preliminary calculations')+'<a href="mailto:i@prej.ru">i@prej.ru</a></footer>';
+ body=body.replace('</article>','<div class="par-enquiry"><a href="https://t.me/bim_pablo">'+tr('Обсудить расчёт с Павлом|Discuss with Pavel')+' →</a> · <a href="mailto:i@prej.ru?subject='+encodeURIComponent(tr(t[1]))+'">i@prej.ru</a></div></article>');
+ document.getElementById('app').innerHTML=(integrated?'':header)+'<main>'+body+'</main><footer>© PAR.BIM &nbsp; / &nbsp; '+tr('Предварительные расчёты|Preliminary calculations')+'<a href="mailto:i@prej.ru">i@prej.ru</a></footer>';
 
  if(is||all)return;
  const $=id=>document.getElementById(id),fields=Array.from(document.querySelectorAll('input'));
@@ -209,7 +255,7 @@ function render(k,i){
  let note='';
  if(i===7||i===8){
  note=ans?standard(i,v.map(Number),Number(v[2])):'';
- $('norm').innerHTML=note?note+' <a target="_blank" rel="noopener" href="https://normadocs.ru/gost_'+(i===7?'19903-2015':'33984.1-2023')+'">'+tr('Текст ГОСТ|Standard')+' ↗</a>':'';
+ $('norm').innerHTML=note?note+' <a target="_blank" rel="noopener" href="https://normadocs.ru/gost_'+(i===7?'19903-2015':'33984.1-2023')+'">'+tr('Текст ГОСТ|Standard')+' →</a>':'';
  }
  if(i===8&&!(+v[2]>=100&&+v[2]<=2500))ans=null;
  exportArgs=ans?[i,v.map((x,j)=>{let n=[4,7,17][j];return i===8&&j===2?[tr('Номинальная нагрузка|Rated load'),x+' '+unit('кг')]:[tr(t[n]),x+' '+unit(t[n+1])]}),ans.map((a,n)=>[tr(t[10+2*n]),fmt(a)+' '+unit(t[11+2*n])]),[t[14],tr(t[15]),note].filter(Boolean)]:null;
@@ -265,5 +311,60 @@ function download(i,...args){
  a.href=url;a.download='PAR.CALC_'+tools[i][0]+'.pdf';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)
 }
 
-integrated=true;lang=+(document.documentElement.lang==="en");const pageIndex=tools.findIndex(t=>t[0]===location.pathname.split("/").filter(x=>x&&x!=="index.html").pop());if(pageIndex>=0)render("c",pageIndex);
+integrated = true;
+lang = +(document.documentElement.lang === 'en');
+const slug = document.documentElement.dataset.calc || location.pathname.split('/').filter(x => x && x !== 'index.html').pop();
+const pageIndex = tools.findIndex(t => t[0] === slug);
+if (pageIndex >= 0) {
+  render('c', pageIndex);
+  // Capture the default solution once. The live result changes independently.
+  const example = document.createElement('section');
+  example.className = 'worked-example';
+  const heading = document.createElement('h2');
+  heading.textContent = tr('Пример расчёта|Worked example');
+  example.append(heading);
+  const values = Array.from(document.querySelectorAll('.inputs label'), label => {
+    const field = label.querySelector('input,select');
+    const value = field.selectedOptions ? field.selectedOptions[0].textContent : field.value + ' ' + label.querySelector('span').textContent;
+    return label.firstChild.textContent.trim() + ' — ' + value.trim();
+  });
+  const result = Array.from(document.querySelectorAll('#res > div'), row =>
+    row.firstChild.textContent.trim() + ' — ' + row.querySelector('strong').textContent.trim()
+  );
+  const substitutions = {
+    offset: 'L = 300 / sin 45°',
+    slope: 'Δh = 10 × 12 × 2',
+    opening: 'D = 110 + 2 × (20 + 25)',
+    velocity: 'v = 4 × 10 / (3600 × π × 0.05²)',
+    bore: 'd = 1000 × √(4 × 10 / (3600 × π × 1.5))',
+    volume: 'V = π × 0.08² × 25 × 1000 / 4',
+    surface: 'S = π × 108 × 20 / 1000',
+    plate: 'm = 2000 × 1000 × 8 × 7850 / 10⁹',
+    cabin: 'S = 1100 × 1400 / 10⁶',
+    lifts: '520 ' + unit('м²') + ' ≤ 600 ' + unit('м²') + ' · N',
+    insulation: 'δ = 54 × (exp(2π × 0.045 × 0.25 × (95 − 40) / (40 − 20)) − 1)',
+    heating: 'v = 4 × 2 / (3600 × π × 0.032²)',
+    water: '5 × 0.2 × 0.969 > 0.25',
+    beam: 'σ = 1000 × 24 / 140',
+    loads: 'p = 1.3 × 1.5',
+    'heat-flow': 'Q = 3600 × 209 / (4.18 × 20 × 1000)',
+    'heat-load': 'P = 9 × 1000 × 4.18 × 20 / 3600',
+    'heat-units': '1163 ' + unit('кВт') + ' / 1163',
+    'friction-loss': 'Δp = (0.025 × 20 / 0.05 + 2) × 1000 × 1² / (2 × 1000)',
+    'pump-power': 'Pₑ = 1000 × 9.80665 × 9 × 20 / (3600000 × 0.7)',
+    'expansion-volume': 'ΔV = 1500 × (998 / 972 − 1)',
+    'tube-mass': 'm = (100 × 60 − 92 × 52) × 12 × 7850 / 10⁶',
+    rebar: 'm = π × 0.012² × 6 × 20 × 7850 / 4',
+    concrete: 'V = (6 × 3 × 0.2 − 0.1) × 3',
+    shaft: 'S = 2000 × 2200 / 10⁶'
+  };
+  const expression = substitutions[slug].replaceAll('.',lang?'.':',');
+  const equation = expression + ' → ' + document.querySelector('#res strong').textContent.trim();
+  for (const lines of [values, [equation], result]) {
+    const p = document.createElement('p');
+    p.textContent = lines.join(' · ');
+    example.append(p);
+  }
+  document.querySelector('article .actions').after(example);
+}
 })();
