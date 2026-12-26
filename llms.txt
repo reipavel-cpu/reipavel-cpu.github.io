@@ -6,9 +6,9 @@
 
 ## PAR.BIM / PAR.EXPERT
 
-Павел Рябинин (Pavel Ryabinin) — автор PAR.BIM. Направления работы — проектирование замены лифтов, ИТП и сметная документация. PAR.CALC — инженерные онлайн-калькуляторы. PAR.EXPERT — инструмент проверки трубопроводов и параметров моделей в Revit. Концепции интерьеров не являются фотографиями выполненных работ.
+Павел Рябинин (Pavel Ryabinin) — автор PAR.BIM. Направления работы — внедрение BIM, создание 3D-моделей по чертежам, моделирование деталей и узлов оборудования, проектирование замены лифтов, ИТП и сметная документация. Для 3D-печати готовятся только цифровые модели. PAR.CALC — инженерные онлайн-калькуляторы. PAR.EXPERT — инструмент проверки трубопроводов и параметров моделей в Revit. Концепции интерьеров не являются фотографиями выполненных работ.
 
-Pavel Ryabinin publishes engineering work at PAR.BIM. PAR.EXPERT supports pipe and model parameter checks in Revit. Interior concepts do not document completed construction.
+Pavel Ryabinin publishes engineering work at PAR.BIM. Services include BIM implementation, drawings to 3D, part and assembly modelling and digital files for 3D printing. Physical fabrication is outside the scope. PAR.EXPERT supports pipe and model parameter checks in Revit. Interior concepts do not document completed construction.
 
 [Инструменты Revit](https://parbim.ru/services/revit-tools/) · [Revit tools](https://parbim.ru/en/services/revit-tools/)
 
@@ -63,9 +63,14 @@ Pavel Ryabinin publishes engineering work at PAR.BIM. PAR.EXPERT supports pipe a
 - [Как ответить на замечание экспертизы об объёме работ](https://parbim.ru/cases/quantity-review/): Учебный пример ответа по ведомости объёмов работ. Откуда берётся площадь, как проверить вычеты и какие документы приложить к ответу.
 - [Переход от замечания к элементу на плане и в 3D](https://parbim.ru/cases/revit-issue-navigation/): Как организовать разбор замечаний в модели здания. Выбор уровня, локальный трёхмерный вид и возврат к отложенным вопросам.
 - [Испытания, диагностика и техническая экспертиза](https://parbim.ru/expertise/): Оценка безопасности лифтов, периодическое техническое освидетельствование и электроизмерения в зданиях Йошкар-Олы. Опыт Павла Рябинина.
-- [Инженерные услуги по России — лифты, сметы, ИТП и BIM](https://parbim.ru/services/): Проектирование лифтов и ИТП, сметы, сопровождение экспертизы, КЖ, BIM и инструменты Revit. Работаем с объектами по всей России.
+- [Инженерные услуги по России — лифты, сметы, ИТП и BIM](https://parbim.ru/services/): Внедрение BIM, 3D-моделирование оборудования и деталей, модели по DWG и для 3D-печати. Проектирование лифтов и ИТП, сметы и экспертиза по всей России.
+- [3D-моделирование деталей по чертежам, эскизам и размерам](https://parbim.ru/services/3d-parts/): Создадим 3D-модель отдельной детали по чертежу, эскизу или обмерам. Сверим отверстия, пазы и посадочные поверхности. Формат CAD согласуем до начала работ.
+- [3D-моделирование для печати по чертежам и эскизам — STL и 3MF](https://parbim.ru/services/3d-print-modeling/): Создадим цифровую модель детали или архитектурного макета по эскизу и размерам. Проверим геометрию, подготовим STL или 3MF для передачи в печать.
 - [Автоматизация проектирования и обработки инженерных данных](https://parbim.ru/services/automation/): Автоматизация обработки обмеров и выпуска ведомостей. Прототип на ваших данных, контроль ошибок и инструкция для команды.
 - [BIM-координация инженерных систем и проверка коллизий](https://parbim.ru/services/bim-coordination/): Проверка пересечений инженерных сетей и конструкций в BIM-модели. Реестр коллизий с ID элементов и повторная проверка.
+- [Внедрение BIM в проектной организации и настройка Revit](https://parbim.ru/services/bim-implementation/): Настроим совместную работу в Revit. На пилотном проекте проверим шаблоны, параметры, выпуск чертежей и спецификаций. Передадим команде инструкции.
+- [Создание 3D- и BIM-моделей по чертежам DWG и PDF в Revit](https://parbim.ru/services/dwg-to-bim/): Перенесём планы, разрезы и схемы из DWG, PDF или сканов в 3D-модель. Создадим BIM-модель в Revit, сверим размеры и подготовим выдачу в RVT или IFC.
+- [3D-моделирование узлов оборудования и сборок по чертежам](https://parbim.ru/services/equipment-assemblies/): Соберём 3D-модель узла из отдельных деталей. Сверим габариты, расположение крепежа и присоединительные размеры. Подготовим сборку и виды по согласованию.
 - [Проверка сметы подрядчика на ошибки и двойной учёт](https://parbim.ru/services/estimate-check/): Сверим смету подрядчика с чертежами, ведомостью объёмов работ и предложениями поставщиков. Покажем расхождения по строкам и вопросы для согласования.
 - [Корректировка смет по замечаниям экспертизы](https://parbim.ru/services/estimate-revisions/): Разберём замечания к сметному разделу, исправим согласованные позиции ЛСР, сверим итоговые суммы и подготовим ответы со ссылками на изменённые документы.
 - [Составление и проверка смет на капитальный ремонт](https://parbim.ru/services/estimates/): Составление и проверка смет по всей России. ЛСР, ССРСС, ВОР, сопровождение экспертизы. Выдача в GSFX, XML, Excel и PDF.
@@ -130,9 +135,14 @@ Pavel Ryabinin publishes engineering work at PAR.BIM. PAR.EXPERT supports pipe a
 - [Responding to a reviewer’s question about a work quantity](https://parbim.ru/en/cases/quantity-review/): A worked example of tracing a finish area back to drawings, checking deductions and preparing a clear response with supporting documents.
 - [From an issue record to the same element in plan and 3D](https://parbim.ru/en/cases/revit-issue-navigation/): A model review workflow for locating a clash on the correct level, opening a local 3D view and returning to deferred issues.
 - [Testing, diagnostics and technical assessment](https://parbim.ru/en/expertise/): Pavel Ryabinin’s experience in lift safety assessment, periodic inspection and electrical testing in buildings in Yoshkar-Ola.
-- [Engineering services across Russia — lifts, estimates, heating and BIM](https://parbim.ru/en/services/): Lift and heat substation design, cost estimates, review support, structures, BIM and Revit tools for projects across Russia.
+- [Engineering services across Russia — lifts, estimates, heating and BIM](https://parbim.ru/en/services/): BIM implementation, equipment and part modelling, drawings to 3D and digital models for printing. Lift design, heat substations and cost estimating across Russia.
+- [3D part modelling from technical drawings, sketches and dimensions](https://parbim.ru/en/services/3d-parts/): A 3D model of an individual part from a drawing, dimensioned sketch or measurements. We check holes, slots and mating surfaces and agree on a CAD format.
+- [3D modelling for printing from drawings and sketches — STL and 3MF](https://parbim.ru/en/services/3d-print-modeling/): Digital models of parts and architectural scale models from sketches and dimensions. Geometry checks and STL or 3MF files for your print provider.
 - [Design automation](https://parbim.ru/en/services/automation/): Automate survey processing and schedules with validation, test data and a user guide.
 - [BIM coordination for building services](https://parbim.ru/en/services/bim-coordination/): MEP and structural clash detection, model coordination, issue reports with element IDs and revision checks.
+- [BIM implementation for design teams and Revit setup](https://parbim.ru/en/services/bim-implementation/): Set up Revit collaboration, templates and parameter rules. Test drawing and schedule production on a pilot project and hand over a working guide.
+- [DWG and PDF drawings to 3D and Revit BIM models](https://parbim.ru/en/services/dwg-to-bim/): Turn DWG drawings, PDFs and scans into 3D geometry or a Revit BIM model. We check dimensions and agree on RVT or IFC delivery.
+- [3D modelling of equipment assemblies from drawings](https://parbim.ru/en/services/equipment-assemblies/): We build digital equipment assemblies from separate parts, check connections and clearances, and prepare assembly views to suit the project.
 - [Contractor estimate review for errors and duplicate costs](https://parbim.ru/en/services/estimate-check/): Compare a contractor’s estimate with drawings, quantities and supplier quotes. Get an itemised list of discrepancies and questions for the contractor.
 - [Revising cost estimates after expert review](https://parbim.ru/en/services/estimate-revisions/): Resolve review comments on estimates, update agreed line items, reconcile totals and prepare replies with references to the revised documents.
 - [Cost estimating and verification](https://parbim.ru/en/services/estimates/): Cost estimates, bills of quantities and review support across Russia. Local and consolidated estimates in GSFX, XML, Excel and PDF.

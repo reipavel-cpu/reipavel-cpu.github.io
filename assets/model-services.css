@@ -1,0 +1,28 @@
+/* R13 · BIM and digital modelling */
+.models13{margin:24px 0 34px;scroll-margin-top:16px}
+.models13 .model-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.models13 .model-grid>a{display:flex;flex-direction:column;grid-column:span 2;color:var(--ink);border:1px solid var(--line);border-radius:8px;background:linear-gradient(145deg,#163448e6,#0b2031ed);text-decoration:none;overflow:hidden;padding:0;min-width:0;transition:border-color .15s,background .15s}
+.models13 .model-grid>a:is(:hover,:focus-visible){border-color:var(--gold);background:#193a4c}
+.models13 .model-grid img{display:block;width:100%;height:auto;max-height:168px;object-fit:contain;background:#081e2f80;border-bottom:1px solid var(--line);padding:6px}
+.models13 .model-grid>a:nth-child(n+4){grid-column:span 3}
+.models13 .model-info{display:flex;flex:1;align-items:flex-start;flex-direction:column;padding:17px 20px;gap:11px}
+.models13 .model-info h3{margin:0;color:var(--ink);font-weight:600;line-height:1.2;font-size:clamp(20px,1.66vw,26px);letter-spacing:-.02em}
+.models13 .model-info p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
+.models13 .model-info small{color:var(--gold);display:block;font:600 11px/1.45 system-ui;letter-spacing:.13em;text-transform:uppercase}
+.models13 .model-info span{color:var(--gold);font-size:14px;line-height:1.5;margin-top:auto;padding-top:5px}
+.models13 h2,.page12 h2.models-label{font-size:clamp(24px,2.4vw,36px);margin:0 0 22px}
+.page12 #work.model-example{align-items:center;margin-top:24px;padding:24px 0;grid-template-columns:minmax(0,1fr) minmax(0,1.42fr);gap:clamp(18px,4.2vw,64px)}
+.model-example img{width:100%;max-width:438px;display:block;margin:auto;height:auto}
+.model-example h2{margin-bottom:14px;font-size:clamp(24px,2vw,33px);line-height:1.22}
+.model-example p{margin:0;line-height:1.65}
+.model-result{max-width:85ch;padding:0 0 0 22px;border-left:2px solid var(--gold)}
+.page12 .model-result h2{margin:15px 0}
+.page12 .model-result p{font-size:17px;line-height:1.7}
+#services .par-more13{color:var(--gold)}
+#technology .system a.model-go{display:inline-block;margin-top:10px;font-size:14px;color:var(--gold)}
+@media(max-width:900px){.models13 .model-grid>a:nth-child(n){grid-column:span 3}.models13 .model-grid>a:last-child{grid-column:span 6;flex-direction:row}.models13 .model-grid>a:last-child img{width:44%;align-self:center;border:none}}
+@media(max-width:780px){.page12 #work.model-example{grid-template-columns:minmax(0,1fr)}.model-example img{max-width:350px}.model-result{padding-left:16px}}
+@media(max-width:590px){.models13 .model-grid{gap:14px}.models13 .model-grid>a:nth-child(n){grid-column:1/-1;flex-direction:column}.models13 .model-grid>a:nth-child(n) img{width:100%;border-bottom:1px solid var(--line);max-height:145px}.models13 .model-info{gap:7px;padding:15px 17px}}
+@media print{.models13 .model-grid>a{break-inside:avoid}.models13 .model-grid img,.model-example img{display:none}}
+.page12 .hero h1 span.model-bim{display:inline}
+.page12 .hero h1:has(.model-bim){text-wrap:balance}

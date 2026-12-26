@@ -118,7 +118,13 @@
           {
             "id": "services",
             "title": "Engineering services",
-            "images": []
+            "images": [
+              "/assets/service-bim.svg",
+              "/assets/service-assembly.svg",
+              "/assets/service-part.svg",
+              "/assets/service-dwg.svg",
+              "/assets/service-print.svg"
+            ]
           },
           {
             "id": "contact",
@@ -241,7 +247,13 @@
           {
             "id": "services",
             "title": "Инженерные услуги",
-            "images": []
+            "images": [
+              "/assets/service-bim.svg",
+              "/assets/service-assembly.svg",
+              "/assets/service-part.svg",
+              "/assets/service-dwg.svg",
+              "/assets/service-print.svg"
+            ]
           },
           {
             "id": "contact",
@@ -724,12 +736,38 @@
       "en": {
         "url": "https://parbim.ru/en/services/",
         "title": "Engineering services across Russia — lifts, estimates, heating and BIM",
-        "description": "Lift and heat substation design, cost estimates, review support, structures, BIM and Revit tools for projects across Russia."
+        "description": "BIM implementation, equipment and part modelling, drawings to 3D and digital models for printing. Lift design, heat substations and cost estimating across Russia."
       },
       "ru": {
         "url": "https://parbim.ru/services/",
         "title": "Инженерные услуги по России — лифты, сметы, ИТП и BIM",
-        "description": "Проектирование лифтов и ИТП, сметы, сопровождение экспертизы, КЖ, BIM и инструменты Revit. Работаем с объектами по всей России."
+        "description": "Внедрение BIM, 3D-моделирование оборудования и деталей, модели по DWG и для 3D-печати. Проектирование лифтов и ИТП, сметы и экспертиза по всей России."
+      }
+    },
+    {
+      "id": "services/3d-parts",
+      "en": {
+        "url": "https://parbim.ru/en/services/3d-parts/",
+        "title": "3D part modelling from technical drawings, sketches and dimensions",
+        "description": "A 3D model of an individual part from a drawing, dimensioned sketch or measurements. We check holes, slots and mating surfaces and agree on a CAD format."
+      },
+      "ru": {
+        "url": "https://parbim.ru/services/3d-parts/",
+        "title": "3D-моделирование деталей по чертежам, эскизам и размерам",
+        "description": "Создадим 3D-модель отдельной детали по чертежу, эскизу или обмерам. Сверим отверстия, пазы и посадочные поверхности. Формат CAD согласуем до начала работ."
+      }
+    },
+    {
+      "id": "services/3d-print-modeling",
+      "en": {
+        "url": "https://parbim.ru/en/services/3d-print-modeling/",
+        "title": "3D modelling for printing from drawings and sketches — STL and 3MF",
+        "description": "Digital models of parts and architectural scale models from sketches and dimensions. Geometry checks and STL or 3MF files for your print provider."
+      },
+      "ru": {
+        "url": "https://parbim.ru/services/3d-print-modeling/",
+        "title": "3D-моделирование для печати по чертежам и эскизам — STL и 3MF",
+        "description": "Создадим цифровую модель детали или архитектурного макета по эскизу и размерам. Проверим геометрию, подготовим STL или 3MF для передачи в печать."
       }
     },
     {
@@ -756,6 +794,45 @@
         "url": "https://parbim.ru/services/bim-coordination/",
         "title": "BIM-координация инженерных систем и проверка коллизий",
         "description": "Проверка пересечений инженерных сетей и конструкций в BIM-модели. Реестр коллизий с ID элементов и повторная проверка."
+      }
+    },
+    {
+      "id": "services/bim-implementation",
+      "en": {
+        "url": "https://parbim.ru/en/services/bim-implementation/",
+        "title": "BIM implementation for design teams and Revit setup",
+        "description": "Set up Revit collaboration, templates and parameter rules. Test drawing and schedule production on a pilot project and hand over a working guide."
+      },
+      "ru": {
+        "url": "https://parbim.ru/services/bim-implementation/",
+        "title": "Внедрение BIM в проектной организации и настройка Revit",
+        "description": "Настроим совместную работу в Revit. На пилотном проекте проверим шаблоны, параметры, выпуск чертежей и спецификаций. Передадим команде инструкции."
+      }
+    },
+    {
+      "id": "services/dwg-to-bim",
+      "en": {
+        "url": "https://parbim.ru/en/services/dwg-to-bim/",
+        "title": "DWG and PDF drawings to 3D and Revit BIM models",
+        "description": "Turn DWG drawings, PDFs and scans into 3D geometry or a Revit BIM model. We check dimensions and agree on RVT or IFC delivery."
+      },
+      "ru": {
+        "url": "https://parbim.ru/services/dwg-to-bim/",
+        "title": "Создание 3D- и BIM-моделей по чертежам DWG и PDF в Revit",
+        "description": "Перенесём планы, разрезы и схемы из DWG, PDF или сканов в 3D-модель. Создадим BIM-модель в Revit, сверим размеры и подготовим выдачу в RVT или IFC."
+      }
+    },
+    {
+      "id": "services/equipment-assemblies",
+      "en": {
+        "url": "https://parbim.ru/en/services/equipment-assemblies/",
+        "title": "3D modelling of equipment assemblies from drawings",
+        "description": "We build digital equipment assemblies from separate parts, check connections and clearances, and prepare assembly views to suit the project."
+      },
+      "ru": {
+        "url": "https://parbim.ru/services/equipment-assemblies/",
+        "title": "3D-моделирование узлов оборудования и сборок по чертежам",
+        "description": "Соберём 3D-модель узла из отдельных деталей. Сверим габариты, расположение крепежа и присоединительные размеры. Подготовим сборку и виды по согласованию."
       }
     },
     {
