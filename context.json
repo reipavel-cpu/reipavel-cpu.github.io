@@ -119,11 +119,12 @@
             "id": "services",
             "title": "Engineering services",
             "images": [
-              "/assets/service-bim.svg",
-              "/assets/service-assembly.svg",
-              "/assets/service-part.svg",
-              "/assets/service-dwg.svg",
-              "/assets/service-print.svg"
+              "/assets/visual-bim-640.webp",
+              "/assets/visual-assembly-640.webp",
+              "/assets/visual-part-640.webp",
+              "/assets/visual-dwg-640.webp",
+              "/assets/visual-print-640.webp",
+              "/assets/visual-ai-640.webp"
             ]
           },
           {
@@ -248,11 +249,12 @@
             "id": "services",
             "title": "Инженерные услуги",
             "images": [
-              "/assets/service-bim.svg",
-              "/assets/service-assembly.svg",
-              "/assets/service-part.svg",
-              "/assets/service-dwg.svg",
-              "/assets/service-print.svg"
+              "/assets/visual-bim-640.webp",
+              "/assets/visual-assembly-640.webp",
+              "/assets/visual-part-640.webp",
+              "/assets/visual-dwg-640.webp",
+              "/assets/visual-print-640.webp",
+              "/assets/visual-ai-640.webp"
             ]
           },
           {
@@ -736,12 +738,12 @@
       "en": {
         "url": "https://parbim.ru/en/services/",
         "title": "Engineering services across Russia — lifts, estimates, heating and BIM",
-        "description": "BIM implementation, equipment and part modelling, drawings to 3D and digital models for printing. Lift design, heat substations and cost estimating across Russia."
+        "description": "BIM implementation, AI for manufacturing, 3D part and assembly modelling, drawings to 3D and models for printing. Lift design, heat substations and cost estimating across Russia."
       },
       "ru": {
         "url": "https://parbim.ru/services/",
         "title": "Инженерные услуги по России — лифты, сметы, ИТП и BIM",
-        "description": "Внедрение BIM, 3D-моделирование оборудования и деталей, модели по DWG и для 3D-печати. Проектирование лифтов и ИТП, сметы и экспертиза по всей России."
+        "description": "Внедрение BIM и ИИ, 3D-модели деталей и узлов оборудования, модели по DWG и для 3D-печати. Проектирование лифтов и ИТП, сметы и экспертиза по всей России."
       }
     },
     {
@@ -768,6 +770,19 @@
         "url": "https://parbim.ru/services/3d-print-modeling/",
         "title": "3D-моделирование для печати по чертежам и эскизам — STL и 3MF",
         "description": "Создадим цифровую модель детали или архитектурного макета по эскизу и размерам. Проверим геометрию, подготовим STL или 3MF для передачи в печать."
+      }
+    },
+    {
+      "id": "services/ai-integration",
+      "en": {
+        "url": "https://parbim.ru/en/services/ai-integration/",
+        "title": "AI integration for manufacturing workflows",
+        "description": "Pilot AI for one manufacturing task, such as comparing supplier quotes with equipment specifications. Test it on a separate sample with your engineers."
+      },
+      "ru": {
+        "url": "https://parbim.ru/services/ai-integration/",
+        "title": "Точечное внедрение ИИ в производственные процессы",
+        "description": "Внедрим ИИ для одной производственной задачи. Вместе с командой проверим прототип на контрольной выборке. Решение по каждой спорной позиции примет инженер."
       }
     },
     {
