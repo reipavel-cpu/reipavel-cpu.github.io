@@ -3,7 +3,16 @@ function zoneElements(doc){return Array.from(doc.querySelectorAll("header,.modes
   "use strict";
   if(window.top!==window||navigator.globalPrivacyControl||navigator.doNotTrack==="1"||window.doNotTrack==="1")return;
   const key="parbim-heat-consent-v2",en=document.documentElement.lang==="en";
-  const t=en?{prefs:"Analytics settings",body:"Allow aggregate page views and interaction statistics via Cloudflare to improve navigation? Clicks (including Telegram, email links, opening an enquiry and preparing a draft), approximate cursor position and visible sections are aggregated. No recordings or entered text.",yes:"Allow analytics",no:"Decline",stop:"Analytics off",on:"Analytics on"}:{prefs:"Настройки аналитики",body:"Разрешить сбор статистики просмотров и взаимодействий через Cloudflare для улучшения сайта? Собираются суммарные клики (включая Telegram, почту, открытие формы и подготовку черновика), положение курсора и видимые разделы. Без записей экрана и введённого текста.",yes:"Разрешить",no:"Отказаться",stop:"Аналитика отключена",on:"Аналитика включена"};
+  const waLink=/^https:\/\/wa\.me\/[0-9]{8,15}$/i;
+  const showWhatsApp=Array.from(document.querySelectorAll('a[href^="https://wa.me/"]')).some(a=>waLink.test(a.href));
+  const channels=showWhatsApp?(en?"Telegram and WhatsApp":"Telegram и WhatsApp"):"Telegram";
+  const t=en?{
+    prefs:"Analytics settings",yes:"Allow analytics",no:"Decline",stop:"Analytics off",on:"Analytics on",
+    body:"Allow aggregate usage statistics via Cloudflare? We count page views, clicks including links to "+channels+", and successful copies of our email address. We also measure approximate pointer positions and visible sections. We do not record your screen or read your clipboard."
+  }:{
+    prefs:"Настройки аналитики",yes:"Разрешить",no:"Отказаться",stop:"Аналитика отключена",on:"Аналитика включена",
+    body:"Разрешить сбор статистики через Cloudflare? Считаем просмотры, клики, переходы в "+channels+" и успешные копирования адреса почты. Учитываем примерное положение курсора и видимые разделы. Экран не записываем, содержимое буфера обмена не читаем."
+  };
   const root=document.createElement("div");root.dataset.heatIgnore="1";root.style.cssText="position:fixed;right:12px;bottom:12px;z-index:99999;font:13px/1.45 system-ui,sans-serif;max-width:min(350px,calc(100vw - 24px));color:#f3efe4";
   const panel=document.createElement("div");panel.hidden=true;panel.style.cssText="padding:14px;background:#102438;border:1px solid #d7bb79;border-radius:12px;box-shadow:0 6px 24px #0005;margin-bottom:6px";
   const msg=document.createElement("p");msg.textContent=t.body;msg.style.margin="0 0 10px";panel.append(msg);
@@ -29,7 +38,7 @@ function zoneElements(doc){return Array.from(doc.querySelectorAll("header,.modes
   const identify=()=>bucket()+"|"+mode();
   let firstView=true;
   function flush(contact){
-    if(!["telegram","email","form_open","draft_ready"].includes(contact))contact=undefined;
+    if(!["telegram","whatsapp","email_copy"].includes(contact))contact=undefined;
     if(!enabled)return;
     const [device,mode]=profile.split("|");
     if(contact||start||depth.some(Boolean)||pending.size){
@@ -66,12 +75,11 @@ function zoneElements(doc){return Array.from(doc.querySelectorAll("header,.modes
   function move(e){if(!enabled||e.pointerType!=="mouse")return;activity();pointer=[e.clientX,e.clientY];const now=Date.now();if(now-lastMove>=350){lastMove=now;add(point(...pointer,e.target),1);}}
   function click(e){if(!enabled||!e.isTrusted)return;activity();add(point(e.clientX,e.clientY,e.target),0);
     const href=e.target?.closest?.("a[href]")?.href||"";
-    if(/^https:\/\/t\.me\/bim_pablo(?:[/?#]|$)/i.test(href))flush("telegram");
-    else if(/^mailto:i@prej\.ru(?:[?#]|$)/i.test(href))flush("email");
+    if(href==="https://t.me/bim_pablo")flush("telegram");
+    else if(waLink.test(href))flush("whatsapp");
   }
-  // Only count fixed milestones. Never pass the dialog or its fields to the collector.
-  document.addEventListener("par:brief-open",()=>{if(enabled)flush("form_open");});
-  document.addEventListener("par:brief-draft",()=>{if(enabled)flush("draft_ready");});
+  // The copy control dispatches this only after success. No click inference or clipboard reads.
+  document.addEventListener("par:email-copied",()=>{if(enabled)flush("email_copy");});
   function scrolling(){if(!enabled)return;activity();measureDepth();}
   function measureDepth(){
     const h=document.documentElement.scrollHeight;
@@ -105,4 +113,4 @@ function zoneElements(doc){return Array.from(doc.querySelectorAll("header,.modes
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){flush();pointer=null;}else if(enabled){lastTick=lastActive=Date.now();}});
   window.addEventListener("pagehide",flush);
 })("2");
-// Pages analytics v12
+// Pages analytics v15

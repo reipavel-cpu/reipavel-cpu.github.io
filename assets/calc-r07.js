@@ -233,7 +233,7 @@ function render(k,i){
  body='<aside><small>'+tr('Направления|Services')+'</small>'+list+'</aside><article><small>PAR / '+tr('Услуги|Services')+'</small><h1>'+tr(is?a[1]:'Инженерные услуги|Engineering services')+'</h1>';
  if(all)body+='<div class="cards">'+services.map((v,n)=>'<a href="'+link('s',n)+'"><h3>'+tr(v[1])+' →</h3>'+tr(v[2])+'</a>').join('')+'</div>';
  else if(i===6)body+=estimatePage[lang].replace(/^[\s\S]*?<\/h1>/,'');
- else body+='<p class="lead">'+tr(a[2])+'</p>'+['Что прислать|What to send','Как пройдёт работа|Our approach','Что вы получите|Deliverables'].map((h,n)=>'<section><h3>'+tr(h)+'</h3>'+tr(a[n+3])+'</section>').join('')+'<section><h3>'+tr(a[6])+'</h3>'+tr(a[7])+'</section><small>PAR.CALC</small><div class="related">'+a[8].map(n=>'<a href="'+link('c',n)+'">'+tr(tools[n][1])+' →</a>').join('')+'</div><a class="primary" href="mailto:i@prej.ru?subject='+encodeURIComponent(tr(a[1]))+'">'+tr('Обсудить проект|Discuss a project')+' →</a>';
+ else body+='<p class="lead">'+tr(a[2])+'</p>'+['Что прислать|What to send','Как пройдёт работа|Our approach','Что вы получите|Deliverables'].map((h,n)=>'<section><h3>'+tr(h)+'</h3>'+tr(a[n+3])+'</section>').join('')+'<section><h3>'+tr(a[6])+'</h3>'+tr(a[7])+'</section><small>PAR.CALC</small><div class="related">'+a[8].map(n=>'<a href="'+link('c',n)+'">'+tr(tools[n][1])+' →</a>').join('')+'</div><a class="primary" href="#contact">'+tr('Обсудить проект|Discuss a project')+' →</a>';
  body+='</article>';
  }else{
  const indexes=t.length>17?[4,7,17]:[4,7];
@@ -243,8 +243,10 @@ function render(k,i){
  if(i===8)body=body.replace('<button id="reset">','<label>'+tr('Номинальная нагрузка|Rated load')+'<div class="field"><input inputmode="decimal" value="630"><span>'+unit('кг')+'</span></div></label><button id="reset">');
  body=body.replace('<section class="method">','<div id="norm"></div><section class="method">')
  }
- body=body.replace('</article>','<div class="par-enquiry"><a href="https://t.me/bim_pablo">'+tr('Обсудить расчёт с Павлом|Discuss with Pavel')+' →</a> · <a href="mailto:i@prej.ru?subject='+encodeURIComponent(tr(t[1]))+'">i@prej.ru</a></div></article>');
- document.getElementById('app').innerHTML=(integrated?'':header)+'<main>'+body+'</main><footer>© PAR.BIM &nbsp; / &nbsp; '+tr('Предварительные расчёты|Preliminary calculations')+'<a href="mailto:i@prej.ru">i@prej.ru</a></footer>';
+ // The static contact block also works when scripts are disabled.
+ const contact=document.getElementById('contact');
+ document.getElementById('app').innerHTML=(integrated?'':header)+'<main>'+body+'</main><footer>© PAR.BIM &nbsp; / &nbsp; '+tr('Предварительные расчёты|Preliminary calculations')+'</footer>';
+ if(contact) document.querySelector('#app article').append(contact);
 
  if(is||all)return;
  const $=id=>document.getElementById(id),fields=Array.from(document.querySelectorAll('input'));
