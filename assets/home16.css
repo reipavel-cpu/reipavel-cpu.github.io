@@ -212,3 +212,31 @@ html[data-light16] .par-visual *,html[data-light16] .par-orbit *{animation:none!
   #par-expert p {max-width:60ch}
   #par-expert .btn {margin-top:18px}
 }
+
+
+/* Short project films and the Revit ribbon */
+.section-top .watch16:not([hidden]){display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:8px 13px;margin:15px 0 0;border:1px solid var(--edge16);border-radius:6px;color:var(--accent16);background:#091d2dad;cursor:pointer;font-weight:550;line-height:1.35;font-family:inherit;font-size:15px}
+.section-top .watch16:hover,.section-top .watch16:focus-visible{background:#193649;border-color:var(--accent16)}
+.watch16 span{font:13px ui-monospace,monospace;color:#c4d6e0}
+#watch16{border-radius:10px;width:min(994px,94vw);margin:auto;padding:clamp(10px,2vw,16px);background:#0b2031}
+#watch16 .modal-head{padding-bottom:10px}
+#watch16-title{font-size:clamp(17px,2.1vw,25px);line-height:1.2;letter-spacing:-.02em;color:var(--paper16);margin:0}
+#watch16 [data-close]{font:26px/1 system-ui;width:44px;height:44px;flex-shrink:0;cursor:pointer;border-radius:4px;padding:0}
+#watch16 video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;max-height:calc(90dvh - 132px);background:#05121c}
+#watch16 .cue16{color:var(--accent16);font-size:clamp(15px,1.55vw,19px);margin:12px 0 0;line-height:1.35;text-align:center}
+body:has(#watch16[open]){overflow:hidden}
+#par-expert .ribbon16{min-width:0;grid-column:1/-1;margin:0}
+.ribbon16 figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px 18px;flex-wrap:wrap;margin-bottom:14px}
+.ribbon16 h3{margin:0 0 4px;color:var(--paper16);font-size:clamp(18px,2vw,25px);line-height:1.25}
+.ribbon16 figcaption span{color:#b4cad8;font-size:14px}
+.ribbon16 a{color:var(--accent16);font-size:15px;display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:5px}
+.ribbon16>div{max-width:100%;overflow-x:auto;border:1px solid var(--edge16);border-radius:7px;scrollbar-color:#82b5bf #0c212e}
+.ribbon16 img{display:block;width:100%;min-width:1160px;max-width:none;height:auto}
+@media(max-width:400px){.section-top .watch16:not([hidden]){font-size:13px;gap:6px;padding:7px}.watch16 span{font-size:12px}}
+.case .num{white-space:nowrap;letter-spacing:0;font-variant-numeric:tabular-nums}
+@media(min-width:1040px){.ribbon16 img{min-width:0}}
+@media(max-width:1039px){
+ .ribbon16 figcaption::after{content:"Scroll sideways ↔";color:#b4cad8;font-size:13px;margin-left:auto}
+ :lang(ru) .ribbon16 figcaption::after{content:"Листайте ↔"}
+ .ribbon16 figcaption>div{flex-basis:100%}
+}

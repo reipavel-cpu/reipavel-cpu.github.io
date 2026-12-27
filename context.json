@@ -113,7 +113,9 @@
           {
             "id": "par-expert",
             "title": "PAR.EXPERT",
-            "images": []
+            "images": [
+              "/assets/parexpert19-panel.png"
+            ]
           },
           {
             "id": "technology",
@@ -248,7 +250,9 @@
           {
             "id": "par-expert",
             "title": "PAR.EXPERT",
-            "images": []
+            "images": [
+              "/assets/parexpert19-panel.png"
+            ]
           },
           {
             "id": "technology",
