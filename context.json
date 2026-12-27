@@ -6,8 +6,8 @@
       "id": "home",
       "en": {
         "url": "https://parbim.ru/en/",
-        "title": "Pavel Ryabinin — lift design, heating substations and BIM",
-        "description": "Pavel Ryabinin’s engineering portfolio. Lift design, heat substations, structural detailing, estimates, BIM coordination, Revit tools and 25 calculators.",
+        "title": "Building design and engineering — Pavel Ryabinin",
+        "description": "Building design across Russia by Pavel Ryabinin. Architecture, structures, building services, lifts, heat substations, BIM, cost estimates and design review support.",
         "sections": [
           {
             "id": "about",
@@ -16,7 +16,7 @@
           },
           {
             "id": "portfolio",
-            "title": "Engineering experience",
+            "title": "Selected work",
             "images": []
           },
           {
@@ -111,6 +111,11 @@
             "images": []
           },
           {
+            "id": "par-expert",
+            "title": "PAR.EXPERT",
+            "images": []
+          },
+          {
             "id": "technology",
             "title": "The PAR ecosystem",
             "images": []
@@ -129,15 +134,15 @@
           },
           {
             "id": "contact",
-            "title": "Let’s discuss your project.",
+            "title": "Let’s discuss your project",
             "images": []
           }
         ]
       },
       "ru": {
         "url": "https://parbim.ru/",
-        "title": "Павел Рябинин — проектирование лифтов, ИТП и BIM",
-        "description": "Инженерное портфолио Павла Рябинина. Проектирование и замена лифтов, ИТП, КЖ, сметы, BIM-координация и плагины Revit. 25 онлайн-калькуляторов PAR.CALC.",
+        "title": "Проектирование зданий и сооружений — Павел Рябинин",
+        "description": "Комплексное проектирование зданий по всей России. Павел Рябинин, ГИП. Архитектура, конструкции, инженерные системы, лифты, ИТП, BIM, сметы и сопровождение экспертизы.",
         "sections": [
           {
             "id": "about",
@@ -146,7 +151,7 @@
           },
           {
             "id": "portfolio",
-            "title": "Инженерный опыт",
+            "title": "Проекты и направления",
             "images": []
           },
           {
@@ -241,6 +246,11 @@
             "images": []
           },
           {
+            "id": "par-expert",
+            "title": "PAR.EXPERT",
+            "images": []
+          },
+          {
             "id": "technology",
             "title": "Экосистема PAR",
             "images": []
@@ -259,7 +269,7 @@
           },
           {
             "id": "contact",
-            "title": "Обсудим ваш проект.",
+            "title": "Обсудим ваш проект?",
             "images": []
           }
         ]

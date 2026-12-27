@@ -1,22 +1,22 @@
 # PAR.BIM
 
-> Инженерное портфолио Павла Рябинина. Проектирование и замена лифтов, ИТП, КЖ, сметы, BIM-координация и плагины Revit. 25 онлайн-калькуляторов PAR.CALC.
+> Комплексное проектирование зданий по всей России. Павел Рябинин, ГИП. Архитектура, конструкции, инженерные системы, лифты, ИТП, BIM, сметы и сопровождение экспертизы.
 
 [JSON](https://parbim.ru/context.json)
 
 ## PAR.BIM / PAR.EXPERT
 
-Павел Рябинин (Pavel Ryabinin) — автор PAR.BIM. Направления работы — внедрение BIM, точечное внедрение ИИ в производственные процессы (Forward Deployed Engineer), создание 3D-моделей по чертежам, моделирование деталей и узлов оборудования, проектирование замены лифтов, ИТП и сметная документация. Для 3D-печати готовятся только цифровые модели. PAR.CALC — инженерные онлайн-калькуляторы. PAR.EXPERT — инструмент проверки трубопроводов и параметров моделей в Revit. Концепции интерьеров не являются фотографиями выполненных работ.
+Павел Рябинин (Pavel Ryabinin) — автор PAR.BIM. Павел проектирует здания и сооружения по всей России от концепции до рабочей документации. Увязывает архитектуру, конструкции и инженерные системы в BIM, готовит сметы и сопровождает экспертизу и строительство. Другие направления — внедрение BIM, точечное внедрение ИИ в производственные процессы (Forward Deployed Engineer), создание 3D-моделей по чертежам, моделирование деталей и узлов оборудования, проектирование замены лифтов, ИТП и сметная документация. Для 3D-печати готовятся только цифровые модели. PAR.CALC — инженерные онлайн-калькуляторы. PAR.EXPERT — плагин для проверки трубопроводов, поиска коллизий и построения обходов в Revit. Концепции интерьеров не являются фотографиями выполненных работ.
 
-Pavel Ryabinin publishes engineering work at PAR.BIM. Services include BIM implementation, targeted AI integration for manufacturing workflows (Forward Deployed Engineer), drawings to 3D, part and assembly modelling and digital files for 3D printing. Physical fabrication is outside the scope. PAR.EXPERT supports pipe and model parameter checks in Revit. Interior concepts do not document completed construction.
+Pavel Ryabinin designs buildings across Russia from concept through construction documents. His work includes architecture, structures, building services, BIM coordination, cost estimates and support during design review and construction. Other services include BIM implementation, targeted AI integration for manufacturing workflows (Forward Deployed Engineer), drawings to 3D, part and assembly modelling and digital files for 3D printing. Physical fabrication is outside the scope. PAR.EXPERT supports pipe checks, clash detection and pipe rerouting in Revit. Interior concepts do not document completed construction.
 
 [Инструменты Revit](https://parbim.ru/services/revit-tools/) · [Revit tools](https://parbim.ru/en/services/revit-tools/)
 
 ## Русский
 
-- [Павел Рябинин — проектирование лифтов, ИТП и BIM](https://parbim.ru/): Инженерное портфолио Павла Рябинина. Проектирование и замена лифтов, ИТП, КЖ, сметы, BIM-координация и плагины Revit. 25 онлайн-калькуляторов PAR.CALC.
+- [Проектирование зданий и сооружений — Павел Рябинин](https://parbim.ru/): Комплексное проектирование зданий по всей России. Павел Рябинин, ГИП. Архитектура, конструкции, инженерные системы, лифты, ИТП, BIM, сметы и сопровождение экспертизы.
   - [Павел Андреевич Рябинин](https://parbim.ru/#about)
-  - [Инженерный опыт](https://parbim.ru/#portfolio)
+  - [Проекты и направления](https://parbim.ru/#portfolio)
   - [Архитектура и конструкции](https://parbim.ru/#architecture)
   - [Железобетонные конструкции](https://parbim.ru/#concrete)
   - [Инженерные системы и BIM](https://parbim.ru/#mep)
@@ -24,9 +24,10 @@ Pavel Ryabinin publishes engineering work at PAR.BIM. Services include BIM imple
   - [Серийные проекты в жилом фонде](https://parbim.ru/#series)
   - [Испытания, диагностика и техническая экспертиза](https://parbim.ru/#expertise)
   - [Сметное дело](https://parbim.ru/#estimates)
+  - [PAR.EXPERT](https://parbim.ru/#par-expert)
   - [Экосистема PAR](https://parbim.ru/#technology)
   - [Инженерные услуги](https://parbim.ru/#services)
-  - [Обсудим ваш проект.](https://parbim.ru/#contact)
+  - [Обсудим ваш проект?](https://parbim.ru/#contact)
 - [Инженерные калькуляторы онлайн — 25 расчётов с PDF | PAR.CALC](https://parbim.ru/calc/): Расчёт трубопроводов, отопления, водоснабжения, лифтов и конструкций. Формулы, справочники коэффициентов и выгрузка результата в PDF.
 - [Проверка стальной балки на изгиб по СП 16.13330 | PAR.CALC](https://parbim.ru/calc/beam/): Проверка стальной балки на изгиб по СП 16.13330 онлайн. Формула, исходные данные и пояснения к результату. Скачайте расчёт в PDF без регистрации.
 - [Внутренний диаметр трубы по расходу и скорости | PAR.CALC](https://parbim.ru/calc/bore/): Внутренний диаметр трубы по расходу и скорости онлайн. Формула, исходные данные и пояснения к результату. Скачайте расчёт в PDF без регистрации.
@@ -87,9 +88,9 @@ Pavel Ryabinin publishes engineering work at PAR.BIM. Services include BIM imple
 
 ## English
 
-- [Pavel Ryabinin — lift design, heating substations and BIM](https://parbim.ru/en/): Pavel Ryabinin’s engineering portfolio. Lift design, heat substations, structural detailing, estimates, BIM coordination, Revit tools and 25 calculators.
+- [Building design and engineering — Pavel Ryabinin](https://parbim.ru/en/): Building design across Russia by Pavel Ryabinin. Architecture, structures, building services, lifts, heat substations, BIM, cost estimates and design review support.
   - [Pavel Andreevich Ryabinin](https://parbim.ru/en/#about)
-  - [Engineering experience](https://parbim.ru/en/#portfolio)
+  - [Selected work](https://parbim.ru/en/#portfolio)
   - [Architecture & design](https://parbim.ru/en/#architecture)
   - [Reinforced concrete](https://parbim.ru/en/#concrete)
   - [MEP & BIM](https://parbim.ru/en/#mep)
@@ -97,9 +98,10 @@ Pavel Ryabinin publishes engineering work at PAR.BIM. Services include BIM imple
   - [Residential modernization programmes](https://parbim.ru/en/#series)
   - [Testing, diagnostics and technical assessment](https://parbim.ru/en/#expertise)
   - [Cost estimating](https://parbim.ru/en/#estimates)
+  - [PAR.EXPERT](https://parbim.ru/en/#par-expert)
   - [The PAR ecosystem](https://parbim.ru/en/#technology)
   - [Engineering services](https://parbim.ru/en/#services)
-  - [Let’s discuss your project.](https://parbim.ru/en/#contact)
+  - [Let’s discuss your project](https://parbim.ru/en/#contact)
 - [25 online engineering calculators with PDF reports | PAR.CALC](https://parbim.ru/en/calc/): Calculate pipe geometry, heating, water demand, lift requirements and structural loads with reference tables and PDF export.
 - [Steel beam bending check | PAR.CALC](https://parbim.ru/en/calc/beam/): Steel beam bending check with input values, calculation notes and a downloadable PDF report. No sign-up needed.
 - [Pipe bore from flow and velocity | PAR.CALC](https://parbim.ru/en/calc/bore/): Pipe bore from flow and velocity with input values, calculation notes and a downloadable PDF report. No sign-up needed.
