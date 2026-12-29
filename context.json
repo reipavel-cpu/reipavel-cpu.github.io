@@ -17,7 +17,15 @@
           {
             "id": "portfolio",
             "title": "Selected work",
-            "images": []
+            "images": [
+              "/assets/l1/cover.webp",
+              "/assets/l1/call.webp",
+              "/assets/l1/orbit.webp",
+              "/assets/l1/frame.webp",
+              "/assets/l1/details.webp",
+              "/assets/l1/exploded.webp",
+              "/assets/l1/wall.webp"
+            ]
           },
           {
             "id": "architecture",
@@ -154,7 +162,15 @@
           {
             "id": "portfolio",
             "title": "Проекты и направления",
-            "images": []
+            "images": [
+              "/assets/l1/cover.webp",
+              "/assets/l1/call.webp",
+              "/assets/l1/orbit.webp",
+              "/assets/l1/frame.webp",
+              "/assets/l1/details.webp",
+              "/assets/l1/exploded.webp",
+              "/assets/l1/wall.webp"
+            ]
           },
           {
             "id": "architecture",

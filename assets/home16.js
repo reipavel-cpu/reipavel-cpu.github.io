@@ -29,7 +29,22 @@
     ['plates/lift-plan','Лифтовая шахта · план','Lift shaft plan']
   ];
   const evening = [photos[4], ['officecase-meeting','Переговорная · концепция','Meeting room · concept'], photos[3], photos[0], photos[5]];
+  const modelLink = q('.l1-reel-link');
+  const lift = {
+    key:'l1/showcase', poster:'l1/overview', name:t('Лифт Л-1','L-1 lift'),
+    cues:[
+      [0,'3 000 кг · Три остановки','3,000 kg · Three stops'],
+      [3.5,'Устройство шахты','Exploded view'],
+      [9,'Опора колонны','Column base'],[11,'Стык ригеля','Beam connection'],
+      [16,'Стена и экран','Wall and screen'],[20,'Контур огнезащиты','Fire protection allowance'],
+      [22,'Разрез у колонны','Section at column'],[25.5,'Стальной каркас','Steel frame'],
+      [30,'В 3D работает вызов по кнопке','Working call buttons in 3D'],
+      [34,'Табло над дверью','Landing indicator'],[36,'LCD в кабине','In-car display'],
+      [38.5,'Прибытие на этаж','Arrival'],[42,'Сборка шахты','Shaft assembly']
+    ]
+  };
   const films = [
+    lift,
     {key:'build16', name:t('Здание','Building'), cues:[
       [0,'Фундаменты','Foundations'],[1.8,'Несущий каркас','Structural frame'],
       [5.4,'Инженерные системы','Building services'],[8.25,'Фасады и кровля','Façade and roof']
@@ -49,7 +64,9 @@
   ];
   const mixed = photos.flatMap((photo,i) => films[i] ? [photo,films[i]] : [photo]);
   const watch = document.getElementById('watch16');
-  const title = film => film.name + t(' · 3D-концепция',' · 3D concept');
+  const title = film => film.l1 ? film.name : film === lift
+    ? t('Грузовой лифт Л-1 · Обзор','L-1 goods lift · Overview')
+    : film.name + t(' · 3D-концепция',' · 3D concept');
   const poster = slide => '/assets/' + (slide.poster || slide.key || slide[0]) + '.webp';
   const source = film => '/assets/' + film.key + '.mp4';
   function caption(film, time) {
@@ -132,6 +149,8 @@
     line.style.transform = 'scaleX(0)';
     index = (position + list.length) % list.length;
     const slide = list[index];
+    modelLink.hidden = slide !== lift;
+    box.classList.toggle('is-l1', slide === lift);
     label.textContent = slide.cues ? title(slide) : slide[ru?1:2];
     if (slide.cues) video.setAttribute('aria-label',title(slide));
     image.alt = label.textContent;
@@ -189,6 +208,13 @@
       button(expand,document.fullscreenElement===box ? t('Свернуть','Exit full screen') : t('На весь экран','Full screen'));
     });
   }
+  modelLink.addEventListener('click', async event => {
+    if (document.fullscreenElement !== box) return;
+    event.preventDefault();
+    await document.exitFullscreen().catch(() => {});
+    location.hash = 'lift-l1';
+    document.getElementById('lift-l1')?.scrollIntoView();
+  });
   function changeMode() {
     if (root.dataset.mode === mode) return;
     stopped = motion.matches || lite || root.dataset.mode === 'engineering';
@@ -206,16 +232,30 @@
     const player = watch.querySelector('video');
     const cue = watch.querySelector('.cue16');
     let active;
-    document.querySelectorAll('[data-clip]').forEach(b => {
-      const film = films.find(f => f.key === b.dataset.clip);
+    document.querySelectorAll('[data-clip], #lift-l1 [data-l1]').forEach(b => {
+      const id = b.dataset.l1;
+      const name = b.querySelector('b')?.textContent;
+      const film = id ? {
+        key: 'l1/'+id, l1:true, name:t('Лифт Л-1 · ','L-1 lift · ')+name,
+        cues: id === 'overview' ? lift.cues : id === 'call' ? [
+          [0,'Вызов работает на всех трёх этажах','Call buttons work on all three floors'],
+          [2.05,'Спуск со второго этажа','Descending from the second floor'],
+          [3.95,'Табло над дверью','Landing indicator'],[6,'LCD в кабине','In-car display'],
+          [8.52,'Открытие дверей на первом этаже','Doors opening on the first floor']
+        ] : [[0,name,name]]
+      } : films.find(f => f.key === b.dataset.clip);
       if (!film) return;
       b.hidden = false;
-      b.addEventListener('click', () => {
+      if (watch.showModal) b.setAttribute('aria-haspopup','dialog');
+      b.addEventListener('click', event => {
+        if (id && (!watch.showModal || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey)) return;
+        event.preventDefault();
         if (!watch.showModal) { location.href = source(film); return; }
         active = film;
         watch.querySelector('#watch16-title').textContent = title(film);
         cue.textContent = caption(film,0);
         player.setAttribute('aria-label',title(film));
+        player.muted = !id || !!document.querySelector('.sound button[aria-pressed="true"]');
         player.poster = poster(film);
         player.src = source(film);
         watch.showModal();
