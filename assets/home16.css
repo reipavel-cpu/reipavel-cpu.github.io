@@ -390,3 +390,5 @@ body:has(#watch16[open]){overflow:hidden}
 .exterior16-head a:is(:hover,:focus-visible){border-color:var(--accent16);background:#193649}
 @media(min-width:761px){.exteriors16>div{display:grid;grid-template-rows:1fr auto;align-content:end}.exteriors16 .tour16-caption{min-height:calc(2.54em + 24px)}}
 @media(max-width:760px){.exteriors16,.exterior16-pair{grid-template-columns:minmax(0,1fr)}.exteriors16 #ilet{grid-column:auto}.exteriors16{row-gap:16px}.exterior16-head{margin-bottom:8px}.exteriors16 .tour16{display:grid;grid-template-columns:38% 1fr;align-items:center}.exteriors16 .tour16-caption{display:grid;align-content:center;justify-content:start;padding:5px 10px;gap:4px;font-size:clamp(13px,3.8vw,16px)}.exteriors16 .tour16-play{width:32px}}
+/* A zero-width ch metric in a fallback font can widen the page and push the video controls off-screen. */
+.foot p{max-width:min(100%,42rem);flex:0 1 42rem;overflow-wrap:anywhere}
