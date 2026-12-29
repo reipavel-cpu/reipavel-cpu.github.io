@@ -350,3 +350,31 @@ body:has(#watch16[open]){overflow:hidden}
   .l1-spec {font-size:13px;gap:4px 6px}
   .l1-spec li+li:before {margin-right:6px}
 }
+
+/* Interior film stills stay independent of the drawing lightbox. */
+.section-top .watch16.tour16-link{margin-inline-start:.35em;text-decoration:none}
+.tours16{border-block:1px solid var(--edge16);padding-block:clamp(16px,2.1vw,26px);scroll-margin-top:14px}
+.tours16 h4{margin:0 0 7px;font-size:clamp(21px,2.1vw,30px);line-height:1.16;letter-spacing:-.02em;color:var(--paper16)}
+.tours16>p{font-size:clamp(14px,1.15vw,16px);line-height:1.5;margin:0;color:#c3d4de;max-width:72ch}
+.tours16-row h5{font-size:clamp(16px,1.37vw,20px);color:var(--accent16);font-weight:600;line-height:1.25;margin:1.1em 0 .56em}
+.tours16-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.3vw,18px)}
+.tour16{display:block;color:var(--paper16);text-decoration:none;background:#0a1c2a;border:1px solid var(--edge16);border-radius:7px;overflow:hidden}
+.tour16-image{display:block;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:16/9}
+.tour16-image img{display:block;object-fit:cover;width:100%;height:100%}
+.tour16-play{position:absolute;inset:0;margin:auto;display:grid;place-items:center;width:clamp(42px,4.2vw,58px);height:auto;aspect-ratio:1;border:1px solid #fff9e2b3;background:#061827be;box-shadow:0 3px 18px #04152248;border-radius:50%;color:#fff7e5}
+.tour16-caption{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:12px clamp(9px,1vw,16px);font-size:clamp(14px,1.3vw,17px);line-height:1.27}
+.tour16-caption b{font-weight:560}
+.tour16-caption>span{font:13px/1.3 ui-monospace,monospace;color:#c1d5e0}
+.tour16:is(:hover,:focus-visible){border-color:var(--accent16);color:var(--accent16)}
+.tour16:focus-visible{outline:2px solid var(--accent16);outline-offset:3px}
+.tour16:is(:hover,:focus-visible) .tour16-play{background:var(--accent16);border-color:var(--accent16);color:var(--deep)}
+@media(prefers-reduced-motion:no-preference){.tour16-image img{transition:transform .35s ease}.tour16:is(:hover,:focus-visible) img{transform:scale(1.035)}}
+@media(max-width:750px){
+ .section-top .watch16.tour16-link{margin-inline-start:0}
+ .tours16-grid{grid-template-columns:1fr;gap:8px}
+ .tour16{display:grid;grid-template-columns:38% 1fr;align-items:center}
+ .tour16-caption{display:grid;align-content:center;justify-content:start;padding:5px 10px;gap:4px;font-size:clamp(13px,3.8vw,16px)}
+ .tour16-caption>span{font-size:12px}
+ .tour16-play{width:32px}
+ .tour16-play svg{width:16px}
+}

@@ -63,8 +63,44 @@
     ]}
   ];
   const mixed = photos.flatMap((photo,i) => films[i] ? [photo,films[i]] : [photo]);
+  const tours = {
+    'classic-meeting': [
+      [0,'Переговорный стол на 16 мест','A table for 16'],
+      [4.6,'Мониторы и микрофоны участников','Monitors and microphones'],
+      [12.4,'Место председателя','Chairperson’s seat']
+    ],
+    'classic-office': [
+      [0,'Вид от входа','View from the entrance'],
+      [4,'Места для посетителей','Guest seating'],
+      [8,'Рабочее место руководителя','Executive desk'],
+      [13.5,'Вид из-за стола','View from behind the desk']
+    ],
+    'classic-lounge': [
+      [0,'Приёмная перед переговорной','Outside the meeting room'],
+      [4.3,'Зона ожидания','Waiting area'],
+      [8.8,'Кофейная зона','Coffee station'],
+      [12.1,'Вид на вход','View towards the entrance']
+    ],
+    'modern-meeting': [
+      [0,'Переговорная на 10 мест','Meeting room for ten'],
+      [4.7,'Экран и камера для видеосвязи','Display and conference camera'],
+      [11.4,'Стеклянная перегородка','Glass partition'],
+      [14,'Вид с торца стола','View from the head of the table']
+    ],
+    'modern-office': [
+      [0,'Кабинет с панорамными окнами','Office with floor-to-ceiling windows'],
+      [4.6,'Рабочий стол и места для гостей','Desk and visitor seating'],
+      [10.5,'Зона для беседы','Lounge seating']
+    ],
+    'modern-lounge': [
+      [0,'Офис и зона отдыха','Office and lounge'],
+      [4.4,'Мягкая мебель и медиаэкран','Lounge seating and display'],
+      [9.4,'Переговорная за стеклом','Glass-walled meeting room'],
+      [13.4,'Рабочие места у окон','Desks by the windows']
+    ]
+  };
   const watch = document.getElementById('watch16');
-  const title = film => film.l1 ? film.name : film === lift
+  const title = film => film.l1 || film.tour ? film.name : film === lift
     ? t('Грузовой лифт Л-1 · Обзор','L-1 goods lift · Overview')
     : film.name + t(' · 3D-концепция',' · 3D concept');
   const poster = slide => '/assets/' + (slide.poster || slide.key || slide[0]) + '.webp';
@@ -232,10 +268,14 @@
     const player = watch.querySelector('video');
     const cue = watch.querySelector('.cue16');
     let active;
-    document.querySelectorAll('[data-clip], #lift-l1 [data-l1]').forEach(b => {
+    document.querySelectorAll('[data-clip], #lift-l1 [data-l1], #interior-tours [data-tour]').forEach(b => {
       const id = b.dataset.l1;
       const name = b.querySelector('b')?.textContent;
-      const film = id ? {
+      const tour = b.dataset.tour;
+      const film = tour && tours[tour] ? {
+        key: 'tours/' + tour, tour: true,
+        name: name + ' · ' + b.dataset.style, cues: tours[tour]
+      } : id ? {
         key: 'l1/'+id, l1:true, name:t('Лифт Л-1 · ','L-1 lift · ')+name,
         cues: id === 'overview' ? lift.cues : id === 'call' ? [
           [0,'Вызов работает на всех трёх этажах','Call buttons work on all three floors'],
@@ -254,14 +294,14 @@
       b.hidden = false;
       if (watch.showModal) b.setAttribute('aria-haspopup','dialog');
       b.addEventListener('click', event => {
-        if (id && (!watch.showModal || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey)) return;
+        if ((id || tour) && (!watch.showModal || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey)) return;
         event.preventDefault();
         if (!watch.showModal) { location.href = source(film); return; }
         active = film;
         watch.querySelector('#watch16-title').textContent = title(film);
         cue.textContent = caption(film,0);
         player.setAttribute('aria-label',title(film));
-        player.muted = !id || !!document.querySelector('.sound button[aria-pressed="true"]');
+        player.muted = (!id && !tour) || !!document.querySelector('.sound button[aria-pressed="true"]');
         player.poster = poster(film);
         player.src = source(film);
         watch.showModal();
