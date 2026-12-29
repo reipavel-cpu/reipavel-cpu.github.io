@@ -378,3 +378,15 @@ body:has(#watch16[open]){overflow:hidden}
  .tour16-play{width:32px}
  .tour16-play svg{width:16px}
 }
+
+/* Exterior films share the interior tour controls. Geometry loads in a separate tab. */
+.exteriors16{--gap:clamp(10px,1.3vw,18px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin:clamp(16px,2.4vw,36px) 0;padding-block:clamp(14px,1.7vw,24px);border-block:1px solid var(--edge16)}
+.exteriors16,.exteriors16>div{scroll-margin-top:14px}
+.exteriors16 #ilet{grid-column:span 2}
+.exterior16-pair{display:grid;gap:var(--gap);grid-template-columns:repeat(2,minmax(0,1fr))}
+.exterior16-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;min-height:44px;margin-bottom:12px}
+.exteriors16 .exterior16-head h3{margin:0;color:var(--paper16);font-size:clamp(19px,1.7vw,25px);line-height:1.2}
+.exterior16-head a{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 13px;border:1px solid var(--edge16);border-radius:6px;color:var(--accent16);background:#091d2dad;text-decoration:none;font-size:15px;line-height:1.25;font-weight:550}
+.exterior16-head a:is(:hover,:focus-visible){border-color:var(--accent16);background:#193649}
+@media(min-width:761px){.exteriors16>div{display:grid;grid-template-rows:1fr auto;align-content:end}.exteriors16 .tour16-caption{min-height:calc(2.54em + 24px)}}
+@media(max-width:760px){.exteriors16,.exterior16-pair{grid-template-columns:minmax(0,1fr)}.exteriors16 #ilet{grid-column:auto}.exteriors16{row-gap:16px}.exterior16-head{margin-bottom:8px}.exteriors16 .tour16{display:grid;grid-template-columns:38% 1fr;align-items:center}.exteriors16 .tour16-caption{display:grid;align-content:center;justify-content:start;padding:5px 10px;gap:4px;font-size:clamp(13px,3.8vw,16px)}.exteriors16 .tour16-play{width:32px}}

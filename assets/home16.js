@@ -63,6 +63,25 @@
     ]}
   ];
   const mixed = photos.flatMap((photo,i) => films[i] ? [photo,films[i]] : [photo]);
+  const exteriors = {
+    day: [
+      [0,'Храм в селе Илеть','Church in Ilet village'],
+      [5.8,'Вход и колокольня','Entrance and bell tower'],
+      [11,'Боковой фасад','Side elevation'],[15.8,'Апсиды','Apses']
+    ],
+    sunset: [
+      [0,'Боковой фасад на закате','Side elevation at sunset'],
+      [5.5,'Вход и колокольня','Entrance and bell tower'],
+      [9.5,'Завершения шатров','Tent roofs and domes'],
+      [14,'Апсидная часть храма','Church apses'],[18,'Вид на участок сверху','Aerial view of the grounds']
+    ],
+    house: [
+      [0,'Планы, фасад и разрез','Floor plans, elevation and section'],
+      [4,'От подвала до кровли','From basement to roof'],
+      [10.6,'Этажи и перекрытия','Floors and slabs'],
+      [15.8,'Двор и газон · Концепция благоустройства','Garden and lawn · Landscape concept']
+    ]
+  };
   const tours = {
     'classic-meeting': [
       [0,'Переговорный стол на 16 мест','A table for 16'],
@@ -100,7 +119,7 @@
     ]
   };
   const watch = document.getElementById('watch16');
-  const title = film => film.l1 || film.tour ? film.name : film === lift
+  const title = film => film.l1 || film.tour || film.exterior ? film.name : film === lift
     ? t('Грузовой лифт Л-1 · Обзор','L-1 goods lift · Overview')
     : film.name + t(' · 3D-концепция',' · 3D concept');
   const poster = slide => '/assets/' + (slide.poster || slide.key || slide[0]) + '.webp';
@@ -268,11 +287,16 @@
     const player = watch.querySelector('video');
     const cue = watch.querySelector('.cue16');
     let active;
-    document.querySelectorAll('[data-clip], #lift-l1 [data-l1], #interior-tours [data-tour]').forEach(b => {
+    document.querySelectorAll('[data-clip], #lift-l1 [data-l1], #interior-tours [data-tour], #exteriors [data-exterior]').forEach(b => {
       const id = b.dataset.l1;
       const name = b.querySelector('b')?.textContent;
       const tour = b.dataset.tour;
-      const film = tour && tours[tour] ? {
+      const exterior = b.dataset.exterior;
+      const film = exterior && exteriors[exterior] ? {
+        key: 'architecture/' + exterior, exterior: true,
+        name: b.closest('[role="group"]').querySelector('h3').textContent + ' · ' + name,
+        cues: exteriors[exterior]
+      } : tour && tours[tour] ? {
         key: 'tours/' + tour, tour: true,
         name: name + ' · ' + b.dataset.style, cues: tours[tour]
       } : id ? {
@@ -294,14 +318,14 @@
       b.hidden = false;
       if (watch.showModal) b.setAttribute('aria-haspopup','dialog');
       b.addEventListener('click', event => {
-        if ((id || tour) && (!watch.showModal || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey)) return;
+        if ((id || tour || exterior) && (!watch.showModal || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey)) return;
         event.preventDefault();
         if (!watch.showModal) { location.href = source(film); return; }
         active = film;
         watch.querySelector('#watch16-title').textContent = title(film);
         cue.textContent = caption(film,0);
         player.setAttribute('aria-label',title(film));
-        player.muted = (!id && !tour) || !!document.querySelector('.sound button[aria-pressed="true"]');
+        player.muted = (!id && !tour && !exterior) || !!document.querySelector('.sound button[aria-pressed="true"]');
         player.poster = poster(film);
         player.src = source(film);
         watch.showModal();
