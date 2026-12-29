@@ -40,44 +40,87 @@
   });
   document.querySelectorAll('.gallery').forEach(g=>{const f=g.querySelector('.feature'),im=f.querySelector('img'),cap=f.querySelector('figcaption');g.querySelectorAll('.thumbs button').forEach(b=>b.addEventListener('click',()=>{const t=b.querySelector('img');im.src=t.currentSrc||t.src||t.dataset.src;im.alt=t.alt;cap.textContent=b.dataset.caption;g.querySelectorAll('.thumbs button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}));f.querySelector('button').addEventListener('click',()=>{const d=document.querySelector('#lightbox');const i=d.querySelector('img');i.src=im.currentSrc||im.src;i.alt=im.alt;d.querySelector('[data-caption]').textContent=cap.textContent;typeof d.showModal==='function'?d.showModal():d.setAttribute('open','')})});const dialog=document.querySelector('#lightbox');dialog.querySelector('button').addEventListener('click',()=>typeof dialog.close==='function'?dialog.close():dialog.removeAttribute('open'));dialog.addEventListener('click',e=>{if(e.target===dialog){if(typeof dialog.close==='function')dialog.close();else dialog.removeAttribute('open')}});
 })();
-;(()=>{
- const root=document.documentElement,en=root.lang.startsWith('en');
- const box=document.createElement('span');
- box.className='sound';
- box.innerHTML='<button type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path/></svg></button><span><input type="range" min="0" max="100"><output></output></span>';
- document.querySelector('.nav .lang').after(box);
- const btn=box.querySelector('button'),slider=box.querySelector('input'),audio=new Audio();
- const get=k=>{try{return localStorage.getItem(k)}catch{}};
- const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
- audio.loop=true;audio.preload='none';
- slider.value=get('par-volume')??30;
- slider.setAttribute('aria-label',en?'Volume':'Громкость');
- function draw(){
-  const on=!audio.paused;
-  btn.setAttribute('aria-pressed',String(on));
-  btn.setAttribute('aria-label',en?'Music':'Музыка');
-  btn.title=on?(en?'Pause':'Выключить музыку'):(get('par-sound')==='on'?(en?'Resume':'Продолжить музыку'):(en?'Play':'Включить музыку'));
-  box.querySelector('path:last-child').setAttribute('d',on&&audio.volume?'M16 9q3 3 0 6M19 6q6 6 0 12':'M16 10l5 5m0-5-5 5');
- }
- function volume(){audio.volume=slider.value/100;box.querySelector('output').value=slider.value+'%';draw()}
- slider.oninput=()=>{volume();save('par-volume',slider.value)};
- volume();
- let mode;
- function sync(){
-  if(mode===root.dataset.mode)return;
-  const resume=!audio.paused;
-  mode=root.dataset.mode;
-  audio.src='/assets/'+mode+'.mp3';
-  if(resume)audio.play().catch(draw);
- }
- new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-mode']});
- audio.onplaying=()=>{save('par-sound','on');draw()};
- audio.onpause=draw;
- btn.onclick=e=>{
-  if(e.pointerType==='touch'||matchMedia('(hover:none)').matches)box.classList.add('expanded');
-  if(audio.paused){sync();audio.play().catch(draw)}
-  else{audio.pause();save('par-sound','off')}
- };
- document.addEventListener('pointerdown',e=>{if(!box.contains(e.target))box.classList.remove('expanded')});
- box.onkeydown=e=>{if(e.key==='Escape'){box.classList.remove('expanded');btn.focus()}};
+;(() => {
+  const lang = document.querySelector('.nav .lang');
+  if (!lang || document.querySelector('.nav .sound')) return;
+  const en = document.documentElement.lang.startsWith('en');
+  const box = document.createElement('span');
+  box.className = 'sound';
+  box.innerHTML = '<button type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path/></svg></button>';
+  const button = box.querySelector('button');
+  const waves = button.querySelector('path:last-child');
+  const stream = 'https://radiorecord.hostingradio.ru/hypno96.aacp';
+  const hls = 'https://hls-01-radiorecord.hostingradio.ru/record-hypno/playlist.m3u8';
+  let active = null;
+  let timer;
+  function show(state) {
+    const busy = state === 'loading';
+    const on = state === 'playing';
+    const failed = state === 'error';
+    const label = failed
+      ? (en ? 'Radio unavailable. Retry' : 'Эфир недоступен. Повторить')
+      : (en ? 'Background music' : 'Фоновая музыка');
+    button.setAttribute('aria-label', label + ' · Radio Record Hypnotic');
+    button.setAttribute('aria-pressed', String(on || busy));
+    button.setAttribute('aria-busy', String(busy));
+    waves.setAttribute('d', on ? 'M16 9q3 3 0 6M19 6q6 6 0 12'
+      : busy ? 'M16 9q3 3 0 6' : failed ? 'M18 7v6m0 4h.01' : 'M16 10l5 5m0-5-5 5');
+  }
+  function stop(state = 'off') {
+    const audio = active;
+    active = null;
+    clearTimeout(timer);
+    if (audio) {
+      // Pausing alone may keep an infinite stream downloading.
+      audio.pause();
+      audio.removeAttribute('src');
+      audio.load();
+    }
+    show(state);
+  }
+  function play(url, fallback) {
+    const audio = new Audio();
+    active = audio;
+    audio.preload = 'none';
+    audio.volume = 0.30;
+    function fail() {
+      if (active !== audio) return;
+      stop('error');
+      if (fallback) play(fallback);
+    }
+    function loading() {
+      if (active !== audio) return;
+      clearTimeout(timer);
+      timer = setTimeout(fail, 15000);
+      show('loading');
+    }
+    audio.onplaying = () => {
+      if (active !== audio) return;
+      clearTimeout(timer);
+      show('playing');
+    };
+    audio.onwaiting = loading;
+    audio.onerror = audio.onended = fail;
+    audio.onpause = () => {
+      if (active === audio && !audio.error && !audio.ended) stop();
+    };
+    loading();
+    audio.src = url;
+    audio.play().catch(fail);
+  }
+  button.addEventListener('click', () => {
+    if (active) return stop();
+    // Only the visitor's button press may connect to Radio Record.
+    if (document.createElement('audio').canPlayType('application/vnd.apple.mpegurl')) play(hls, stream);
+    else play(stream);
+  });
+  function avoidOverlap(event) {
+    const v = event.target;
+    if (active && v instanceof HTMLVideoElement && !v.paused && !v.muted && v.volume > 0) stop();
+  }
+  document.addEventListener('playing', avoidOverlap, true);
+  document.addEventListener('volumechange', avoidOverlap, true);
+  window.addEventListener('pagehide', () => stop());
+  show('off');
+  lang.after(box);
 })();

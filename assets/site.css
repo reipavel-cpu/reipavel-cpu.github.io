@@ -94,11 +94,9 @@ body .hero-visual img[src*="pyramid.webp"]{aspect-ratio:16/9;background:#081c2e}
 .head .nav:has(.sound){z-index:5}
 .sound{display:inline-flex;position:relative}
 .sound button{display:grid;place-items:center;width:34px;height:34px;color:#ffda99;background:#142b40;border:1px solid #d7bb7955;border-radius:6px;cursor:pointer}
-.sound>span{display:none;align-items:center;gap:7px;position:absolute;top:100%;right:0;background:#10293e;color:#ffe1a3;padding:10px;border:1px solid #d7bb7955;border-radius:8px;font:13px system-ui}
-.sound input{width:107px;accent-color:#ffda99}
-.sound output{min-width:4ch}
-.sound.expanded>span,.sound:has(:focus-visible)>span{display:flex}
-@media(hover:hover){.sound:hover>span{display:flex}}
+.sound button[aria-pressed="true"]{background:#ffda99;color:#142b40}
+.sound button:focus-visible{outline:2px solid #ffda99;outline-offset:3px}
+.sound button[aria-busy="true"]{opacity:.83}
 
 /* Construction timeline — home RU/EN */
 main.shell>.hero:has(.build-steps){padding:clamp(16px,2vw,28px) 0;overflow:hidden}
