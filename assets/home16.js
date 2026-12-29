@@ -242,6 +242,12 @@
           [2.05,'Спуск со второго этажа','Descending from the second floor'],
           [3.95,'Табло над дверью','Landing indicator'],[6,'LCD в кабине','In-car display'],
           [8.52,'Открытие дверей на первом этаже','Doors opening on the first floor']
+        ] : id === 'cabin' ? [
+          [0,'Внутри кабины · 1,85 × 2,90 м','Inside the lift car · 1.85 × 2.90 m'],
+          [3,'Пост управления','Car operating panel'],
+          [4,'Выбран второй этаж','Second floor selected'],
+          [6.5,'LCD-табло · Подъём на второй этаж','LCD display · Going up to the second floor'],
+          [9.92,'Второй этаж · Отметка +6,350 м','Second floor · Elevation +6.350 m']
         ] : [[0,name,name]]
       } : films.find(f => f.key === b.dataset.clip);
       if (!film) return;

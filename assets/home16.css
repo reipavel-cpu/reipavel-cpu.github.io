@@ -270,6 +270,32 @@ body:has(#watch16[open]){overflow:hidden}
 .l1-model {display:inline-flex;align-items:center;gap:18px;border-radius:5px;padding:12px 19px;background:var(--accent16);color:#0a1c29;line-height:1.35;font-size:16px;font-weight:610}
 .l1-model:hover {background:#ffe5ad;color:#081d2b}
 .l1-copy small {display:block;margin-top:10px;color:#bacdd7;font-size:13px;line-height:1.35}
+.l1-cabin {
+  display:flex;align-items:center;gap:18px;padding:14px 22px;
+  background:#102f43;border-top:1px solid #97c5d638;scroll-margin-top:96px;
+}
+.l1-thumb {flex:none;display:block;width:98px;aspect-ratio:982/720;overflow:hidden;border-radius:4px}
+.l1-thumb img {display:block;width:100%;height:100%;object-fit:cover;object-position:right center}
+.l1-caption {display:grid;gap:4px;line-height:1.35;color:#c6d6df;font-size:15px}
+.l1-caption b {color:var(--paper16);font-size:18px;font-weight:600}
+.l1-play {margin-left:auto;display:flex;align-items:center;gap:9px;color:var(--accent16);font:14px/1 ui-monospace,monospace}
+.l1-play svg {width:34px;height:34px;border-radius:50%;border:1px solid currentColor;padding:6px}
+.l1-cabin:is(:hover,:focus-visible) .l1-caption b {color:var(--accent16)}
+.l1-cabin:is(:hover,:focus-visible) svg {color:#0a1c29;background:var(--accent16)}
+@media(max-width:600px) {
+  .l1-cabin {padding:14px 16px;gap:12px}
+  .l1-thumb {width:72px;aspect-ratio:1.12}
+  .l1-thumb img {object-position:69% center}
+  .l1-caption {font-size:13px;text-wrap:balance}
+  .l1-caption b {font-size:16px}
+  .l1-play {flex-direction:column;gap:6px;font-size:12px}
+  .l1-play svg {width:29px;height:29px;padding:4px}
+}
+@media(max-width:360px) {
+  .l1-cabin {padding-inline:13px;gap:9px}
+  .l1-thumb {width:54px;aspect-ratio:.86}
+  .l1-thumb img {object-position:65% center}
+}
 .l1-library {border:0;border-top:1px solid #97c5d638;margin:0;padding:0;background:#081d2eb3}
 .l1-library summary {display:flex;align-items:center;justify-content:space-between;font-size:16px;cursor:pointer;font-weight:570;list-style:none;padding:15px 23px;color:var(--paper16)}
 .l1-library summary::-webkit-details-marker {display:none}
