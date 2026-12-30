@@ -300,16 +300,16 @@
     const fallback = compare.querySelector('.ic-dialog');
     const prepared = new WeakSet();
     // x, y, magnification and initial split, as percentages of the photo.
-    const crops = {10:[65.5,49.3,2.45,36],8:[43,38,1.66,31],9:[31,39,1.72,23.5]};
+    const crops = {10:[65.5,49.3,2.45,36],8:[50,36,1.61,31],9:[31,39,1.72,23.5]};
     let crop, aerial, inside;
     /* Image-plane registration. The photo is always fixed. Each pair of
        coordinates maps a survey landmark to its position in the sketch, in
        thousandths of the frame. Use a single horizon for all parts of a view. */
     const registration=[
-      {x:[[0,0],[92,90],[309,304],[617,614],[803,803],[1000,1000]],
+      {x:[[0,0],[92,90],[309,304],[617,614],[693,686],[765,749],[827,818],[900,899],[1000,1000]],
        y:[[0,0],[95,94],[202,200],[474,499],[590,632],[650,692],[1000,1000]]},
-      {x:[[0,0],[133,132],[233,231],[352,347],[484,472],[578,574],[749,742],[900,899],[1000,1000]],
-       y:[[0,0],[126,125],[345,350],[585,604],[688,709],[750,767],[1000,1000]]}
+      {x:[[0,0],[133,132],[233,231],[352,347],[484,472],[578,566],[749,742],[900,899],[1000,1000]],
+       y:[[0,0],[126,125],[290,328],[515,559],[688,709],[750,767],[1000,1000]]}
     ];
     function registerPair(pair,map){
       const art=pair.querySelector('img');
