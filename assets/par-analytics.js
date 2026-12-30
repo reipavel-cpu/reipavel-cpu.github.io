@@ -8,10 +8,10 @@ function zoneElements(doc){return Array.from(doc.querySelectorAll("header,.modes
   const channels=showWhatsApp?(en?"Telegram and WhatsApp":"Telegram и WhatsApp"):"Telegram";
   const t=en?{
     prefs:"Analytics settings",yes:"Allow analytics",no:"Decline",stop:"Analytics off",on:"Analytics on",
-    body:"Allow aggregate usage statistics via Cloudflare? We count page views, clicks including links to "+channels+", and successful copies of our email address. We also measure approximate pointer positions and visible sections. We do not record your screen or read your clipboard."
+    body:"Allow aggregate usage statistics via Cloudflare? I count page views, clicks including links to "+channels+", and successful copies of my email address. I also measure approximate pointer positions and visible sections. I do not record your screen or read your clipboard."
   }:{
     prefs:"Настройки аналитики",yes:"Разрешить",no:"Отказаться",stop:"Аналитика отключена",on:"Аналитика включена",
-    body:"Разрешить сбор статистики через Cloudflare? Считаем просмотры, клики, переходы в "+channels+" и успешные копирования адреса почты. Учитываем примерное положение курсора и видимые разделы. Экран не записываем, содержимое буфера обмена не читаем."
+    body:"Разрешить сбор статистики через Cloudflare? Я считаю просмотры, клики, переходы в "+channels+" и успешные копирования адреса почты. Учитываю примерное положение курсора и видимые разделы. Я не записываю экран и не читаю содержимое буфера обмена."
   };
   const root=document.createElement("div");root.dataset.heatIgnore="1";root.style.cssText="position:fixed;right:12px;bottom:12px;z-index:99999;font:13px/1.45 system-ui,sans-serif;max-width:min(350px,calc(100vw - 24px));color:#f3efe4";
   const panel=document.createElement("div");panel.hidden=true;panel.style.cssText="padding:14px;background:#102438;border:1px solid #d7bb79;border-radius:12px;box-shadow:0 6px 24px #0005;margin-bottom:6px";

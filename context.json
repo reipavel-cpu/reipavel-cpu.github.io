@@ -7,7 +7,7 @@
       "en": {
         "url": "https://parbim.ru/en/",
         "title": "Building design and engineering — Pavel Ryabinin",
-        "description": "Building design across Russia by Pavel Ryabinin. Architecture, structures, building services, lifts, heat substations, BIM, cost estimates and design review support.",
+        "description": "I design buildings across Russia. I coordinate architecture, structures, building services, lifts and heat substations in BIM and provide estimates and design review support.",
         "sections": [
           {
             "id": "about",
@@ -192,7 +192,7 @@
           },
           {
             "id": "contact",
-            "title": "Let’s discuss your project",
+            "title": "Tell me about your project",
             "images": []
           }
         ]
@@ -200,7 +200,7 @@
       "ru": {
         "url": "https://parbim.ru/",
         "title": "Проектирование зданий и сооружений — Павел Рябинин",
-        "description": "Комплексное проектирование зданий по всей России. Павел Рябинин, ГИП. Архитектура, конструкции, инженерные системы, лифты, ИТП, BIM, сметы и сопровождение экспертизы.",
+        "description": "Я проектирую здания по всей России. Увязываю архитектуру, конструкции, сети, лифты и ИТП в BIM, составляю сметы, сопровождаю экспертизу и строительство.",
         "sections": [
           {
             "id": "about",
@@ -385,7 +385,7 @@
           },
           {
             "id": "contact",
-            "title": "Обсудим ваш проект?",
+            "title": "Расскажите мне о проекте",
             "images": []
           }
         ]
@@ -396,7 +396,7 @@
       "ru": {
         "url": "https://parbim.ru/calc/",
         "title": "Инженерные калькуляторы онлайн — 25 расчётов с PDF | PAR.CALC",
-        "description": "Расчёт трубопроводов, отопления, водоснабжения, лифтов и конструкций. Формулы, справочники коэффициентов и выгрузка результата в PDF."
+        "description": "Я собрал калькуляторы для трубопроводов, отопления, водоснабжения, лифтов и конструкций. Доступны формулы, справочники коэффициентов и выгрузка в PDF."
       },
       "en": {
         "url": "https://parbim.ru/en/calc/",
@@ -734,12 +734,12 @@
       "ru": {
         "url": "https://parbim.ru/cases/",
         "title": "Примеры работ по сметам, лифтам, ИТП и BIM",
-        "description": "Разборы смет, замечаний экспертизы, замены лифтов и компоновки ИТП. Показываю, что проверял в проекте и как фиксировал результат."
+        "description": "Рассказываю, какие работы я выполнял по сметам, экспертизе, лифтам, ИТП и BIM. Отдельные приёмы проверки показываю на учебных примерах."
       },
       "en": {
         "url": "https://parbim.ru/en/cases/",
         "title": "Cost estimating, lifts, heat substations and BIM case studies",
-        "description": "Field notes on estimating, design review, lift replacement, plant layout and BIM. Each note explains the task, my role and the checks involved."
+        "description": "I explain my work on estimates, design reviews, lift replacement, plant layouts and BIM. I use worked examples to illustrate specific checks."
       }
     },
     {
@@ -747,12 +747,12 @@
       "ru": {
         "url": "https://parbim.ru/cases/bim-openings/",
         "title": "Проверка проходок в BIM-модели. Когда закрывать коллизию",
-        "description": "Как проверить пересечение изолированной трубы со стеной, сопоставить его с заданием на отверстие и передать вопрос конструктору."
+        "description": "На учебном примере сверяю контур изолированной трубы с заданием на отверстие в стене. Объясняю, когда обращаюсь к конструктору."
       },
       "en": {
         "url": "https://parbim.ru/en/cases/bim-openings/",
         "title": "BIM penetration checks. When is a clash ready to close?",
-        "description": "Check an insulated pipe crossing a wall, compare it with the opening request and pass a clear issue to the structural designer."
+        "description": "I use one wall penetration to show how I check the insulated pipe against the opening request and document the issue for the structural designer."
       }
     },
     {
@@ -760,12 +760,12 @@
       "ru": {
         "url": "https://parbim.ru/cases/food-service-lift/",
         "title": "Грузовой подъёмник для готовой пищи. Как составить задание на поставку",
-        "description": "От маршрута тележек до проёма двери и отделки кабины. Какие условия стоит показать на плане и какие габариты запросить у поставщика."
+        "description": "Объясняю, как я проверяю маршрут тепловых шкафов, какие размеры запрашиваю у поставщика и что указываю в требованиях к отделке кабины."
       },
       "en": {
         "url": "https://parbim.ru/en/cases/food-service-lift/",
         "title": "Specifying a goods lift for prepared meals",
-        "description": "From the path of a heated food trolley to clear door openings and car finishes. What to show on the plan and which dimensions the supplier should confirm."
+        "description": "I show the path of a heated food trolley, the clear openings and the car finishes. I identify the dimensions the supplier needs to confirm."
       }
     },
     {
@@ -773,12 +773,12 @@
       "ru": {
         "url": "https://parbim.ru/cases/lift-rail-estimate/",
         "title": "Смета на замену лифта в МКД с заменой направляющих и без",
-        "description": "Как сравнить два варианта работ, сверить ведомость объёмов с предложением завода и найти повторный учёт направляющих в локальной смете."
+        "description": "Сравниваю два варианта сметы на учебном примере. Сверяю объёмы с предложением завода и проверяю, не учтены ли направляющие дважды."
       },
       "en": {
         "url": "https://parbim.ru/en/cases/lift-rail-estimate/",
         "title": "Costing a residential lift replacement with and without new guide rails",
-        "description": "Compare the scope of two lift replacement options and check the supplier’s quotation against the bill of quantities to spot duplicate material costs."
+        "description": "I use a hypothetical lift to show how I compare two replacement options and check for duplicate material costs in a quote and bill of quantities."
       }
     },
     {
@@ -786,12 +786,12 @@
       "ru": {
         "url": "https://parbim.ru/cases/lift-replacement-series/",
         "title": "Серийная замена лифтов в многоквартирных домах",
-        "description": "Какие части проекта можно повторить и что проверяют для каждой шахты. Как вести изменения, если в серии домов меняется задание на оборудование."
+        "description": "Разбираю, какие решения применяю для всей серии домов, что сверяю по каждой шахте и как учитываю изменения в задании на оборудование."
       },
       "en": {
         "url": "https://parbim.ru/en/cases/lift-replacement-series/",
         "title": "Managing a residential lift replacement programme",
-        "description": "Which design details can be shared and which need individual checks? A way to track changes to the equipment brief across multiple lift shafts."
+        "description": "I show how I track changes to a lift brief across several buildings and decide which details need checking for each shaft."
       }
     },
     {
@@ -799,12 +799,12 @@
       "ru": {
         "url": "https://parbim.ru/cases/plant-maintenance/",
         "title": "Компоновка ИТП. Как проверить путь замены теплообменника",
-        "description": "Проверка обслуживания индивидуального теплового пункта в стеснённом помещении. Как учесть разборку аппарата, изоляцию труб и поворот у двери."
+        "description": "В модели ИТП проверяю, хватит ли места для разборки и выноса теплообменника. Учитываю толщину изоляции труб и поворот у двери."
       },
       "en": {
         "url": "https://parbim.ru/en/cases/plant-maintenance/",
         "title": "Heating substation layout. Can the heat exchanger be replaced?",
-        "description": "A maintenance access study for a compact heating substation, including exchanger dismantling, pipe insulation and the turn at the door."
+        "description": "I show how I check the space to dismantle a heat exchanger, clear insulated pipes and turn at the plant room door."
       }
     },
     {
@@ -812,12 +812,12 @@
       "ru": {
         "url": "https://parbim.ru/cases/public-office-review/",
         "title": "Капитальный ремонт административного здания. Сметный раздел и госэкспертиза",
-        "description": "Обезличенный пример прохождения государственной экспертизы. Как связать объёмы работ, обоснование цен и сметные расчёты при корректировке проекта."
+        "description": "В обезличенном разборе рассказываю, как я готовил сметный раздел к госэкспертизе, обосновывал цены и вносил изменения в расчёты."
       },
       "en": {
         "url": "https://parbim.ru/en/cases/public-office-review/",
         "title": "Major refurbishment of an office building. Cost estimates and state review",
-        "description": "An anonymised project that completed Russian state expert review. How quantities, price evidence and estimates stay aligned when a design changes."
+        "description": "I prepared estimates for an office refurbishment that passed Russian state expert review. I show how I checked quantities and prices as the design changed."
       }
     },
     {
@@ -825,12 +825,12 @@
       "ru": {
         "url": "https://parbim.ru/cases/quantity-review/",
         "title": "Как ответить на замечание экспертизы об объёме работ",
-        "description": "Учебный пример ответа по ведомости объёмов работ. Откуда берётся площадь, как проверить вычеты и какие документы приложить к ответу."
+        "description": "На учебном примере показываю, как я проверяю площадь отделки, учитываю вычеты и подбираю документы для ответа эксперту."
       },
       "en": {
         "url": "https://parbim.ru/en/cases/quantity-review/",
         "title": "Responding to a reviewer’s question about a work quantity",
-        "description": "A worked example of tracing a finish area back to drawings, checking deductions and preparing a clear response with supporting documents."
+        "description": "In this example I trace a finish area back to the drawings, check deductions and prepare a reply with supporting documents."
       }
     },
     {
@@ -838,12 +838,12 @@
       "ru": {
         "url": "https://parbim.ru/cases/revit-issue-navigation/",
         "title": "Переход от замечания к элементу на плане и в 3D",
-        "description": "Как организовать разбор замечаний в модели здания. Выбор уровня, локальный трёхмерный вид и возврат к отложенным вопросам."
+        "description": "В прототипе для Revit я нахожу нужный этаж, открываю тот же узел в 3D и проверяю, как вернуться к отложенному замечанию."
       },
       "en": {
         "url": "https://parbim.ru/en/cases/revit-issue-navigation/",
         "title": "From an issue record to the same element in plan and 3D",
-        "description": "A model review workflow for locating a clash on the correct level, opening a local 3D view and returning to deferred issues."
+        "description": "I demonstrate how the prototype locates a clash on the correct floor, shows the same area in 3D and lets the reviewer return to deferred issues."
       }
     },
     {
@@ -851,12 +851,12 @@
       "en": {
         "url": "https://parbim.ru/en/expertise/",
         "title": "Testing, diagnostics and technical assessment",
-        "description": "Pavel Ryabinin’s experience in lift safety assessment, periodic inspection and electrical testing in buildings in Yoshkar-Ola."
+        "description": "I assessed lift safety, carried out periodic inspections and tested electrical installations in buildings across Yoshkar-Ola."
       },
       "ru": {
         "url": "https://parbim.ru/expertise/",
         "title": "Испытания, диагностика и техническая экспертиза",
-        "description": "Оценка безопасности лифтов, периодическое техническое освидетельствование и электроизмерения в зданиях Йошкар-Олы. Опыт Павла Рябинина."
+        "description": "Я оценивал безопасность лифтов и проводил периодическое техническое освидетельствование. В зданиях Йошкар-Олы выполнял электротехнические измерения."
       }
     },
     {
@@ -864,12 +864,12 @@
       "en": {
         "url": "https://parbim.ru/en/services/",
         "title": "Engineering services across Russia — lifts, estimates, heating and BIM",
-        "description": "BIM implementation, AI for manufacturing, 3D part and assembly modelling, drawings to 3D and models for printing. Lift design, heat substations and cost estimating across Russia."
+        "description": "I help teams adopt BIM and AI, create 3D models from drawings and prepare files for printing. I also design lifts and heat substations and prepare estimates across Russia."
       },
       "ru": {
         "url": "https://parbim.ru/services/",
         "title": "Инженерные услуги по России — лифты, сметы, ИТП и BIM",
-        "description": "Внедрение BIM и ИИ, 3D-модели деталей и узлов оборудования, модели по DWG и для 3D-печати. Проектирование лифтов и ИТП, сметы и экспертиза по всей России."
+        "description": "Внедряю BIM и ИИ, создаю 3D-модели по DWG и для печати. Проектирую лифты и ИТП, составляю сметы и сопровождаю экспертизу по всей России."
       }
     },
     {
@@ -877,12 +877,12 @@
       "en": {
         "url": "https://parbim.ru/en/services/3d-parts/",
         "title": "3D part modelling from technical drawings, sketches and dimensions",
-        "description": "A 3D model of an individual part from a drawing, dimensioned sketch or measurements. We check holes, slots and mating surfaces and agree on a CAD format."
+        "description": "I model a part from a drawing, dimensioned sketch or measurements, check holes, slots and mating surfaces and confirm the CAD format with you."
       },
       "ru": {
         "url": "https://parbim.ru/services/3d-parts/",
         "title": "3D-моделирование деталей по чертежам, эскизам и размерам",
-        "description": "Создадим 3D-модель отдельной детали по чертежу, эскизу или обмерам. Сверим отверстия, пазы и посадочные поверхности. Формат CAD согласуем до начала работ."
+        "description": "Создам 3D-модель отдельной детали по чертежу, эскизу или обмерам. Сверю отверстия, пазы и посадочные поверхности. Формат CAD согласую до начала работ."
       }
     },
     {
@@ -890,12 +890,12 @@
       "en": {
         "url": "https://parbim.ru/en/services/3d-print-modeling/",
         "title": "3D modelling for printing from drawings and sketches — STL and 3MF",
-        "description": "Digital models of parts and architectural scale models from sketches and dimensions. Geometry checks and STL or 3MF files for your print provider."
+        "description": "I create part and architectural scale models from dimensions and sketches. I check the geometry and supply STL or 3MF files for your print provider."
       },
       "ru": {
         "url": "https://parbim.ru/services/3d-print-modeling/",
         "title": "3D-моделирование для печати по чертежам и эскизам — STL и 3MF",
-        "description": "Создадим цифровую модель детали или архитектурного макета по эскизу и размерам. Проверим геометрию, подготовим STL или 3MF для передачи в печать."
+        "description": "Создам цифровую модель детали или архитектурного макета по эскизу и размерам. Проверю геометрию, подготовлю STL или 3MF для передачи в печать."
       }
     },
     {
@@ -903,12 +903,12 @@
       "en": {
         "url": "https://parbim.ru/en/services/ai-integration/",
         "title": "AI integration for manufacturing workflows",
-        "description": "Pilot AI for one manufacturing task, such as comparing supplier quotes with equipment specifications. Test it on a separate sample with your engineers."
+        "description": "I pilot AI for one manufacturing task, such as checking quotes against specifications, and test it on a separate sample with your engineers."
       },
       "ru": {
         "url": "https://parbim.ru/services/ai-integration/",
         "title": "Точечное внедрение ИИ в производственные процессы",
-        "description": "Внедрим ИИ для одной производственной задачи. Вместе с командой проверим прототип на контрольной выборке. Решение по каждой спорной позиции примет инженер."
+        "description": "Внедрю ИИ для одной производственной задачи. Проверю прототип на контрольной выборке вместе с вашей командой. Решение по каждой спорной позиции примет инженер."
       }
     },
     {
@@ -916,12 +916,12 @@
       "en": {
         "url": "https://parbim.ru/en/services/automation/",
         "title": "Design automation",
-        "description": "Automate survey processing and schedules with validation, test data and a user guide."
+        "description": "I automate survey processing and schedules, set up data checks and provide test data and a user guide."
       },
       "ru": {
         "url": "https://parbim.ru/services/automation/",
         "title": "Автоматизация проектирования и обработки инженерных данных",
-        "description": "Автоматизация обработки обмеров и выпуска ведомостей. Прототип на ваших данных, контроль ошибок и инструкция для команды."
+        "description": "Автоматизирую обработку обмеров и выпуск ведомостей. Покажу прототип на ваших данных, настрою проверку ошибок и подготовлю инструкцию."
       }
     },
     {
@@ -929,12 +929,12 @@
       "en": {
         "url": "https://parbim.ru/en/services/bim-coordination/",
         "title": "BIM coordination for building services",
-        "description": "MEP and structural clash detection, model coordination, issue reports with element IDs and revision checks."
+        "description": "I check building services against structural models, report clashes with element IDs and verify revisions."
       },
       "ru": {
         "url": "https://parbim.ru/services/bim-coordination/",
         "title": "BIM-координация инженерных систем и проверка коллизий",
-        "description": "Проверка пересечений инженерных сетей и конструкций в BIM-модели. Реестр коллизий с ID элементов и повторная проверка."
+        "description": "Проверю пересечения инженерных сетей и конструкций в BIM-модели. Составлю реестр коллизий с ID элементов. После правок могу повторить проверку."
       }
     },
     {
@@ -942,12 +942,12 @@
       "en": {
         "url": "https://parbim.ru/en/services/bim-implementation/",
         "title": "BIM implementation for design teams and Revit setup",
-        "description": "Set up Revit collaboration, templates and parameter rules. Test drawing and schedule production on a pilot project and hand over a working guide."
+        "description": "I set up Revit templates, parameters and collaboration rules, test sheets and schedules on a pilot project and give your team a guide."
       },
       "ru": {
         "url": "https://parbim.ru/services/bim-implementation/",
         "title": "Внедрение BIM в проектной организации и настройка Revit",
-        "description": "Настроим совместную работу в Revit. На пилотном проекте проверим шаблоны, параметры, выпуск чертежей и спецификаций. Передадим команде инструкции."
+        "description": "Настрою совместную работу в Revit. На пилотном проекте проверю шаблоны, параметры, выпуск чертежей и спецификаций. Передам команде инструкции."
       }
     },
     {
@@ -955,12 +955,12 @@
       "en": {
         "url": "https://parbim.ru/en/services/dwg-to-bim/",
         "title": "DWG and PDF drawings to 3D and Revit BIM models",
-        "description": "Turn DWG drawings, PDFs and scans into 3D geometry or a Revit BIM model. We check dimensions and agree on RVT or IFC delivery."
+        "description": "I turn DWG drawings, PDFs and scans into 3D geometry or a Revit BIM model. I check dimensions and confirm the RVT or IFC format with you."
       },
       "ru": {
         "url": "https://parbim.ru/services/dwg-to-bim/",
         "title": "Создание 3D- и BIM-моделей по чертежам DWG и PDF в Revit",
-        "description": "Перенесём планы, разрезы и схемы из DWG, PDF или сканов в 3D-модель. Создадим BIM-модель в Revit, сверим размеры и подготовим выдачу в RVT или IFC."
+        "description": "Перенесу планы, разрезы и схемы из DWG, PDF или сканов в 3D-модель. Создам BIM-модель в Revit, сверю размеры и подготовлю выдачу в RVT или IFC."
       }
     },
     {
@@ -968,12 +968,12 @@
       "en": {
         "url": "https://parbim.ru/en/services/equipment-assemblies/",
         "title": "3D modelling of equipment assemblies from drawings",
-        "description": "We build digital equipment assemblies from separate parts, check connections and clearances, and prepare assembly views to suit the project."
+        "description": "I build digital equipment assemblies from separate parts, check connections and clearances, and prepare assembly views to suit the project."
       },
       "ru": {
         "url": "https://parbim.ru/services/equipment-assemblies/",
         "title": "3D-моделирование узлов оборудования и сборок по чертежам",
-        "description": "Соберём 3D-модель узла из отдельных деталей. Сверим габариты, расположение крепежа и присоединительные размеры. Подготовим сборку и виды по согласованию."
+        "description": "Соберу 3D-модель узла из отдельных деталей. Сверю габариты, расположение крепежа и присоединительные размеры. Подготовлю сборку и виды по согласованию."
       }
     },
     {
@@ -981,12 +981,12 @@
       "en": {
         "url": "https://parbim.ru/en/services/estimate-check/",
         "title": "Contractor estimate review for errors and duplicate costs",
-        "description": "Compare a contractor’s estimate with drawings, quantities and supplier quotes. Get an itemised list of discrepancies and questions for the contractor."
+        "description": "I check the contractor’s estimate against drawings, quantities and supplier quotes and list discrepancies and questions by line item."
       },
       "ru": {
         "url": "https://parbim.ru/services/estimate-check/",
         "title": "Проверка сметы подрядчика на ошибки и двойной учёт",
-        "description": "Сверим смету подрядчика с чертежами, ведомостью объёмов работ и предложениями поставщиков. Покажем расхождения по строкам и вопросы для согласования."
+        "description": "Сверю смету подрядчика с чертежами, ведомостью объёмов работ и предложениями поставщиков. Покажу расхождения по строкам и вопросы для согласования."
       }
     },
     {
@@ -994,12 +994,12 @@
       "en": {
         "url": "https://parbim.ru/en/services/estimate-revisions/",
         "title": "Revising cost estimates after expert review",
-        "description": "Resolve review comments on estimates, update agreed line items, reconcile totals and prepare replies with references to the revised documents."
+        "description": "I review comments on estimates, update agreed items, reconcile totals and draft replies that reference the revised documents."
       },
       "ru": {
         "url": "https://parbim.ru/services/estimate-revisions/",
         "title": "Корректировка смет по замечаниям экспертизы",
-        "description": "Разберём замечания к сметному разделу, исправим согласованные позиции ЛСР, сверим итоговые суммы и подготовим ответы со ссылками на изменённые документы."
+        "description": "Разберу замечания к сметному разделу, исправлю согласованные позиции ЛСР, сверю итоговые суммы и подготовлю ответы со ссылками на изменённые документы."
       }
     },
     {
@@ -1007,12 +1007,12 @@
       "en": {
         "url": "https://parbim.ru/en/services/estimates/",
         "title": "Cost estimating and verification",
-        "description": "Cost estimates, bills of quantities and review support across Russia. Local and consolidated estimates in GSFX, XML, Excel and PDF."
+        "description": "I prepare estimates and bills of quantities across Russia, assist with expert review and deliver local and consolidated estimates in GSFX, XML, Excel and PDF."
       },
       "ru": {
         "url": "https://parbim.ru/services/estimates/",
         "title": "Составление и проверка смет на капитальный ремонт",
-        "description": "Составление и проверка смет по всей России. ЛСР, ССРСС, ВОР, сопровождение экспертизы. Выдача в GSFX, XML, Excel и PDF."
+        "description": "Составляю и проверяю сметы по всей России. Готовлю ЛСР, ССРСС и ВОР, сопровождаю экспертизу. Передаю расчёты в GSFX, XML, Excel и PDF."
       }
     },
     {
@@ -1020,12 +1020,12 @@
       "en": {
         "url": "https://parbim.ru/en/services/heat-substations/",
         "title": "Heat substation design",
-        "description": "Heating substation layouts, piping diagrams and equipment selection with maintenance and removal access checks."
+        "description": "I select equipment, draw heating substation layouts and piping diagrams, and check access for servicing and removal."
       },
       "ru": {
         "url": "https://parbim.ru/services/heat-substations/",
         "title": "Проектирование ИТП и реконструкция тепловых пунктов",
-        "description": "Компоновка ИТП, подбор и обвязка оборудования, тепломеханические схемы. Проверка проходов и доступа для обслуживания."
+        "description": "Проектирую ИТП, подбираю оборудование и его обвязку, готовлю тепломеханические схемы. Проверяю проходы и доступ для обслуживания."
       }
     },
     {
@@ -1033,12 +1033,12 @@
       "en": {
         "url": "https://parbim.ru/en/services/lift-design/",
         "title": "Lift and shaft design",
-        "description": "Lift shaft surveys, opening and support modifications, sections, plans and electrical coordination for replacement projects."
+        "description": "I check shaft surveys, plan changes to openings and supports, prepare plans and sections and coordinate power requirements for replacement lifts."
       },
       "ru": {
         "url": "https://parbim.ru/services/lift-design/",
         "title": "Проектирование лифтов и шахт, замена лифтов в МКД",
-        "description": "Проверка размеров шахты, адаптация проёмов и опор под новый лифт. Планы, разрезы и задания строителям и электрикам."
+        "description": "Проверю размеры шахты, подберу решения для проёмов и опор под новый лифт. Подготовлю планы, разрезы и задания строителям и электрикам."
       }
     },
     {
@@ -1046,12 +1046,12 @@
       "en": {
         "url": "https://parbim.ru/en/services/lift-estimate/",
         "title": "Lift replacement estimates for apartment buildings",
-        "description": "Estimate lift replacement costs for a single entrance or several buildings. Compare removal, equipment supply, installation and building work with the design."
+        "description": "I estimate lift replacement costs by entrance or building, checking removal, equipment, installation and building work against the design."
       },
       "ru": {
         "url": "https://parbim.ru/services/lift-estimate/",
         "title": "Смета на замену лифта в многоквартирном доме",
-        "description": "Рассчитаем стоимость замены лифта для одного подъезда или серии домов. Сверим демонтаж, комплектацию, монтаж и строительные работы с проектом и КП завода."
+        "description": "Рассчитаю стоимость замены лифта для одного подъезда или серии домов. Сверю демонтаж, комплектацию, монтаж и строительные работы с проектом и КП завода."
       }
     },
     {
@@ -1059,12 +1059,12 @@
       "en": {
         "url": "https://parbim.ru/en/services/lift-replacement/",
         "title": "Lift replacement design for apartment buildings",
-        "description": "Coordinate a replacement lift with the surveyed shaft and manufacturer’s drawings. Define openings, fixing locations, building work and discipline interfaces."
+        "description": "I check each replacement lift against shaft surveys and manufacturer drawings, then detail openings, fixings, building work and discipline interfaces."
       },
       "ru": {
         "url": "https://parbim.ru/services/lift-replacement/",
         "title": "Проект замены лифта в многоквартирном доме",
-        "description": "Подготовим проект замены лифта в МКД по обмерам шахты и заданию завода. Проработаем проёмы, места креплений, задания смежникам и ведомость работ."
+        "description": "Подготовлю проект замены лифта в МКД по обмерам шахты и заданию завода. Проработаю проёмы, места креплений, задания смежникам и ведомость работ."
       }
     },
     {
@@ -1072,12 +1072,12 @@
       "en": {
         "url": "https://parbim.ru/en/services/lift-shaft/",
         "title": "New lift shaft design and equipment coordination",
-        "description": "Coordinate clear shaft dimensions, pit, headroom and openings. Prepare plans, sections and interface requirements for architects and engineers."
+        "description": "I coordinate clear shaft dimensions, pit, headroom and openings. I prepare plans, sections and requirements for architects and engineers."
       },
       "ru": {
         "url": "https://parbim.ru/services/lift-shaft/",
         "title": "Проектирование новой лифтовой шахты и привязка лифта",
-        "description": "Уточним размеры шахты в свету, приямок, верхний этаж и проёмы. Подготовим планы, разрезы и задания архитектору, конструктору и инженерам."
+        "description": "Уточню размеры шахты в свету, приямок, верхний этаж и проёмы. Подготовлю планы, разрезы и задания архитектору, конструктору и инженерам."
       }
     },
     {
@@ -1085,12 +1085,12 @@
       "en": {
         "url": "https://parbim.ru/en/services/overhaul-estimate/",
         "title": "Cost estimates for major building repairs",
-        "description": "Prepare quantities and itemised estimates for major repairs to buildings and building services. Agree the cost summary, supporting records and file formats."
+        "description": "I prepare quantities and itemised estimates for major repairs to buildings and services and confirm the cost summary, records and formats with you."
       },
       "ru": {
         "url": "https://parbim.ru/services/overhaul-estimate/",
         "title": "Составление смет на капитальный ремонт зданий",
-        "description": "Подготовим ведомость объёмов работ и локальные сметы на капитальный ремонт здания или инженерных систем. Согласуем состав сводного расчёта и формат выдачи."
+        "description": "Подготовлю ведомость объёмов работ и локальные сметы на капитальный ремонт здания или инженерных систем. Согласую состав сводного расчёта и формат выдачи."
       }
     },
     {
@@ -1098,12 +1098,12 @@
       "en": {
         "url": "https://parbim.ru/en/services/review/",
         "title": "Technical review support",
-        "description": "State and non-state expert review support across Russia. Revisions to estimates and design documents, with replies to each comment."
+        "description": "I help with state and non-state expert reviews across Russia. I revise estimates and drawings and reply to each comment."
       },
       "ru": {
         "url": "https://parbim.ru/services/review/",
         "title": "Сопровождение экспертизы и ответы на замечания",
-        "description": "Сопровождение государственной и негосударственной экспертизы по всей России. Корректировка смет и проектной документации, подготовка ответов на замечания."
+        "description": "Сопровождаю государственную и негосударственную экспертизу по всей России. Корректирую сметы и проектную документацию, готовлю ответы на замечания."
       }
     },
     {
@@ -1111,12 +1111,12 @@
       "en": {
         "url": "https://parbim.ru/en/services/revit-tools/",
         "title": "Revit tools and plugins",
-        "description": "Custom Revit tools for pipe checks, model navigation and parameter management."
+        "description": "I develop Revit tools for checking pipework, navigating models and managing parameters."
       },
       "ru": {
         "url": "https://parbim.ru/services/revit-tools/",
         "title": "Разработка плагинов для Revit и инструментов pyRevit",
-        "description": "Разработка инструментов для Revit на заказ. Автоматизация проверки трубопроводов, навигации по модели и работы с параметрами."
+        "description": "Разрабатываю инструменты для Revit на заказ. Автоматизирую проверку трубопроводов, навигацию по модели и работу с параметрами."
       }
     },
     {
@@ -1124,12 +1124,12 @@
       "en": {
         "url": "https://parbim.ru/en/services/structures/",
         "title": "Reinforced concrete design",
-        "description": "Reinforced concrete formwork and reinforcement drawings, openings, supports and embedded parts."
+        "description": "I prepare formwork and reinforcement drawings and coordinate openings, supports and embedded parts."
       },
       "ru": {
         "url": "https://parbim.ru/services/structures/",
         "title": "Проектирование железобетонных конструкций КЖ",
-        "description": "Разработка КЖ, опалубочные чертежи и схемы армирования. Согласование отверстий, опор и закладных деталей."
+        "description": "Разрабатываю раздел КЖ, опалубочные чертежи и схемы армирования. Согласую расположение отверстий, опор и закладных деталей."
       }
     }
   ]
