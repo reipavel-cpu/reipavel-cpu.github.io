@@ -49,10 +49,26 @@
   box.innerHTML = '<button type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path/></svg></button>';
   const button = box.querySelector('button');
   const waves = button.querySelector('path:last-child');
-  const stream = 'https://radiorecord.hostingradio.ru/hypno96.aacp';
-  const hls = 'https://hls-01-radiorecord.hostingradio.ru/record-hypno/playlist.m3u8';
+  // The Hypnotic channel URL used by the station button at www.radiorecord.fm.
+  const stream = 'https://hls-01-radiorecord.hostingradio.ru/record-hypno/playlist.m3u8';
+  const playerUrl = new URL('vendor/hls.light-1.7.5.min.js', document.currentScript.src);
+  let library;
   let active = null;
   let timer;
+  function loadPlayer() {
+    if (!library) library = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = playerUrl.href;
+      script.onload = () => resolve(window.Hls);
+      script.onerror = () => {
+        script.remove();
+        library = null;
+        reject(new Error('HLS loader unavailable'));
+      };
+      document.head.append(script);
+    });
+    return library;
+  }
   function show(state) {
     const busy = state === 'loading';
     const on = state === 'playing';
@@ -67,52 +83,88 @@
       : busy ? 'M16 9q3 3 0 6' : failed ? 'M18 7v6m0 4h.01' : 'M16 10l5 5m0-5-5 5');
   }
   function stop(state = 'off') {
-    const audio = active;
+    const session = active;
     active = null;
     clearTimeout(timer);
-    if (audio) {
+    if (session) {
+      const { audio, player } = session;
       // Pausing alone may keep an infinite stream downloading.
+      if (player) player.destroy();
       audio.pause();
       audio.removeAttribute('src');
       audio.load();
     }
     show(state);
   }
-  function play(url, fallback) {
+  async function play() {
     const audio = new Audio();
-    active = audio;
+    const session = active = { audio, player: null };
     audio.preload = 'none';
     audio.volume = 0.30;
+    let intro = false;
     function fail() {
-      if (active !== audio) return;
-      stop('error');
-      if (fallback) play(fallback);
+      if (active === session) stop('error');
     }
     function loading() {
-      if (active !== audio) return;
+      if (active !== session) return;
       clearTimeout(timer);
-      timer = setTimeout(fail, 15000);
+      timer = setTimeout(fail, 30000);
       show('loading');
     }
     audio.onplaying = () => {
-      if (active !== audio) return;
+      if (active !== session || intro) return;
       clearTimeout(timer);
       show('playing');
     };
     audio.onwaiting = loading;
     audio.onerror = audio.onended = fail;
     audio.onpause = () => {
-      if (active === audio && !audio.error && !audio.ended) stop();
+      if (active === session && !audio.error && !audio.ended) stop();
     };
     loading();
-    audio.src = url;
-    audio.play().catch(fail);
+    try {
+      const native = audio.canPlayType('application/vnd.apple.mpegurl');
+      let Hls;
+      if (window.MediaSource || window.ManagedMediaSource) {
+        try { Hls = await loadPlayer(); }
+        catch (e) { if (!native) throw e; }
+      }
+      if (active !== session) return;
+      if (Hls && Hls.isSupported()) {
+        const player = session.player = new Hls({ enableWorker: false, backBufferLength: 15 });
+        const events = Hls.Events;
+        player.on(events.ERROR, (_, data) => { if (data.fatal) fail(); });
+        // HostingRadio sometimes serves a separate opening block (aNNN_…)
+        // before the live programme (l0_…). Only gate the initial playback.
+        const segment = frag => (frag.relurl || '').split('?')[0].split('/').pop();
+        player.once(events.FRAG_LOADING, (_, { frag }) => {
+          if (active !== session || !/^a\d+_/.test(segment(frag))) return;
+          audio.muted = intro = true;
+          loading();
+        });
+        player.on(events.FRAG_BUFFERED, (_, { frag }) => {
+          if (active !== session || !intro || !/^l0_/.test(segment(frag))) return;
+          if (audio.currentTime < frag.start) audio.currentTime = frag.start + 0.05;
+        });
+        player.on(events.FRAG_CHANGED, (_, { frag }) => {
+          if (active !== session || !intro || !/^l0_/.test(segment(frag))) return;
+          audio.muted = intro = false;
+          if (!audio.paused && audio.readyState >= 3) audio.onplaying();
+        });
+        audio.disableRemotePlayback = true;
+        player.attachMedia(audio);
+        player.loadSource(stream);
+      } else if (native) {
+        audio.src = stream;
+      } else {
+        return fail();
+      }
+      await audio.play();
+    } catch { fail(); }
   }
   button.addEventListener('click', () => {
     if (active) return stop();
-    // Only the visitor's button press may connect to Radio Record.
-    if (document.createElement('audio').canPlayType('application/vnd.apple.mpegurl')) play(hls, stream);
-    else play(stream);
+    play();
   });
   function avoidOverlap(event) {
     const v = event.target;
