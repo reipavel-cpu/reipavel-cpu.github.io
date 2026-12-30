@@ -290,34 +290,164 @@
     const slider = view.querySelector('input');
     const modes = compare.querySelectorAll('[data-ratio]');
     const groups = compare.querySelectorAll('[data-part]');
+    const note = compare.querySelector('.ic-note');
     const choices = compare.querySelectorAll('[data-view]');
     const pairs = compare.querySelectorAll('[data-pair]');
     const links = compare.querySelectorAll('[data-view-film]');
+    const viewer = compare.querySelector('.ic-viewer');
+    const zoom = compare.querySelector('.ic-zoom');
+    const expand = compare.querySelector('.ic-expand');
+    const fallback = compare.querySelector('.ic-dialog');
+    const prepared = new WeakSet();
+    // x, y, magnification and initial split, as percentages of the photo.
+    const crops = {10:[65.5,49.3,2.45,36],8:[43,38,1.66,31],9:[31,39,1.72,23.5]};
+    let crop, aerial, inside;
+    /* Image-plane registration. The photo is always fixed. Each pair of
+       coordinates maps a survey landmark to its position in the sketch, in
+       thousandths of the frame. Use a single horizon for all parts of a view. */
+    const registration=[
+      {x:[[0,0],[92,90],[309,304],[617,614],[803,803],[1000,1000]],
+       y:[[0,0],[95,94],[202,200],[474,499],[590,632],[650,692],[1000,1000]]},
+      {x:[[0,0],[133,132],[233,231],[352,347],[484,472],[578,574],[749,742],[900,899],[1000,1000]],
+       y:[[0,0],[126,125],[345,350],[585,604],[688,709],[750,767],[1000,1000]]}
+    ];
+    function registerPair(pair,map){
+      const art=pair.querySelector('img');
+      function project(){
+        const w=art.naturalWidth,h=art.naturalHeight;
+        if(!w||!h||!map)return;
+        const c=document.createElement('canvas');
+        c.width=w;c.height=h;
+        const ctx=c.getContext('2d',{alpha:false,willReadFrequently:true});
+        if(!ctx)return;
+        ctx.drawImage(art,0,0);
+        const input=ctx.getImageData(0,0,w,h).data, output=ctx.createImageData(w,h), pixels=output.data;
+        const lerp=(a,b,t)=>a+(b-a)*t;
+        const lookup=(n,points)=>Array.from({length:n},(_,i)=>{
+          const v=i*1000/(n-1);
+          let j=0;
+          while(j+2<points.length&&v>points[j+1][0])j++;
+          const [a,p]=points[j],[b,q]=points[j+1];
+          const pos=lerp(p,q,(v-a)/(b-a))*(n-1)/1000;
+          const start=Math.min(n-2,Math.floor(pos));
+          return {offset:start,f:pos-start};
+        });
+        const xs=lookup(w,map.x),ys=lookup(h,map.y);
+        let cursor=0;
+        for(let y=0;y<h;y++){
+          const row=ys[y].offset*w, dy=ys[y].f;
+          for(let x=0;x<w;x++){
+            const f=xs[x].f,p=(row+xs[x].offset)*4,q=p+w*4;
+            for(let k=0;k<3;k++){
+              pixels[cursor++]=lerp(lerp(input[p+k],input[p+4+k],f),lerp(input[q+k],input[q+4+k],f),dy);
+            }
+            pixels[cursor++]=255;
+          }
+        }
+        ctx.putImageData(output,0,0);
+        c.className='ic-registered';
+        c.setAttribute('aria-hidden','true');
+        art.after(c);
+        art.style.opacity='0';
+      }
+      // Keep the original sketch visible if the browser blocks pixel access.
+      const paint=()=>{try{project()}catch{/* restricted canvas */}};
+      if(art.complete)paint();else art.addEventListener('load',paint,{once:true});
+    }
+
     function split(value) {
       slider.value = value;
-      const photo = slider.valueAsNumber;
+      const photo = slider.valueAsNumber, divided = photo > 0 && photo < 100;
       view.style.setProperty('--split', photo + '%');
-      view.classList.toggle('ic-single', photo === 0 || photo === 100);
-      view.classList.toggle('ic-no-left', photo < 38);
-      view.classList.toggle('ic-no-right', photo > 62);
-      slider.setAttribute('aria-valuetext',t('Фото ','Photo ') + photo + t('%, проект ','%, design ') + (100-photo) + '%');
-      modes.forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.ratio) === photo));
+      view.classList.toggle('ic-single', !divided);
+      view.classList.toggle('ic-no-left', photo < 26);
+      view.classList.toggle('ic-no-right', photo > (inside ? 71 : 62));
+      const noun = inside ? t('эскиз','sketch') : t('проект','design');
+      slider.setAttribute('aria-valuetext',t('Фото ','Photo ') + photo + '%, ' + noun + ' ' + (100-photo) + '%');
+      modes.forEach(b => b.setAttribute('aria-pressed', b.dataset.ratio === '50' ? divided : Number(b.dataset.ratio) === photo));
     }
+    function setZoom(on) {
+      viewer.classList.toggle('ic-zoomed',on);
+      const label = on ? t('Весь кадр','Full view') : (aerial ? t('Приблизить храм','Zoom in on church') : t('Приблизить','Zoom in'));
+      zoom.setAttribute('aria-pressed',on);
+      zoom.setAttribute('aria-label',label);
+      zoom.title = label;
+      zoom.querySelector('span').textContent = label;
+    }
+    function defaultSplit() {
+      return aerial && !viewer.classList.contains('ic-zoomed') ? 53.5 : crop[3];
+    }
+    zoom.addEventListener('click', () => {
+      const on = !viewer.classList.contains('ic-zoomed');
+      const v = slider.valueAsNumber;
+      const portrait = aerial && viewer.classList.contains('ic-large') && matchMedia('(orientation:portrait)').matches;
+      const [x,,mag] = portrait ? [63.22,49.4,3.26667] : crop;
+      const next = x + (v-x)*(on ? mag : 1/mag);
+      const atDefault = v === defaultSplit();
+      setZoom(on);
+      if (v !== 0 && v !== 100) split(atDefault || next < 5 || next > 95 ? defaultSplit() : next);
+    });
+    function updateFullscreen(active) {
+      const label = active ? t('Выйти из полноэкранного режима','Exit full screen') : t('На весь экран','Full screen');
+      viewer.classList.toggle('ic-large',active);
+      expand.setAttribute('aria-pressed',active);
+      expand.setAttribute('aria-label',label);
+      expand.title = label;
+    }
+    // iOS and embedded browsers may not allow fullscreen on arbitrary elements.
+    function showOverlay() {
+      if (fallback.open) return;
+      fallback.append(viewer);
+      fallback.showModal();
+      updateFullscreen(true);
+      expand.focus({preventScroll:true});
+    }
+    fallback.addEventListener('close', () => {
+      fallback.before(viewer);
+      updateFullscreen(false);
+      expand.focus({preventScroll:true});
+    });
+    document.addEventListener('fullscreenchange', () => {
+      if (!fallback.open) updateFullscreen(document.fullscreenElement === viewer);
+    });
+    expand.addEventListener('click', async () => {
+      if (fallback.open) return fallback.close();
+      if (document.fullscreenElement === viewer) return document.exitFullscreen();
+      if (!document.fullscreenEnabled || !viewer.requestFullscreen) return showOverlay();
+      try { await viewer.requestFullscreen(); } catch { showOverlay(); }
+    });
     function selectView(id) {
       choices.forEach(b => b.setAttribute('aria-pressed', b.dataset.view === id));
       pairs.forEach(p => { p.hidden = p.dataset.pair !== id; });
       links.forEach(a => { a.hidden = a.dataset.viewFilm !== id; });
+      const pair = compare.querySelector('.ic-pair:not([hidden])');
+      const photo = pair.querySelector('.ic-original');
+      viewer.style.setProperty('--ic-ratio', photo.getAttribute('width') / photo.getAttribute('height'));
       const name = compare.querySelector('[data-view][aria-pressed=true]').textContent;
       slider.setAttribute('aria-label',name + t(' · Доля фотографии',' · Photo percentage'));
+      aerial = id === '10';
+      crop = crops[id] || [50,50,1.65,50];
+      viewer.style.setProperty('--ic-origin',crop[0] + '% ' + crop[1] + '%');
+      viewer.style.setProperty('--ic-mag',crop[2]);
+      viewer.classList.toggle('ic-air',aerial);
+      setZoom(aerial);
+      slider.step = aerial || inside ? '0.5' : '1';
+      split(defaultSplit());
+      if (inside && !prepared.has(pair)) {
+        prepared.add(pair);
+        registerPair(pair,registration[Number(id)-8]);
+      }
     }
     function selectGroup(group) {
       compare.dataset.part = group;
       groups.forEach(b => b.setAttribute('aria-pressed', b.dataset.part === group));
       choices.forEach(b => { b.hidden = b.dataset.set !== group; });
+      inside = group === 'inside';
+      note.hidden = !inside;
+      compare.querySelector('[data-ratio="0"]').textContent = inside ? t('Эскиз','Sketch') : t('Проект','Design');
       selectView(compare.querySelector('[data-view]:not([hidden])').dataset.view);
-      split(50);
     }
-    const anchors = {'#ilet-details':'detail', '#ilet-compare':'facade'};
+    const anchors = {'#ilet-inside':'inside', '#ilet-details':'detail', '#ilet-compare':'facade'};
     groups.forEach(b => b.addEventListener('click', () => {
       selectGroup(b.dataset.part);
       const hash = Object.keys(anchors).find(h => anchors[h] === b.dataset.part);
@@ -327,9 +457,9 @@
       if (Object.hasOwn(anchors,location.hash)) selectGroup(anchors[location.hash]);
     });
     slider.addEventListener('input', () => split(slider.value));
-    modes.forEach(b => b.addEventListener('click', () => split(b.dataset.ratio)));
+    modes.forEach(b => b.addEventListener('click', () => split(b.dataset.ratio === '50' ? defaultSplit() : b.dataset.ratio)));
     choices.forEach(b => b.addEventListener('click', () => selectView(b.dataset.view)));
-    compare.querySelectorAll('.ic-toolbar,.ic-modes,.ic-choices,.ic-divider,input').forEach(el => { el.hidden=false; });
+    compare.querySelectorAll('.ic-toolbar,.ic-tools,.ic-choices,.ic-divider,input').forEach(el => { el.hidden=false; });
     selectGroup(anchors[location.hash] || 'facade');
   }
 
