@@ -283,18 +283,72 @@
     new IntersectionObserver(([e]) => { inView = e.isIntersecting; sync(); }).observe(box);
   } else { inView = true; sync(); }
 
+  // Pair the site photographs with matching views from the church scene.
+  const compare = document.getElementById('ilet-compare');
+  if (compare) {
+    const view = compare.querySelector('.ic-view');
+    const slider = view.querySelector('input');
+    const modes = compare.querySelectorAll('[data-ratio]');
+    const groups = compare.querySelectorAll('[data-part]');
+    const choices = compare.querySelectorAll('[data-view]');
+    const pairs = compare.querySelectorAll('[data-pair]');
+    const links = compare.querySelectorAll('[data-view-film]');
+    function split(value) {
+      slider.value = value;
+      const photo = slider.valueAsNumber;
+      view.style.setProperty('--split', photo + '%');
+      view.classList.toggle('ic-single', photo === 0 || photo === 100);
+      view.classList.toggle('ic-no-left', photo < 38);
+      view.classList.toggle('ic-no-right', photo > 62);
+      slider.setAttribute('aria-valuetext',t('Фото ','Photo ') + photo + t('%, проект ','%, design ') + (100-photo) + '%');
+      modes.forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.ratio) === photo));
+    }
+    function selectView(id) {
+      choices.forEach(b => b.setAttribute('aria-pressed', b.dataset.view === id));
+      pairs.forEach(p => { p.hidden = p.dataset.pair !== id; });
+      links.forEach(a => { a.hidden = a.dataset.viewFilm !== id; });
+      const name = compare.querySelector('[data-view][aria-pressed=true]').textContent;
+      slider.setAttribute('aria-label',name + t(' · Доля фотографии',' · Photo percentage'));
+    }
+    function selectGroup(group) {
+      compare.dataset.part = group;
+      groups.forEach(b => b.setAttribute('aria-pressed', b.dataset.part === group));
+      choices.forEach(b => { b.hidden = b.dataset.set !== group; });
+      selectView(compare.querySelector('[data-view]:not([hidden])').dataset.view);
+      split(50);
+    }
+    const anchors = {'#ilet-details':'detail', '#ilet-compare':'facade'};
+    groups.forEach(b => b.addEventListener('click', () => {
+      selectGroup(b.dataset.part);
+      const hash = Object.keys(anchors).find(h => anchors[h] === b.dataset.part);
+      if (location.hash !== hash) history.replaceState(history.state,'',hash);
+    }));
+    window.addEventListener('hashchange', () => {
+      if (Object.hasOwn(anchors,location.hash)) selectGroup(anchors[location.hash]);
+    });
+    slider.addEventListener('input', () => split(slider.value));
+    modes.forEach(b => b.addEventListener('click', () => split(b.dataset.ratio)));
+    choices.forEach(b => b.addEventListener('click', () => selectView(b.dataset.view)));
+    compare.querySelectorAll('.ic-toolbar,.ic-modes,.ic-choices,.ic-divider,input').forEach(el => { el.hidden=false; });
+    selectGroup(anchors[location.hash] || 'facade');
+  }
+
   if (watch) {
     const player = watch.querySelector('video');
     const cue = watch.querySelector('.cue16');
     let active;
-    document.querySelectorAll('[data-clip], #lift-l1 [data-l1], #interior-tours [data-tour], #exteriors [data-exterior]').forEach(b => {
+    document.querySelectorAll('[data-clip], #lift-l1 [data-l1], #interior-tours [data-tour], #exteriors [data-exterior], #ilet-compare [data-film-start]').forEach(b => {
       const id = b.dataset.l1;
       const name = b.querySelector('b')?.textContent;
       const tour = b.dataset.tour;
-      const exterior = b.dataset.exterior;
+      const matched = b.hasAttribute('data-film-start');
+      const exterior = matched ? b.dataset.flight : b.dataset.exterior;
+      const start = matched ? Number(b.dataset.filmStart) : 0;
       const film = exterior && exteriors[exterior] ? {
         key: 'architecture/' + exterior, exterior: true,
-        name: b.closest('[role="group"]').querySelector('h3').textContent + ' · ' + name,
+        name: matched ? document.getElementById('ilet-title').textContent + ' · ' +
+          document.querySelector('#ilet [data-exterior="' + exterior + '"] b').textContent
+          : b.closest('[role="group"]').querySelector('h3').textContent + ' · ' + name,
         cues: exteriors[exterior]
       } : tour && tours[tour] ? {
         key: 'tours/' + tour, tour: true,
@@ -315,7 +369,7 @@
         ] : [[0,name,name]]
       } : films.find(f => f.key === b.dataset.clip);
       if (!film) return;
-      b.hidden = false;
+      if (!matched) b.hidden = false;
       if (watch.showModal) b.setAttribute('aria-haspopup','dialog');
       b.addEventListener('click', event => {
         if ((id || tour || exterior) && (!watch.showModal || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey)) return;
@@ -323,11 +377,12 @@
         if (!watch.showModal) { location.href = source(film); return; }
         active = film;
         watch.querySelector('#watch16-title').textContent = title(film);
-        cue.textContent = caption(film,0);
+        cue.textContent = caption(film,start);
         player.setAttribute('aria-label',title(film));
         player.muted = (!id && !tour && !exterior) || !!document.querySelector('.sound button[aria-pressed="true"]');
-        player.poster = poster(film);
+        player.poster = matched ? b.querySelector('img').src : poster(film);
         player.src = source(film);
+        if (start) player.currentTime = start;
         watch.showModal();
         sync();
         player.play().catch(() => {}); // Native controls remain usable if autoplay is blocked.
