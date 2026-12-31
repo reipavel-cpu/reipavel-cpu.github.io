@@ -43,8 +43,18 @@
       [38.5,'Прибытие на этаж','Arrival'],[42,'Сборка шахты','Shaft assembly']
     ]
   };
+  const sunset = {
+    key:'architecture/sunset', exterior:true, name:t('Храм в селе Илеть','Church in Ilet'),
+    cues:[
+      [0,'Апсиды и боковой фасад на закате','Apses and side façade at sunset'],
+      [5.5,'Колокольня и главный вход','Bell tower and main entrance'],
+      [9.5,'Главы храма','Domes in detail'],
+      [14,'Апсиды в закатном свете','Apses in the evening light'],
+      [18,'Вид на участок с высоты','Aerial view of the grounds']
+    ]
+  };
   const films = [
-    lift,
+    lift, sunset,
     {key:'build16', name:t('Здание','Building'), cues:[
       [0,'Фундаменты','Foundations'],[1.8,'Несущий каркас','Structural frame'],
       [5.4,'Инженерные системы','Building services'],[8.25,'Фасады и кровля','Façade and roof']
@@ -62,19 +72,15 @@
       [3.4,'Кабина и противовес','Car and counterweight'],[8.4,'Прибытие на этаж','Arrival at the landing']
     ]}
   ];
-  const mixed = photos.flatMap((photo,i) => films[i] ? [photo,films[i]] : [photo]);
+  // Pair the church still with its clip in Auto, keeping the Photos tab in its original order.
+  const mixed = [photos[0], photos[5], ...photos.slice(1,5)].flatMap((photo,i) => [photo,films[i]]);
   const exteriors = {
     day: [
       [0,'Храм в селе Илеть','Church in Ilet village'],
       [5.8,'Вход и колокольня','Entrance and bell tower'],
       [11,'Боковой фасад','Side elevation'],[15.8,'Апсиды','Apses']
     ],
-    sunset: [
-      [0,'Боковой фасад на закате','Side elevation at sunset'],
-      [5.5,'Вход и колокольня','Entrance and bell tower'],
-      [9.5,'Завершения шатров','Tent roofs and domes'],
-      [14,'Апсидная часть храма','Church apses'],[18,'Вид на участок сверху','Aerial view of the grounds']
-    ],
+    sunset: sunset.cues,
     house: [
       [0,'Планы, фасад и разрез','Floor plans, elevation and section'],
       [4,'От подвала до кровли','From basement to roof'],
@@ -119,11 +125,13 @@
     ]
   };
   const watch = document.getElementById('watch16');
-  const title = film => film.l1 || film.tour || film.exterior ? film.name : film === lift
+  const title = film => film === sunset ? t('Храм в селе Илеть на закате · 3D-визуализация','Church in Ilet at sunset · 3D render')
+    : film.l1 || film.tour || film.exterior ? film.name : film === lift
     ? t('Грузовой лифт Л-1 · Обзор','L-1 goods lift · Overview')
     : film.name + t(' · 3D-концепция',' · 3D concept');
-  const poster = slide => '/assets/' + (slide.poster || slide.key || slide[0]) + '.webp';
-  const source = film => '/assets/' + film.key + '.mp4';
+  const mediaURL = (key, ext) => '/assets/' + key + ext + (key === sunset.key ? '?v=apse1' : '');
+  const poster = slide => mediaURL(slide.poster || slide.key || slide[0], '.webp');
+  const source = film => mediaURL(film.key, '.mp4');
   function caption(film, time) {
     const cue = film.cues.filter(c => c[0] <= time).pop();
     return cue[ru?1:2];
@@ -499,6 +507,7 @@
         ] : [[0,name,name]]
       } : films.find(f => f.key === b.dataset.clip);
       if (!film) return;
+      if (film.key === sunset.key) b.href = source(film) + (start ? '#t=' + start : '');
       if (!matched) b.hidden = false;
       if (watch.showModal) b.setAttribute('aria-haspopup','dialog');
       b.addEventListener('click', event => {
@@ -510,7 +519,8 @@
         cue.textContent = caption(film,start);
         player.setAttribute('aria-label',title(film));
         player.muted = (!id && !tour && !exterior) || !!document.querySelector('.sound button[aria-pressed="true"]');
-        player.poster = matched ? b.querySelector('img').src : poster(film);
+        const frame = matched && b.querySelector('img');
+        player.poster = frame ? (frame.currentSrc || frame.src) : poster(film);
         player.src = source(film);
         if (start) player.currentTime = start;
         watch.showModal();

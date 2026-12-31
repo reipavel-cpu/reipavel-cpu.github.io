@@ -36,7 +36,7 @@ html[data-mode=engineering] body{--par-panel:#102b3cf5}
 .contact16 .channel15{padding:10px clamp(8px,.86vw,15px)}
 .reel16{grid-area:reel;background:#071929;border:1px solid var(--edge16);min-width:0;box-shadow:0 20px 52px #010f1b58;position:relative;isolation:isolate;border-radius:9px;overflow:hidden}
 .reel16 [hidden]{display:none!important}
-.viewport16{aspect-ratio:16/9;position:relative;overflow:hidden;isolation:isolate;background:#061628}
+.viewport16{aspect-ratio:16/9;position:relative;overflow:hidden;isolation:isolate;background:#061628;container-type:inline-size}
 .viewport16 img,.viewport16 video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .viewport16 video{background:#061628}
 .reel16 :is(button,.format16){display:flex;align-items:center;justify-content:center}
@@ -346,9 +346,18 @@ body:has(#watch16[open]){overflow:hidden}
   .reel16.is-l1 .format16 {right:48px;top:7px}
 }
 @media(max-width:420px) {
-  .reel16.is-l1 .format16 button {padding-inline:6px}
   .l1-spec {font-size:13px;gap:4px 6px}
   .l1-spec li+li:before {margin-right:6px}
+}
+
+/* Preserve the centre of the video on compact reels without moving controls between shots. */
+.format16 svg {display:none}
+@container (max-width:560px) {
+  .format16 {gap:1px;padding:2px}
+  .format16 button {height:32px;padding-inline:3px;font-size:12px}
+  .format16 button:not([data-media=auto]) {width:32px;padding:0}
+  .format16 button span {display:none}
+  .format16 svg {display:block}
 }
 
 /* Interior film stills stay independent of the drawing lightbox. */
